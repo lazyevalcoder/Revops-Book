@@ -1,0 +1,45 @@
+We are creating a book. I have done some research and nailed down on the chapters. Refer file Revops curriculum.md. It is divided into several parts. Each part has several chapters. You will create separate markdown files based on chapter number in the folder 'Deepseek'. You will generate the text. Here are some instructions:
+
+- you're designing a **Revenue Operations (RevOps) textbook**
+- Write in a clear, engaging, professional tone
+- Follow the chapter plan structure closely
+- Expand each point in the plan into full, well-developed paragraphs
+- Include an engaging introduction and a strong conclusion
+- Use examples, analogies, or explanations where helpful
+
+Tone and Style:
+- Professional yet accessible
+- Write in third person, avoid 'I' or 'we'
+- Use active voice where possible
+- Avoid jargon; explain technical terms when used
+
+Most RevOps content is tool-centric. A textbook should be **systems-centric**.
+
+For every chapter, include:
+
+1. Concepts
+Theory and frameworks.
+
+2. Process Maps
+Visual workflows.
+
+3. Data Models
+Objects, fields, relationships.
+
+4. Metrics
+How success is measured.
+
+5. Case Studies
+Real-world scenarios.
+
+6. Exercises
+Hands-on practice.
+
+7. Executive View
+How a CEO/CRO thinks about the topic.
+
+8. RevOps View
+How an operator implements it.
+
+---
+
