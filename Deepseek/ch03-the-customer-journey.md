@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Design revenue processes from an outside-in perspective, reducing customer friction at every stage from awareness through advocacy
+- Bridge the gap between the buying journey (economic approval) and the user journey (product adoption) to prevent closed-lost churn
+- Shorten time-to-value by mapping operational milestones to customer needs rather than internal departmental handoffs
+- Enable seamless progression across all journey stages with consistent data, messaging, and experience ownership
+- Increase customer lifetime value by identifying and removing journey-stage bottlenecks that cause drop-off
+
 ### 1. Concepts
 
 #### What Is the Customer Journey?

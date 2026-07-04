@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Eliminate manual data entry and reconciliation between revenue systems by implementing reliable integration patterns (iPaaS, ETL, reverse ETL, event-driven)
+- Enable real-time revenue operations where a closed-won opportunity automatically triggers billing, onboarding, and provisioning without human intervention
+- Reduce operational error rates by replacing manual handoffs with automated workflows that enforce consistent transformation and routing rules
+- Unlock operational analytics by completing the bi-directional data loop between operational systems and the data warehouse
+- Scale revenue processes without linear headcount growth by automating lead routing, deal approvals, renewal triggers, and health score interventions
+
 ### 1. Concepts
 
 #### What Are Revenue Integrations and Automation?

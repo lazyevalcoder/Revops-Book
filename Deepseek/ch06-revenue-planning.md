@@ -1,6 +1,14 @@
 # Part II: Revenue Organization Design
 
 ## Chapter 6: Revenue Planning
+---
+
+**Key Outcomes:**
+- Achieve revenue targets predictably through data-driven capacity, quota, headcount, and budget planning
+- Eliminate the "reacting to outcomes" cycle by designing explicit investment choices before the fiscal year begins
+- Optimize CAC ratios by aligning headcount ramp curves, hiring timing, and budget allocation to the revenue plan
+- Ensure quota fairness and attainability across territories, reducing turnover from unachievable targets
+- Maintain plan relevance through rolling forecasts and quarterly updates that respond to market changes
 
 ---
 

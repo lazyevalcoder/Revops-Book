@@ -2,6 +2,12 @@
 
 ---
 
+**Key Outcomes:**
+- Apply stage-appropriate operational investment that avoids both premature overhead and insufficient controls as the company grows
+- Enable bottleneck-free hypergrowth by proactively building process documentation, CRM architecture, and data hygiene practices before each inflection point
+- Maintain tech-stack continuity across stages with platform selection that eliminates costly mid-growth migrations
+- Plan organizational foresight where RevOps team structure, specialization, and leadership depth are built ahead of each revenue milestone
+
 ## 25.1 Concepts
 
 ### 25.1.1 The Stages of Company Growth

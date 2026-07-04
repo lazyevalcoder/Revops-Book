@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Enable informed capital allocation across growth levers (acquisition, expansion, retention, price, velocity) backed by quantified ROI modeling
+- Execute repeatable go-to-market motions with operational infrastructure purpose-built to support PLG, SLG, partner-led, or hybrid models
+- Ensure market expansion readiness through territory capacity modeling, compensation design, and tech-stack localization before entering new segments
+- Realize M&A revenue synergy via systematic system integration, data migration, and process alignment that prevents pipeline visibility loss
+
 ### 1. Concepts
 
 #### What Revenue Strategy Means in RevOps

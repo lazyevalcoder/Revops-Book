@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Reduce revenue leakage through automated discount governance, approval matrices, and deal desk orchestration
+- Accelerate cash conversion by minimizing days sales outstanding through structured billing and collections workflows
+- Preserve margins via pricing discipline, exception tracking, and audit trails on every non-standard deal
+- Shorten the quote-to-cash cycle through integrated CPQ→CLM→Billing flows that eliminate manual re-entry
+- Ensure ASC 606 compliance with structured revenue recognition schedules and unbroken audit trails from quote to cash
+
 ### 1. Concepts
 
 #### What Is Quote-to-Cash?

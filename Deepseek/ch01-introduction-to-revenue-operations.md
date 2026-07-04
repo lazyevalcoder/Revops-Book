@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Eliminate hand-off friction and data fragmentation across marketing, sales, and customer success
+- Create a single source of truth for revenue data, enabling reliable forecasting and cross-functional decision-making
+- Enable predictable, scalable growth by treating revenue as an emergent system property rather than a sum of departmental outputs
+- Shorten the revenue lifecycle by designing connected processes from attract through advocate
+- Progress organizational maturity from siloed to orchestrated revenue operations
+
 ### 1. Concepts
 
 #### The Origins of Revenue Operations

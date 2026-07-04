@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Align every revenue process, metric, and system to the specific mechanics of how the business actually makes money
+- Enable accurate revenue recognition and billing regardless of model (SaaS subscription, usage-based, marketplace, perpetual, or hybrid)
+- Optimize customer acquisition cost payback periods by designing operations that match the model's cash flow profile
+- Support complex hybrid models with multiple revenue recognition methods, billing systems, and forecasting approaches simultaneously
+- Eliminate model-specific revenue leakage such as unbilled overages, unreconciled marketplace payouts, and undetected scope creep in services
+
 ### 1. Concepts
 
 #### Why Business Models Matter to RevOps

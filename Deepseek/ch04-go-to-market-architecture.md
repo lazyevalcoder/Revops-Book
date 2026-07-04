@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Eliminate context loss and delay at the four critical handoffs (Marketing→SDR, SDR→Sales, Sales→CS, CS→Expansion)
+- Optimize coverage economics by matching GTM ownership model (siloed, pod, or hybrid) to market complexity and scale
+- Ensure clear accountability for every revenue function with defined SLAs between teams
+- Enable scalable growth by designing an architecture that is intentional rather than reactive to historical hiring
+- Reduce revenue team conflict by aligning functional incentives through shared governance and cross-functional OKRs
+
 ### 1. Concepts
 
 #### What Is GTM Architecture?

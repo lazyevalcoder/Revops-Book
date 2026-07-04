@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Maintain reliable future revenue visibility through dynamic coverage ratio management against committed targets by territory, rep, and product line
+- Ensure pipeline quality via stage-gate enforcement, stale-deal hygiene monitoring, and probability-calibrated weighted pipeline that prevents false confidence
+- Optimize source mix by revealing which channels, campaigns, and partners produce the highest-value pipeline at the lowest cost
+- Enable early gap detection on creation rate vs. target, allowing proactive capacity adjustments before coverage deficits reach the forecast
+
 ### 1. Concepts
 
 #### Pipeline vs. Funnel

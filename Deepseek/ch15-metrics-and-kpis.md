@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Provide executive-level visibility into revenue health through a cascading metric hierarchy connecting daily operational drivers to board-room outcomes like ARR and NRR
+- Enable early-warning intervention via leading-indicator chains that surface metric movement before it materializes as revenue impact
+- Enforce cross-functional accountability through owned, attributable KPIs per function with clear ownership boundaries
+- Preserve metric integrity through a centralized definition registry that prevents drift and apples-to-oranges trend comparisons
+
 ### 1. Concepts
 
 #### The Metric Hierarchy

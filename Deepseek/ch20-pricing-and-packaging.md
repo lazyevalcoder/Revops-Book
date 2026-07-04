@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Maximize revenue through value-based pricing tiers, bundle architecture, and usage-based components that align willingness-to-pay with realized price
+- Prevent discount leakage via a tiered authority matrix, mandatory reason codes, sunset clauses, and automated CPQ approval routing
+- Execute price changes without customer disruption through grandfathering rules, phased migration schedules, and monitored churn impact
+- Drive ACV expansion through intentional land-and-expand packaging where entry tiers reduce friction and natural upgrade paths capture growing value
+
 ### 1. Concepts
 
 #### Why Pricing Is a RevOps Function

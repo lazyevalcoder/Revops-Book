@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Establish the CRM as the single authoritative source of truth for the entire revenue lifecycle, from first touch through renewal
+- Enforce process discipline through embedded validation rules, approval workflows, and automation that prevent data degradation
+- Enable accurate revenue reporting and forecasting with a data model that encodes business process, not just data storage
+- Secure revenue data with layered permissions (organization, object, record, field) that enforce least-privilege access
+- Reduce manual administrative overhead by automating assignment, routing, and notification logic within the CRM
+
 ### 1. Concepts
 
 #### What Is a CRM?

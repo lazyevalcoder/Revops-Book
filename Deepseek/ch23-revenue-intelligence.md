@@ -2,6 +2,12 @@
 
 ---
 
+**Key Outcomes:**
+- Enable predictive deal intervention where ML opportunity-scoring flags at-risk deals for coaching before they stall or slip out of the forecast period
+- Accelerate rep effectiveness through conversation intelligence (talk ratio, objection detection, competitor mention analysis) producing data-backed coaching recommendations
+- Reduce CRM administrative burden through AI-assisted auto-capture of call activities, next-best-action recommendations, and forecast category suggestions
+- Proactively allocate retention resources via churn-prediction models that score accounts on usage decline, sentiment erosion, and support escalation patterns
+
 ## 23.1 Concepts
 
 ### 23.1.1 Defining Revenue Intelligence

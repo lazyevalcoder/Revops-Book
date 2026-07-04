@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Compress revenue cycles by systematically eliminating process waste (waiting, rework, handoff delays, redundant data entry) via Lean analysis
+- Establish process consistency through BPMN-style as-is mapping, documented standard work, and version-controlled SOPs
+- Resolve recurring revenue disruptions permanently through 5 Whys and fishbone root-cause analysis
+- Drive change adoption velocity where stakeholder-involved design and tiered training convert documentation into frontline behavior change
+
 ### 1. Concepts
 
 #### What Operational Excellence Means in RevOps

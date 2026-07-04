@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Shape sales behavior precisely to strategic priorities through commission rate structure, accelerator gates, and SPIFFs targeting specific outcomes
+- Ensure quota fairness across heterogeneous territories via territory-scoring adjustments, ramp curves, and defensible overassignment buffers
+- Generate revenue cost-efficiently where comp ROI is modeled ex-ante and audited ex-post against attainment distributions
+- Maintain incentive trust through auditable commission calculations, formal dispute resolution, and plan-change governance prohibiting mid-year disruption
+
 ### 1. Concepts
 
 #### Why Compensation Is a RevOps Function

@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Achieve predictable cash flow visibility for operational planning backed by a structured commit-call process with evidence-based deal classification
+- Improve forecast accuracy systematically by reducing optimism bias through model-vs.-rep probability comparison and weekly snapshot variance analysis
+- Build board-level trust in revenue guidance from documented accuracy metrics, transparent category definitions, and auditable forecast snapshots
+- Enable early managerial decision speed by tracking weekly forecast changes that highlight slipping deals before period-end surprises
+
 ### 1. Concepts
 
 #### What a Revenue Forecast Is and Is Not

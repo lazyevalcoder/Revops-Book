@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Increase lead-to-opportunity conversion rates through standardized capture, objective scoring, and intelligent routing
+- Reduce lead response time to minutes with automated assignment based on source, territory, and rep capacity
+- Eliminate lead leakage at the top of funnel by processing every lead through a consistent qualification framework
+- Improve marketing ROI by attributing revenue to specific source categories with a standardized taxonomy
+- Align sales and marketing on a common definition of a qualified lead, ending the "leads are bad" finger-pointing
+
 ### 1. Concepts
 
 #### What Is Lead Management?

@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Maximize sales capacity utilization by matching coverage intensity to segment potential (enterprise, mid-market, SMB)
+- Increase win rates by routing accounts to the right seller based on fit, capacity, and skill rather than round-robin
+- Eliminate coverage gaps and territory inequality that depress rep morale and attainment
+- Enable targeted GTM execution through firmographic, behavioral, and needs-based segmentation that informs differentiated processes
+- Improve forecast accuracy by grounding territory capacity in TAM analysis rather than top-down targets
+
 ### 1. Concepts
 
 #### Why Segmentation Matters

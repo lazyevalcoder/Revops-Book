@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Improve forecast accuracy by enforcing objective exit criteria that prevent deals from advancing prematurely or stalling indefinitely
+- Increase win rates through structured deal reviews that identify stuck deals and coachable moments
+- Eliminate pipeline inflation from ghost deals, stage creep, and amount padding through automated hygiene enforcement
+- Provide full pipeline visibility from rep to CEO with consistent stage definitions and health scoring tools
+- Shorten sales cycles by removing subjectivity from stage progression and enabling data-driven coaching
+
 ### 1. Concepts
 
 #### What Is Opportunity Management?

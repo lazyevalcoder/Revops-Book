@@ -4,6 +4,12 @@
 
 ---
 
+**Key Outcomes:**
+- Identify bottlenecks across the full customer journey through stage-by-stage volume, velocity, and conversion rate measurement
+- Enable cohort-driven root-cause analysis to distinguish process changes from performance changes when conversion shifts occur
+- Optimize handoffs between marketing, sales, and CS through explicit stage-transition business logic and duration tracking
+- Drive data-driven resource allocation where funnel leakage at specific stages triggers targeted investment
+
 ### 1. Concepts
 
 #### What a Funnel Represents

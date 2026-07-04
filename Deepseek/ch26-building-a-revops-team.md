@@ -2,6 +2,12 @@
 
 ---
 
+**Key Outcomes:**
+- Achieve role-appropriate capability coverage across the data/process/technology/strategy spectrum through a defined architecture of core roles with clear competency profiles
+- Retain RevOps talent via transparent career frameworks, promotion paths, and certification guidance that make progression tangible
+- Build org-design resilience where the team structure (generalist vs. specialist, centralized vs. embedded) matches the company's growth stage and GTM complexity
+- Establish cross-functional governance authority through properly leveled leadership with executive stakeholder relationships and decision rights
+
 ## 26.1 Concepts
 
 ### 26.1.1 The RevOps Role Architecture

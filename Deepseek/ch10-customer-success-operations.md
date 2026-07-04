@@ -4,6 +4,13 @@
 
 ---
 
+**Key Outcomes:**
+- Increase net revenue retention by driving adoption, health scoring, and proactive intervention before churn risk materializes
+- Shorten time-to-first-value through structured onboarding milestones and success plans that accelerate customer activation
+- Maximize expansion revenue from existing customers by systematizing upsell, cross-sell, and advocacy triggers
+- Make renewals automatic for healthy customers while flagging at-risk accounts early enough to intervene
+- Transform post-sale revenue into the company's most predictable and leverageable growth stream
+
 ### 1. Concepts
 
 #### What Is Customer Success Operations?
