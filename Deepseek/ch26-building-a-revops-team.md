@@ -385,98 +385,35 @@ erDiagram
 
 ### 26.3.2 Skills Assessment Framework
 
-```sql
-CREATE TABLE skills_assessment (
-    assessment_id VARCHAR(64) PRIMARY KEY,
-    team_member VARCHAR(128),
-    role VARCHAR(64),
-    skill_domain VARCHAR(64),
-    current_level INT CHECK(current_level BETWEEN 1 AND 5),
-    target_level INT CHECK(target_level BETWEEN 1 AND 5),
-    gap INT GENERATED ALWAYS AS (target_level - current_level) STORED,
-    development_plan TEXT,
-    assessment_date DATE,
-    next_review_date DATE
-);
+The `skills_assessment` table tracks team skill gaps:
 
-CREATE INDEX idx_skills_team ON skills_assessment(team_member);
-CREATE INDEX idx_skills_gap ON skills_assessment(gap DESC);
+- **Identifiers:** assessment_id, team_member, role, skill_domain
+- **Levels:** current_level (1-5), target_level (1-5), gap (= target_level - current_level, computed)
+- **Plan:** development_plan, assessment_date, next_review_date
 
--- Example: team gap analysis query
-SELECT 
-    skill_domain,
-    AVG(current_level) as avg_current,
-    AVG(target_level) as avg_target,
-    AVG(target_level - current_level) as avg_gap
-FROM skills_assessment
-GROUP BY skill_domain
-ORDER BY avg_gap DESC;
-```
+A typical gap analysis groups by `skill_domain` and averages `current_level`, `target_level`, and the computed `gap`, sorted by largest gap first.
 
 ### 26.3.3 RevOps Team Budget Model
 
-```sql
-CREATE TABLE revops_budget_model (
-    budget_id VARCHAR(64) PRIMARY KEY,
-    fiscal_year INT,
-    total_revenue DECIMAL(18,2),
-    revops_headcount INT,
-    avg_comp_per_fte DECIMAL(12,2),
-    total_comp_cost DECIMAL(18,2),
-    tool_count INT,
-    avg_tool_cost DECIMAL(12,2),
-    total_tool_cost DECIMAL(18,2),
-    training_budget DECIMAL(12,2),
-    consulting_budget DECIMAL(12,2),
-    total_budget DECIMAL(18,2),
-    pct_of_revenue DECIMAL(6,4),
-    headcount_revenue_ratio DECIMAL(12,2),
-    notes TEXT
-);
+The `revops_budget_model` table captures the RevOps budget structure:
 
--- Budget allocation by category
-SELECT 
-    budget_id,
-    total_comp_cost / total_budget AS comp_pct,
-    total_tool_cost / total_budget AS tool_pct,
-    training_budget / total_budget AS training_pct,
-    consulting_budget / total_budget AS consulting_pct
-FROM revops_budget_model;
-```
+- **Identifiers:** budget_id, fiscal_year
+- **Revenue context:** total_revenue, revops_headcount, avg_comp_per_fte
+- **Costs:** total_comp_cost, tool_count, avg_tool_cost, total_tool_cost, training_budget, consulting_budget
+- **Summary:** total_budget, pct_of_revenue, headcount_revenue_ratio, notes
+
+Budget allocation percentages are derived by dividing each cost category by `total_budget`: comp_pct, tool_pct, training_pct, consulting_pct.
 
 ### 26.3.4 Onboarding Checklist Schema
 
-```sql
-CREATE TABLE revops_onboarding (
-    onboarding_id VARCHAR(64) PRIMARY KEY,
-    new_hire_name VARCHAR(128),
-    role VARCHAR(64),
-    start_date DATE,
-    
-    -- Week 1 checklist
-    wk1_systems_access BOOLEAN DEFAULT FALSE,
-    wk1_stakeholder_intros BOOLEAN DEFAULT FALSE,
-    wk1_read_process_docs BOOLEAN DEFAULT FALSE,
-    
-    -- Week 2-4 checklist
-    wk2_shadow_support_tickets INT DEFAULT 0,
-    wk2_attend_team_meetings INT DEFAULT 0,
-    wk3_complete_process_walkthrough VARCHAR(64),  -- process_id
-    wk4_first_small_project VARCHAR(128),
-    
-    -- Month 2
-    m2_independent_project_id VARCHAR(64),
-    m2_project_completed BOOLEAN DEFAULT FALSE,
-    
-    -- Month 3
-    m3_90_day_review_date DATE,
-    m3_90_day_rating VARCHAR(16), -- exceeds|meets|below
-    m3_90_day_outcome VARCHAR(32), -- extended|passed|not_passed
-    
-    created_at TIMESTAMP DEFAULT NOW(),
-    updated_at TIMESTAMP
-);
-```
+The `revops_onboarding` table structures the new hire onboarding checklist:
+
+- **Identifiers:** onboarding_id, new_hire_name, role, start_date
+- **Week 1:** wk1_systems_access, wk1_stakeholder_intros, wk1_read_process_docs
+- **Weeks 2-4:** wk2_shadow_support_tickets (count), wk2_attend_team_meetings (count), wk3_complete_process_walkthrough (process_id), wk4_first_small_project
+- **Month 2:** m2_independent_project_id, m2_project_completed
+- **Month 3:** m3_90_day_review_date, m3_90_day_rating (exceeds / meets / below), m3_90_day_outcome (extended / passed / not_passed)
+- **Audit:** created_at, updated_at
 
 ---
 

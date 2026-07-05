@@ -439,37 +439,18 @@ erDiagram
 
 ### 23.3.3 Next-Best-Action Decision Table
 
-```sql
--- NBA Rules Table (simplified representation)
-CREATE TABLE nba_rules (
-    rule_id VARCHAR(64) PRIMARY KEY,
-    stage VARCHAR(32),          -- discovery|evaluation|negotiation|implementation
-    trigger_condition TEXT,      -- SQL-like condition expression
-    action_type VARCHAR(32),    -- send_email|schedule_call|create_task|generate_proposal
-    action_description TEXT,
-    priority INT,
-    is_active BOOLEAN,
-    model_version VARCHAR(32),
-    effect_size DECIMAL(5,3),   -- historical lift from this action
-    confidence DECIMAL(5,3),
-    created_at TIMESTAMP,
-    updated_at TIMESTAMP
-);
+The `nba_rules` table stores next-best-action rules with these fields:
 
--- Example rule rows
-INSERT INTO nba_rules VALUES
-('NBA-001', 'discovery', 
- 'decision_criteria IS NULL AND opp_age_days > 14',
- 'schedule_call',
- 'Schedule discovery workshop to identify decision criteria',
- 1, TRUE, 'v1.2', 0.38, 0.92, NOW(), NOW()),
+- **Identifiers:** rule_id, stage (discovery / evaluation / negotiation / implementation)
+- **Trigger:** trigger_condition (business rule logic), priority, is_active
+- **Action:** action_type (send_email / schedule_call / create_task / generate_proposal), action_description
+- **Modeling:** model_version, effect_size (historical lift), confidence
+- **Audit:** created_at, updated_at
 
-('NBA-042', 'negotiation',
- 'proposal_sent = TRUE AND days_since_proposal > 7 AND last_contact_days > 5',
- 'create_task',
- 'Send close-plan with mutual deadlines and escalation contacts',
- 2, TRUE, 'v2.0', 0.27, 0.85, NOW(), NOW());
-```
+| Rule ID | Stage | Trigger Condition | Action |
+|---|---|---|---|
+| NBA-001 | discovery | decision criteria not identified AND opportunity age > 14 days | Schedule discovery workshop to identify decision criteria |
+| NBA-042 | negotiation | Proposal sent AND more than 7 days since proposal AND more than 5 days since last contact | Send close-plan with mutual deadlines and escalation contacts |
 
 ---
 

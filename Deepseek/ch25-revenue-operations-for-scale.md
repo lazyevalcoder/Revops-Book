@@ -422,47 +422,25 @@ erDiagram
 
 ### 25.3.2 Stage-Based Tool Stack Profile
 
-```sql
-CREATE TABLE stage_tool_profile (
-    profile_id VARCHAR(64) PRIMARY KEY,
-    stage VARCHAR(32),        -- startup|growth|scale|enterprise
-    category VARCHAR(64),     -- crm|marketing|cs|analytics|cpq|integration
-    typical_tools INT,        -- number of tools in category
-    avg_tool_count INT,       -- total typical tool count at this stage
-    avg_monthly_spend DECIMAL(12,2),
-    integration_complexity VARCHAR(32), -- none|basic|intermediate|advanced
-    admin_ftes_required DECIMAL(4,1),
-    typical_platforms TEXT    -- comma-separated vendor names
-);
+The `stage_tool_profile` table maps company stage to tool stack characteristics:
 
-INSERT INTO stage_tool_profile VALUES
-('STP-001', 'startup', 'crm', 1, 3, 1500.00, 'none', 0.3, 'HubSpot Starter, Pipedrive, Excel'),
-('STP-002', 'growth', 'crm', 1, 8, 8500.00, 'basic', 1.5, 'Salesforce, HubSpot Pro'),
-('STP-003', 'scale', 'crm', 1, 22, 45000.00, 'intermediate', 4.0, 'Salesforce Enterprise + CPQ'),
-('STP-004', 'enterprise', 'crm', 2, 45, 150000.00, 'advanced', 8.0, 'Salesforce Unlimited, custom objects');
-```
+| Stage | Total Tools | Monthly Spend | Integration Complexity | Admin FTEs | Typical Platforms |
+|---|---|---|---|---|---|
+| Startup | 3 | $1,500 | None | 0.3 | HubSpot Starter, Pipedrive, Excel |
+| Growth | 8 | $8,500 | Basic | 1.5 | Salesforce, HubSpot Pro |
+| Scale | 22 | $45,000 | Intermediate | 4.0 | Salesforce Enterprise + CPQ |
+| Enterprise | 45 | $150,000 | Advanced | 8.0 | Salesforce Unlimited, custom objects |
 
 ### 25.3.3 RevOps Span of Control Model
 
-```sql
--- Recommended RevOps staffing ratios by stage
-CREATE TABLE revops_staffing_model (
-    stage VARCHAR(32) PRIMARY KEY,
-    min_revops_ftes INT,
-    max_revops_ftes INT,
-    ratio_gtm_to_revops VARCHAR(32), -- e.g., "20:1", "30:1"
-    ratio_revops_to_crm_admins DECIMAL(4,1),
-    recommended_specializations TEXT,
-    common_reporting_structure VARCHAR(128),
-    typical_budget_pct_of_revenue DECIMAL(6,4)
-);
+The `revops_staffing_model` table defines recommended RevOps team sizes by stage:
 
-INSERT INTO revops_staffing_model VALUES
-('startup', 0, 1, 'part-time', 0.0, 'none', 'Founder/CEO', 0.001),
-('growth', 1, 5, '20:1 to 30:1', 3.0, 'Generalist + admin', 'VP Sales or CFO', 0.003),
-('scale', 5, 15, '25:1 to 40:1', 5.0, 'Sales Ops, Mktg Ops, CS Ops, Analytics, Systems', 'CRO or CFO', 0.005),
-('enterprise', 15, 50, '30:1 to 50:1', 8.0, 'All specializations + Deal Desk, RI', 'CRO or CFO', 0.007);
-```
+| Stage | RevOps FTEs | GTM:RevOps Ratio | Specializations | Reports To | Budget % of Revenue |
+|---|---|---|---|---|---|
+| Startup | 0-1 | Part-time | None | Founder/CEO | 0.1% |
+| Growth | 1-5 | 20:1 to 30:1 | Generalist + admin | VP Sales or CFO | 0.3% |
+| Scale | 5-15 | 25:1 to 40:1 | Sales Ops, Mktg Ops, CS Ops, Analytics, Systems | CRO or CFO | 0.5% |
+| Enterprise | 15-50 | 30:1 to 50:1 | All specializations + Deal Desk, RI | CRO or CFO | 0.7% |
 
 ---
 
@@ -494,43 +472,44 @@ INSERT INTO revops_staffing_model VALUES
 
 ### 25.4.3 Stage Transition Readiness Score
 
-```sql
--- Evaluate readiness to transition to the next stage
-CREATE FUNCTION calculate_transition_score(
-    p_current_stage VARCHAR(32),
-    p_arr DECIMAL(12,2),
-    p_gtm_headcount INT,
-    p_revops_ftes INT,
-    p_crm_maturity INT,       -- 1-5
-    p_process_coverage DECIMAL(5,2), -- 0-100
-    p_forecast_maturity INT,   -- 1-5
-    p_data_quality_score DECIMAL(5,2) -- 0-100
-) RETURNS DECIMAL(5,2)
-BEGIN
-    DECLARE score DECIMAL(5,2);
-    -- Weighted scoring based on stage transition factors
-    CASE p_current_stage
-        WHEN 'startup' THEN
-            score := (p_arr / 10000000 * 30) +       -- Revenue readiness: 30%
-                     (p_crm_maturity * 20) +          -- CRM foundation: 20%
-                     (p_process_coverage * 25) +      -- Process documentation: 25%
-                     (p_data_quality_score * 25);      -- Data quality: 25%
-        WHEN 'growth' THEN
-            score := (p_arr / 50000000 * 25) +
-                     (p_revops_ftes / 5 * 20) +
-                     (p_gtm_headcount / 100 * 15) +
-                     (p_forecast_maturity * 20) +
-                     (p_data_quality_score * 20);
-        WHEN 'scale' THEN
-            score := (p_arr / 200000000 * 20) +
-                     (p_revops_ftes / 15 * 20) +
-                     (p_process_coverage * 20) +
-                     (p_crm_maturity * 20) +
-                     (p_data_quality_score * 20);
-        ELSE SET score = 100;
-    END CASE;
-    RETURN LEAST(score, 100);
-END;
+The stage transition readiness score evaluates whether a company has the operational foundation to advance to the next stage. It is computed as a weighted sum of readiness dimensions, capped at 100.
+
+**Scoring matrix:**
+
+| From Stage | Dimension | Weight | Scoring Formula |
+|---|---|---|---|
+| Startup → Growth | Revenue readiness | 30% | (ARR / $10M) × 30 |
+| | CRM maturity (1-5) | 20% | score × 20 |
+| | Process documentation (0-100) | 25% | coverage × 0.25 |
+| | Data quality (0-100) | 25% | score × 0.25 |
+| Growth → Scale | Revenue readiness | 25% | (ARR / $50M) × 25 |
+| | RevOps FTEs | 20% | (FTEs / 5) × 20 |
+| | GTM headcount | 15% | (headcount / 100) × 15 |
+| | Forecast maturity (1-5) | 20% | score × 20 |
+| | Data quality (0-100) | 20% | score × 0.20 |
+| Scale → Enterprise | Revenue readiness | 20% | (ARR / $200M) × 20 |
+| | RevOps FTEs | 20% | (FTEs / 15) × 20 |
+| | Process documentation (0-100) | 20% | coverage × 0.20 |
+| | CRM maturity (1-5) | 20% | score × 20 |
+| | Data quality (0-100) | 20% | score × 0.20 |
+
+Each dimension score is weighted and summed, then capped at 100: **Score = MIN(SUM(weighted_dimensions), 100)**.
+
+```mermaid
+flowchart LR
+    A[ARR] --> W[Apply Stage Weights]
+    B[CRM Maturity] --> W
+    C[Process Coverage] --> W
+    D[Data Quality] --> W
+    E[RevOps FTEs] --> W
+    F[Forecast Maturity] --> W
+    G[GTM Headcount] --> W
+    W --> S[Weighted Sum]
+    S --> C1{Cap at 100?}
+    C1 -->|Yes| R[Score = weighted sum]
+    C1 -->|No| R2[Score = 100]
+    R --> O[Final Readiness Score 0-100]
+    R2 --> O
 ```
 
 ---

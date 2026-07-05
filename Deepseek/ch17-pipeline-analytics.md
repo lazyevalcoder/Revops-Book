@@ -88,65 +88,28 @@ flowchart TD
 
 #### Pipeline Fact Table
 
-```sql
-CREATE TABLE fact_pipeline (
-    pipeline_id         INT PRIMARY KEY,
-    opportunity_id       VARCHAR(64) NOT NULL,
-    account_id           VARCHAR(64),
-    owner_id             VARCHAR(64),
-    pipeline_type        VARCHAR(32),   -- 'new_business', 'expansion', 'channel', 'renewal'
-    source_category      VARCHAR(64),   -- 'inbound', 'outbound', 'partner', 'event', 'reactivation'
-    source_detail        VARCHAR(256),  -- Specific campaign or channel
-    current_stage        VARCHAR(64),
-    previous_stage       VARCHAR(64),
-    deal_value           DECIMAL(14,2), -- Total deal value
-    probability_pct      DECIMAL(5,2),  -- Stage-based or custom probability
-    weighted_value       DECIMAL(14,2), -- deal_value * probability_pct / 100
-    created_date         DATE,
-    entered_stage_date   DATE,
-    expected_close_date  DATE,
-    actual_close_date    DATE,
-    closed_won_flag      BOOLEAN,
-    closed_lost_flag     BOOLEAN,
-    closed_lost_reason   VARCHAR(256),
-    days_in_stage        INT,
-    total_age_days       INT,
-    last_activity_date   DATE,
-    forecast_category    VARCHAR(32),   -- 'commit', 'upside', 'pipeline', 'omitted'
-    cohort_month         DATE,
-    territory_id         VARCHAR(64),
-    product_line         VARCHAR(64),
-    insert_ts            TIMESTAMP,
-    update_ts            TIMESTAMP
-);
-```
+The `fact_pipeline` table captures every qualified opportunity:
+
+- **Identifiers:** pipeline_id, opportunity_id, account_id, owner_id
+- **Classification:** pipeline_type (new_business / expansion / channel / renewal), source_category (inbound / outbound / partner / event / reactivation), source_detail, product_line, territory_id
+- **Stage:** current_stage, previous_stage
+- **Value:** deal_value, probability_pct, weighted_value (= deal_value × probability_pct / 100)
+- **Dates:** created_date, entered_stage_date, expected_close_date, actual_close_date
+- **Outcome:** closed_won_flag, closed_lost_flag, closed_lost_reason
+- **Derived:** days_in_stage, total_age_days, last_activity_date
+- **Forecast:** forecast_category (commit / upside / pipeline / omitted), cohort_month
+- **Audit:** insert_ts, update_ts
 
 #### Pipeline Coverage View
 
-```sql
-CREATE VIEW v_pipeline_coverage AS
-SELECT
-    owner_id,
-    territory_id,
-    SUM(deal_value) AS total_pipeline_value,
-    SUM(CASE
-        WHEN current_stage IN ('Negotiation', 'Proposal')
-        THEN deal_value
-        ELSE 0
-    END) AS late_stage_value,
-    SUM(CASE
-        WHEN forecast_category = 'commit'
-        THEN deal_value
-        ELSE 0
-    END) AS commit_value,
-    SUM(weighted_value) AS weighted_pipeline,
-    COUNT(DISTINCT opportunity_id) AS deal_count,
-    ROUND(AVG(DATEDIFF(day, entered_stage_date, GETDATE())), 1) AS avg_stage_dwell
-FROM fact_pipeline
-WHERE closed_won_flag = FALSE
-  AND closed_lost_flag = FALSE
-GROUP BY owner_id, territory_id;
-```
+The `v_pipeline_coverage` view aggregates pipeline metrics per rep and territory (excluding closed-won and closed-lost):
+
+- **total_pipeline_value** — sum of all deal values
+- **late_stage_value** — sum of deal values in Negotiation / Proposal stages
+- **commit_value** — sum of deal values marked as forecast category 'commit'
+- **weighted_pipeline** — sum of probability-weighted values
+- **deal_count** — distinct opportunity count
+- **avg_stage_dwell** — average days since stage entry
 
 #### Pipeline Dimension Model
 

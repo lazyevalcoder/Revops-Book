@@ -340,39 +340,21 @@ erDiagram
 
 #### RACI Matrix Table Structure
 
-```plsql
-CREATE TABLE dim_raci_matrix (
-    matrix_id             VARCHAR(64) PRIMARY KEY,
-    process_id            VARCHAR(64) NOT NULL,
-    activity_name         VARCHAR(256) NOT NULL,
-    activity_number       INT NOT NULL,
-    role_name             VARCHAR(128) NOT NULL,
-    responsibility        VARCHAR(4) NOT NULL,  -- 'R', 'A', 'C', 'I'
-    notes                 TEXT,
-    FOREIGN KEY (process_id) REFERENCES dim_process(process_id)
-);
-```
+The `dim_raci_matrix` table captures role-responsibility assignments per process activity:
+
+- **Identifiers:** matrix_id, process_id (FK)
+- **Activity:** activity_name, activity_number
+- **Assignment:** role_name, responsibility (R / A / C / I), notes
 
 #### Improvement Tracking Table
 
-```plsql
-CREATE TABLE fact_improvement (
-    improvement_id        VARCHAR(64) PRIMARY KEY,
-    process_id            VARCHAR(64) NOT NULL,
-    problem_statement     TEXT NOT NULL,
-    root_cause            TEXT NOT NULL,
-    proposed_change       TEXT NOT NULL,
-    impact_estimate       TEXT,                   -- Expected improvement
-    implementation_date   DATE,
-    pilot_group           VARCHAR(128),
-    baseline_value        DECIMAL(12,2),
-    post_implementation_value DECIMAL(12,2),
-    improvement_pct       DECIMAL(5,2),
-    sustained_flag        BOOLEAN DEFAULT FALSE,
-    owner                 VARCHAR(128),
-    status                VARCHAR(32)             -- 'proposed', 'pilot', 'implemented', 'abandoned'
-);
-```
+The `fact_improvement` table tracks process improvement initiatives from identification to outcome:
+
+- **Identifiers:** improvement_id, process_id (FK)
+- **Problem definition:** problem_statement, root_cause, proposed_change, impact_estimate
+- **Timeline:** implementation_date, pilot_group
+- **Results:** baseline_value, post_implementation_value, improvement_pct, sustained_flag
+- **Accountability:** owner, status (proposed / pilot / implemented / abandoned)
 
 ---
 

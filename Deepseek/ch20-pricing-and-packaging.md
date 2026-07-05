@@ -216,51 +216,26 @@ erDiagram
 
 #### Packaging Configuration Table
 
-```plsql
-CREATE TABLE dim_packaging (
-    package_id            VARCHAR(64) PRIMARY KEY,
-    package_name          VARCHAR(128) NOT NULL,
-    package_tier          INT NOT NULL,          -- 1=Basic, 2=Pro, 3=Enterprise
-    package_type          VARCHAR(32),           -- 'tier', 'module', 'bundle'
-    monthly_price         DECIMAL(12,2),
-    annual_price          DECIMAL(12,2),
-    annual_discount_pct   DECIMAL(5,2),
-    target_segment        VARCHAR(64),
-    active_flag           BOOLEAN DEFAULT TRUE,
-    effective_date        DATE NOT NULL,
-    end_date              DATE
-);
+The `dim_packaging` table defines each package offering:
 
-CREATE TABLE dim_package_feature (
-    feature_id            VARCHAR(64) PRIMARY KEY,
-    package_id            VARCHAR(64) NOT NULL,
-    feature_name          VARCHAR(128) NOT NULL,
-    feature_category      VARCHAR(64),
-    feature_limit         VARCHAR(128),          -- e.g., '5 users', '10K records'
-    is_highlight_flag     BOOLEAN DEFAULT FALSE,
-    display_order         INT
-);
-```
+- **Identifiers:** package_id, package_name
+- **Tiering:** package_tier (1=Basic, 2=Pro, 3=Enterprise), package_type (tier / module / bundle)
+- **Pricing:** monthly_price, annual_price, annual_discount_pct
+- **Segmentation:** target_segment, active_flag, effective_date, end_date
+
+The `dim_package_feature` table tracks features included in each package:
+
+- **Identifiers:** feature_id, package_id (FK)
+- **Feature:** feature_name, feature_category, feature_limit (e.g., "5 users"), is_highlight_flag, display_order
 
 #### Price Elasticity Model Input Table
 
-```plsql
-CREATE TABLE fact_price_test (
-    test_id               VARCHAR(64) PRIMARY KEY,
-    product_id            VARCHAR(64) NOT NULL,
-    test_start_date       DATE NOT NULL,
-    test_end_date         DATE,
-    test_group            VARCHAR(32),           -- 'A' (control), 'B' (variant)
-    current_price         DECIMAL(12,2) NOT NULL,
-    test_price            DECIMAL(12,2),
-    conversion_count      INT,
-    total_impressions     INT,
-    revenue_at_current    DECIMAL(14,2),
-    revenue_at_test       DECIMAL(14,2),
-    churn_rate_at_current DECIMAL(5,2),
-    churn_rate_at_test    DECIMAL(5,2)
-);
-```
+The `fact_price_test` table captures A/B price experiment results:
+
+- **Identifiers:** test_id, product_id
+- **Timing:** test_start_date, test_end_date, test_group (control / variant)
+- **Prices:** current_price, test_price
+- **Results:** conversion_count, total_impressions, revenue_at_current, revenue_at_test, churn_rate_at_current, churn_rate_at_test
 
 ---
 

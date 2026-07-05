@@ -101,53 +101,27 @@ The business logic for stage assignment must be explicit and version-controlled.
 
 #### Funnel Fact Table
 
-```sql
-CREATE TABLE fact_funnel_stage (
-    stage_id            INT PRIMARY KEY,
-    entity_id           VARCHAR(64),        -- Lead ID, Contact ID, or Account ID
-    entity_type         VARCHAR(32),         -- 'lead', 'contact', 'account'
-    current_stage       VARCHAR(64),         -- Stage name
-    previous_stage      VARCHAR(64),         -- Prior stage for transition calc
-    stage_entered_at    TIMESTAMP,           -- When entity entered this stage
-    stage_exited_at     TIMESTAMP,           -- When entity exited (NULL if current)
-    stage_duration_days DECIMAL(10,2),       -- Computed duration
-    converted_flag      BOOLEAN,             -- Did entity advance to next stage?
-    cohort_month        DATE,                -- First-touch cohort
-    cohort_source       VARCHAR(128),        -- Original source attribution
-    account_id          VARCHAR(64),         -- Related account FK
-    opportunity_id      VARCHAR(64),         -- Related opportunity FK
-    amount              DECIMAL(14,2),       -- Deal value if applicable
-    insert_ts           TIMESTAMP,
-    update_ts           TIMESTAMP
-);
-```
+The `fact_funnel_stage` table tracks every entity's position in the funnel:
+
+- **Identifiers:** stage_id, entity_id, entity_type (lead / contact / account), account_id, opportunity_id
+- **Stage tracking:** current_stage, previous_stage, stage_entered_at, stage_exited_at, stage_duration_days
+- **Conversion:** converted_flag (whether entity advanced to the next stage)
+- **Cohort attribution:** cohort_month (first-touch), cohort_source
+- **Value:** amount (deal value at this stage)
+- **Audit:** insert_ts, update_ts
 
 #### Funnel Conversion Summary View
 
 A summary view aggregates conversion behavior across cohorts and dimensions:
 
-```sql
-CREATE VIEW v_funnel_conversion AS
-SELECT
-    cohort_month,
-    cohort_source,
-    current_stage,
-    COUNT(DISTINCT entity_id) AS entity_count,
-    COUNT(DISTINCT CASE WHEN converted_flag THEN entity_id END) AS converted_count,
-    ROUND(
-        COUNT(DISTINCT CASE WHEN converted_flag THEN entity_id END) * 100.0 /
-        NULLIF(COUNT(DISTINCT entity_id), 0), 1
-    ) AS conversion_rate_pct,
-    ROUND(AVG(stage_duration_days), 1) AS avg_days_in_stage,
-    ROUND(
-        AVG(CASE WHEN converted_flag THEN stage_duration_days END), 1
-    ) AS avg_days_converted,
-    ROUND(
-        AVG(CASE WHEN NOT converted_flag THEN stage_duration_days END), 1
-    ) AS avg_days_not_converted
-FROM fact_funnel_stage
-GROUP BY cohort_month, cohort_source, current_stage;
-```
+The `v_funnel_conversion` summary aggregates key metrics per cohort and stage:
+
+- **entity_count** — distinct entities in each cohort/stage group
+- **converted_count** — entities that advanced to the next stage
+- **conversion_rate_pct** = converted_count / entity_count × 100
+- **avg_days_in_stage** — average duration across all entities in this stage
+- **avg_days_converted** — average duration for entities that advanced
+- **avg_days_not_converted** — average duration for entities that dropped out
 
 #### Funnel Dimension Model
 

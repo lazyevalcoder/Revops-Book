@@ -356,65 +356,28 @@ erDiagram
 
 ### 24.3.2 Experiment Results Table
 
-```sql
-CREATE TABLE experiment_results (
-    result_id VARCHAR(64) PRIMARY KEY,
-    experiment_id VARCHAR(64) REFERENCES experiment(id),
-    variant_name VARCHAR(32),
-    metric_name VARCHAR(128),
-    sample_size INT,
-    metric_value DECIMAL(18,6),
-    metric_std_dev DECIMAL(18,6),
-    lift_vs_control DECIMAL(10,6),
-    lift_pct DECIMAL(8,4),
-    p_value DECIMAL(10,6),
-    ci_lower_95 DECIMAL(18,6),
-    ci_upper_95 DECIMAL(18,6),
-    significant BOOLEAN,
-    powered BOOLEAN,
-    analyzed_at TIMESTAMP,
-    analyzer VARCHAR(64)
-);
+The `experiment_results` table stores per-variant results for each experiment:
 
--- Example results row (hypothetical lead response experiment)
-INSERT INTO experiment_results VALUES
-('ER-2026-001', 'EXP-2026-001', 'treatment',
- 'mql_to_opp_rate', 412, 0.184, 0.038,
- 0.047, 0.344, 0.008, 0.021, 0.073,
- TRUE, TRUE, NOW(), 'jdoe');
-```
+- **Identifiers:** result_id, experiment_id (FK), variant_name
+- **Metric:** metric_name, sample_size, metric_value, metric_std_dev
+- **Treatment effect:** lift_vs_control, lift_pct
+- **Statistical significance:** p_value, ci_lower_95, ci_upper_95, significant, powered
+- **Audit:** analyzed_at, analyzer
+
+The example row for experiment EXP-2026-001 (lead response test) records: treatment variant on the `mql_to_opp_rate` metric with sample size 412, a lift of +34.4% over control (p = 0.008, 95% CI [0.021, 0.073]), flagged as both significant and adequately powered.
 
 ### 24.3.3 Experiment Registry Schema
 
-```sql
--- Central experiment registry for organizational learning
-CREATE TABLE experiment_registry (
-    experiment_id VARCHAR(64) PRIMARY KEY,
-    name VARCHAR(255),
-    hypothesis TEXT,
-    domain VARCHAR(64),           -- lead_mgmt|opp_mgmt|pricing|cs|campaign
-    experiment_type VARCHAR(32),
-    start_date DATE,
-    end_date DATE,
-    treatment_description TEXT,
-    control_description TEXT,
-    primary_metric VARCHAR(128),
-    primary_effect DECIMAL(10,6),
-    p_value DECIMAL(10,6),
-    significant BOOLEAN,
-    decision VARCHAR(32),
-    revenue_impact_estimate DECIMAL(18,2),
-    cost_of_change DECIMAL(18,2),
-    net_impact DECIMAL(18,2),
-    key_learnings TEXT,
-    link_to_docs VARCHAR(512),
-    created_at TIMESTAMP DEFAULT NOW()
-);
+The `experiment_registry` table serves as the central knowledge base for all experiments:
 
--- Index for experiment meta-analysis
-CREATE INDEX idx_registry_domain ON experiment_registry(domain);
-CREATE INDEX idx_registry_significant ON experiment_registry(significant);
-```
+- **Identifiers:** experiment_id, name, hypothesis
+- **Classification:** domain (lead_mgmt / opp_mgmt / pricing / cs / campaign), experiment_type
+- **Timing:** start_date, end_date
+- **Design:** treatment_description, control_description
+- **Primary results:** primary_metric, primary_effect, p_value, significant
+- **Business impact:** decision, revenue_impact_estimate, cost_of_change, net_impact
+- **Knowledge:** key_learnings, link_to_docs, created_at
+- **Indexed by:** domain and significant (for cross-experiment meta-analysis)
 
 ---
 

@@ -301,49 +301,24 @@ erDiagram
 
 #### PLG Conversion Funnel Table Structure
 
-```plsql
-CREATE TABLE fact_plg_conversion (
-    conversion_id          VARCHAR(64) PRIMARY KEY,
-    user_id                VARCHAR(64) NOT NULL,
-    account_id             VARCHAR(64),
-    signup_date            DATE NOT NULL,
-    activated_date         DATE,
-    pql_date               DATE,
-    trial_start_date       DATE,
-    trial_end_date         DATE,
-    conversion_date        DATE,
-    conversion_type        VARCHAR(32),  -- 'free', 'self-serve', 'sales-assisted'
-    first_payment_amount   DECIMAL(12,2),
-    first_payment_date     DATE,
-    channel                VARCHAR(32),  -- 'organic', 'referral', 'paid', 'viral'
-    source_campaign        VARCHAR(128),
-    days_to_activate       INT,
-    days_to_pql            INT,
-    days_to_convert        INT
-);
-```
+The `fact_plg_conversion` table tracks PLG funnel progression:
+
+- **Identifiers:** conversion_id, user_id, account_id
+- **Funnel milestones:** signup_date, activated_date, pql_date, trial_start_date, trial_end_date, conversion_date
+- **Conversion type:** conversion_type (free / self-serve / sales-assisted)
+- **Payment:** first_payment_amount, first_payment_date
+- **Attribution:** channel (organic / referral / paid / viral), source_campaign
+- **Derived durations:** days_to_activate, days_to_pql, days_to_convert
 
 #### Market Expansion Tracking Model
 
-```plsql
-CREATE TABLE fact_market_expansion (
-    expansion_id          VARCHAR(64) PRIMARY KEY,
-    market_id             VARCHAR(32) NOT NULL,
-    target_segment        VARCHAR(64),
-    entry_date            DATE NOT NULL,
-    ramp_target_date      DATE,
-    actual_ramp_date      DATE,
-    initial_headcount     INT,
-    current_headcount     INT,
-    cost_to_date          DECIMAL(14,2),
-    revenue_to_date       DECIMAL(14,2),
-    pipeline_to_date      DECIMAL(14,2),
-    customers_won         INT,
-    target_revenue_yr1    DECIMAL(14,2),
-    target_revenue_yr2    DECIMAL(14,2),
-    target_revenue_yr3    DECIMAL(14,2)
-);
-```
+The `fact_market_expansion` table tracks new market entry performance:
+
+- **Identifiers:** expansion_id, market_id, target_segment
+- **Timeline:** entry_date, ramp_target_date, actual_ramp_date
+- **Capacity:** initial_headcount, current_headcount
+- **Results:** cost_to_date, revenue_to_date, pipeline_to_date, customers_won
+- **Targets:** target_revenue_yr1, target_revenue_yr2, target_revenue_yr3
 
 ---
 

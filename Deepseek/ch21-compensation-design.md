@@ -274,41 +274,22 @@ erDiagram
 
 #### Attainment Tracking Table
 
-```plsql
-CREATE TABLE fact_attainment (
-    attainment_id         VARCHAR(64) PRIMARY KEY,
-    rep_id                VARCHAR(64) NOT NULL,
-    period_id             VARCHAR(32) NOT NULL,
-    plan_id               VARCHAR(64) NOT NULL,
-    quota_amount          DECIMAL(14,2) NOT NULL,
-    booked_revenue        DECIMAL(14,2) DEFAULT 0,
-    recognized_revenue    DECIMAL(14,2) DEFAULT 0,
-    commissionable_revenue DECIMAL(14,2) DEFAULT 0,
-    attainment_pct        DECIMAL(5,2),
-    clawback_amount       DECIMAL(12,2) DEFAULT 0,
-    commission_earned     DECIMAL(12,2) DEFAULT 0,
-    commission_paid       DECIMAL(12,2) DEFAULT 0,
-    payment_date          DATE,
-    notes                 TEXT
-);
-```
+The `fact_attainment` table tracks each rep's quota attainment and commission:
+
+- **Identifiers:** attainment_id, rep_id, period_id, plan_id
+- **Revenue:** quota_amount, booked_revenue, recognized_revenue, commissionable_revenue
+- **Calculated:** attainment_pct, commission_earned
+- **Clawback and payment:** clawback_amount, commission_paid, payment_date
+- **Notes:** notes
 
 #### Territory Fairness Scoring Table
 
-```plsql
-CREATE TABLE dim_territory_quality (
-    territory_id          VARCHAR(64) PRIMARY KEY,
-    territory_name        VARCHAR(128),
-    total_accounts        INT,
-    total_potential_annual DECIMAL(14,2),
-    installed_base_revenue DECIMAL(14,2),
-    competitive_intensity  DECIMAL(3,2),        -- 1.0 = average, >1.0 = more competitive
-    market_growth_rate     DECIMAL(5,2),
-    territory_maturity     VARCHAR(32),           -- 'new', 'developing', 'mature'
-    quality_score          DECIMAL(5,2),          -- Composite: higher = better territory
-    quota_adjustment_factor DECIMAL(5,4)          -- Multiplier applied to base quota
-);
-```
+The `dim_territory_quality` table scores each territory for fairness adjustments:
+
+- **Identifiers:** territory_id, territory_name
+- **Market characteristics:** total_accounts, total_potential_annual, installed_base_revenue
+- **Environment:** competitive_intensity (1.0 = average), market_growth_rate, territory_maturity (new / developing / mature)
+- **Score and adjustment:** quality_score (composite), quota_adjustment_factor (multiplier on base quota)
 
 ---
 
