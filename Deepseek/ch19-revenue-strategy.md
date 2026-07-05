@@ -45,12 +45,33 @@ A growth lever is a controllable input that, when adjusted, produces a predictab
 
 The leverage of each lever depends on the business model (Ch2) and the company's maturity stage:
 
-| Company Stage | Highest-Leverage Growth Levers |
-|---|---|
-| Early (0-10 customers) | Acquisition, Price |
-| Growth (10-100 customers) | Acquisition, Velocity |
-| Scale (100-1000 customers) | Expansion, Retention |
-| Mature (1000+ customers) | Expansion, Price, Retention |
+| Company Stage | Highest-Leverage Growth Levers | Rationale |
+|---|---|---|
+| Early (0-10 customers) | Acquisition, Price | Need initial customers and revenue; brand and product are unproven |
+| Growth (10-100 customers) | Acquisition, Velocity | Market share and credibility are the priority; speed compounds growth |
+| Scale (100-1000 customers) | Expansion, Retention | Existing customer base is large enough that retention directly protects revenue |
+| Mature (1000+ customers) | Expansion, Price, Retention | New acquisition is saturated; price changes have zero COGS and scale across the entire base |
+
+#### Growth Lever Allocation Framework
+
+Choosing between growth levers requires comparing them across multiple dimensions simultaneously. Use this weighted decision matrix:
+
+| Criterion | Weight | Scoring (1-5) |
+|-----------|--------|---------------|
+| Expected ROI | 25% | 5 = >5:1 return, 3 = 2-3:1, 1 = <1:1 |
+| Time to Impact | 20% | 5 = <3 months, 3 = 6-12 months, 1 = >18 months |
+| Implementation Complexity | 20% | 5 = existing capability, 3 = moderate build, 1 = new function needed |
+| Execution Risk | 20% | 5 = <10% failure probability, 3 = 30-50%, 1 = >70% |
+| Organizational Capacity | 15% | 5 = dedicated team exists, 3 = can staff, 1 = no available bandwidth |
+
+**How to apply.** Score each lever 1-5 on each criterion. Multiply each score by its weight and sum. Allocate budget proportional to weighted scores, then sanity-check against strategic priorities.
+
+**Example.** A $50M ARR company evaluating three levers with $5M to invest:
+- **Acquisition:** ROI 2:1 (3), 6-month impact (3), moderate complexity (3), 30% risk (3), capacity available (4) → 3.15
+- **Retention:** ROI 5:1 (5), 9-month impact (2), high complexity (2), 20% risk (4), limited capacity (2) → 3.05
+- **Expansion:** ROI 3:1 (3), 4-month impact (4), moderate complexity (3), 25% risk (3), capacity available (4) → 3.35
+
+Result: Expansion scores highest. Proportional allocation: $1.7M expansion, $1.6M acquisition, $1.6M retention. The retention investment is tied — its high ROI is offset by longer time-to-impact and limited current capacity.
 
 #### Product-Led Growth (PLG)
 
@@ -74,6 +95,22 @@ PLG is a go-to-market model where the product itself drives acquisition, retenti
 - **Metrics shift.** Free-to-paid conversion rate, time-to-value, and expansion rate become as important as traditional pipeline metrics.
 
 **PLG is not for every business.** Products with high implementation complexity, long time-to-value, or high price points are poor candidates for pure PLG. Many organizations adopt a hybrid model where PLG serves the mid-market and sales-led serves enterprise.
+
+#### PLG Applicability Assessment
+
+Not every product is suited for PLG. Evaluate your product against these criteria:
+
+| Criterion | Pass Condition | Why It Matters |
+|-----------|---------------|----------------|
+| Implementation complexity | User derives value in <30 minutes without help | PLG requires zero-touch value delivery |
+| Price point | ACV <$10K for self-serve; <$1K for pure PLG | High prices require a sales conversation |
+| Buyer process | Single user can decide to adopt and pay | Multi-stakeholder purchasing blocks self-serve |
+| Product complexity | Core value is demonstrable without training | If users need demos, they need salespeople |
+| Market norms | Target segment expects self-serve options | Enterprise buyers expect relationships and support |
+
+**Scoring guide.** 5/5 pass = strong PLG candidate. 3-4/5 = hybrid model recommended (PLG for mid-market, sales-led for enterprise). <3/5 = stay sales-led and invest in product readiness first.
+
+*Cross-reference: the Growth Motion Selection Process in Section 2 provides the full decision tree with ACV tiers and implementation effort thresholds.*
 
 #### Sales-Led Growth (SLG)
 
@@ -135,6 +172,21 @@ Market expansion is the strategic decision to enter new geographic regions, cust
 - **Compensation design.** Do sellers in the new market have different commission rates? Do they have a ramp period with guaranteed compensation?
 - **Territory design.** How is the new market divided into territories? What is the account assignment logic? (See Ch5: Territory and Segmentation.)
 - **Tech stack readiness.** Does the existing CRM, billing, and analytics infrastructure support the new market? Are there language, currency, or compliance requirements?
+
+#### Market Expansion Readiness Scorecard
+
+Before entering a new market, assess readiness across six dimensions. Each must pass its minimum threshold:
+
+| Dimension | Minimum Threshold | Assessment Question |
+|-----------|-----------------|-------------------|
+| Product Readiness | Core feature set supports market requirements (localization, compliance, integrations) | Does the product meet regulatory and language requirements? |
+| Capacity Readiness | Sales capacity is staffed and ramped before launch target | Are reps hired with enough time to ramp (typically 3-6 months)? |
+| Territory Readiness | Target accounts are identified, enriched, and assigned | Is there a named account list with coverage plan? |
+| Comp Readiness | Compensation plans are designed and communicated | Do sellers know how they will be paid for new-market deals? |
+| Tech Readiness | CRM, billing, and analytics support the new market | Can the tech stack handle currency, language, and compliance needs? |
+| Process Readiness | Lead-to-cash is adapted for local requirements | Have contracting, billing, and compliance processes been adapted? |
+
+**Decision rule.** Pass 5 of 6 to proceed. If 3-4 pass, proceed with a limited pilot only. If fewer than 3 pass, defer 6-12 months and address gaps in priority order: Product → Process → Tech first (foundational), then Territory → Comp → Capacity (executional).
 
 #### M&A Integration
 
@@ -344,6 +396,8 @@ The `fact_market_expansion` table tracks new market entry performance:
 | Viral Coefficient | Average number of invitations sent per user × conversion rate | >1.0 for viral growth |
 | Self-Serve Close % | % of paid conversions with no human touch | 30-80% |
 
+**Compound conversion.** Overall free-to-paid conversion is the product of each stage rate, not a single number. Example: 40% signup→activation × 25% activation→PQL × 30% PQL→paid = 3% overall. To improve the overall rate, find and fix the weakest stage — a 10-percentage-point improvement in the weakest stage often moves the overall rate more than a 20-point improvement in the strongest.
+
 #### Market Expansion Metrics
 
 | Metric | Definition | Purpose |
@@ -392,7 +446,41 @@ The `fact_market_expansion` table tracks new market entry performance:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A $50M ARR company has $5M to invest across growth levers. Historical data shows acquisition spend has a 2:1 ROI, retention investment has a 5:1 ROI, and expansion programs have a 3:1 ROI. Which allocation is most likely to maximize revenue impact?
+   a) All $5M in acquisition
+   b) $2.5M acquisition, $2M retention, $500K expansion
+   c) $1M acquisition, $2.5M retention, $1.5M expansion
+   d) $5M equally split across all three
+
+2. A PLG company tracks users through signup → activation → PQL → conversion. The signup-to-activation rate is 40%, activation-to-PQL is 25%, and PQL-to-paid conversion is 30%. What is the overall free-to-paid conversion rate?
+   a) 1.5%
+   b) 3.0%
+   c) 10.0%
+   d) 24.0%
+
+3. A company acquired a competitor and needs to merge two CRMs, align overlapping territories, and harmonize compensation plans. Six months after close, sales productivity is down 25%. What was likely missed in the integration?
+   a) The brand name change
+   b) Pre-close assessment of system and process compatibility by RevOps
+   c) Marketing campaign alignment
+   d) Customer communication
+
+4. A company expanding from the US to Europe has signed 5 customers but each took 9 months to close (vs. 4 months in the US). Ramp time for new reps is 8 months (vs. 3 months at home). What does this suggest?
+   a) European customers are harder to win — this is normal
+   b) The market expansion lacked adequate capacity planning and readiness assessment before launch
+   c) European reps are less skilled
+   d) The product needs localization
+
+5. A mature company with $500M ARR uses all five growth levers. Which lever typically provides the highest ROI at this stage?
+   a) Acquisition — there is always more market to capture
+   b) Velocity — small improvements in sales cycle have outsized impact at scale
+   c) Price — a 5% price increase flows entirely to margin
+   d) Partner channel — new channel partners are easy to onboard
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 1: Growth Lever Allocation
 

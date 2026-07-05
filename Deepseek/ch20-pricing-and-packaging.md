@@ -318,7 +318,41 @@ The `fact_price_test` table captures A/B price experiment results:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A product saves customers $50K/year compared to the alternative. Competitors charge $8-12K/year. COGS is $2K/year. Using a value-based approach at 50% of value delivered, what is the recommended price?
+   a) $10,000
+   b) $15,000
+   c) $25,000
+   d) $50,000
+
+2. A company launches Good/Better/Best tiers. Six months later, 70% of new customers choose the middle tier, 20% choose Best, and 10% choose Good. What does this distribution suggest?
+   a) The tiers are poorly designed
+   b) The middle tier is likely the value sweet spot — the decoy effect is working as intended
+   c) Good tier pricing is too high
+   d) Best tier pricing is too low
+
+3. A company grandfathers existing customers at the old price after a 15% price increase. After 12 months, 85% of grandfathered customers are still on the old price. Revenue from the grandfathered cohort has not grown. What risk does this pose?
+   a) Customer satisfaction is too high
+   b) Revenue leakage at scale — grandfathered customers should be migrated with clear timelines
+   c) Price increases do not work
+   d) The company should not grandfather anyone
+
+4. A sales rep proposes a 35% discount on a product with 60% margin. The rep has authority up to 20%, manager up to 30%, and VP up to 40%. What is the correct approval path?
+   a) Rep approves it — 35% is within total authority
+   b) Manager approves it — 35% is between manager and VP thresholds
+   c) VP must approve — it exceeds the manager's 30% limit
+   d) Deal desk must review because it exceeds 30%
+
+5. A company measures price realization at 88%, average discount depth at 22%, and discount frequency at 55%. The CFO wants to improve price realization to 93%. What is the most direct intervention?
+   a) Raise list prices
+   b) Reduce discount frequency by enforcing reason codes and tightening the approval matrix
+   c) Fire the lowest-performing reps
+   d) Eliminate all discounts
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 1: Build a Pricing Model
 

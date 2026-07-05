@@ -281,9 +281,67 @@ These deals stayed in commit until the final week, then either slipped or were l
 
 ---
 
-### 6. Forecasting Methods
+### 6. Assessment
 
-#### Method 1: Stage-Weighted Pipeline
+#### 6.1 Knowledge Check
+
+1. A rep has a $2M commit number for the quarter. At quarterly close, the actual closed revenue is $1.6M, and $200K of commit deals slipped to next quarter. What is this rep's commit accuracy?
+   a) 70%
+   b) 80%
+   c) 90%
+   d) 100%
+
+2. A company's forecast consistently overestimates revenue by 8-12% quarter after quarter. Reps claim deals are "75% likely" but the historical close rate for deals at that stage is 40%. What is the likely root cause?
+   a) The company has good pipeline hygiene
+   b) Reps are systematically over-optimistic and the forecast lacks calibration
+   c) The sales cycle is too short
+   d) Marketing needs to generate more leads
+
+3. A company uses a hybrid forecast: a statistical model predicts $4.2M, reps collectively commit $5.0M. The final result is $4.5M. The model's MAPE is 7% and reps' MAPE is 11%. What should the company do next quarter?
+   a) Trust only the model
+   b) Trust only the reps
+   c) Use a weighted blend that gives more weight to the model since it is more accurate
+   d) Abandon forecasting entirely
+
+4. A late-stage deal ($500K, Negotiation stage) has been in Negotiation for 90 days with no new activity for 3 weeks. The rep still lists it as Commit. What should the manager do in the commit call?
+   a) Accept it — the rep knows the deal best
+   b) Challenge the commit — require evidence of next steps and a firm timeline
+   c) Move it to Pipeline automatically
+   d) Remove it from the forecast
+
+5. A company with 18-month average sales cycles and $100M ARR is considering ML-based forecasting. The data team has 12 quarters of clean historical data with 8,000 closed deals. Should they proceed with ML?
+   a) No — 8K deals is below the typical threshold of 10K+ and the sales cycle is long
+   b) Yes — any amount of data is sufficient
+   c) No — ML cannot forecast revenue
+   d) Yes — 8K deals and 12 quarters is enough for a simple model
+
+#### 6.2 Hands-On Exercises
+
+#### Exercise 1: Forecast Accuracy Calculation
+
+Using the following data, calculate commit accuracy, upside conversion, and overall forecast bias for Q3:
+
+| Rep | Commit | Upside | Actual Closed |
+|-----|--------|--------|---------------|
+| A | $800K | $400K | $750K |
+| B | $600K | $300K | $520K |
+| C | $1.0M | $500K | $1.1M |
+
+1. Calculate commit accuracy for each rep and as a team.
+2. What percentage of upside converted to closed revenue?
+3. Is there a systematic bias? Which rep needs coaching?
+4. If the team had used a stage-weighted pipeline of $2.8M instead of the commit total of $2.4M, would the forecast have been more accurate?
+
+#### Exercise 2: Forecast Method Selection
+
+A company has the following characteristics:
+- $200M ARR, 40% net new growth
+- 6-month average sales cycle
+- 500 closed deals per quarter
+- Stable market with predictable seasonality
+- No ML infrastructure
+
+Recommend a forecasting method. Justify your choice by comparing against the other four methods discussed in this chapter.
 
 The simplest quantitative forecast. Sum (deal value × stage probability) for all open opportunities. This is the default forecast in most CRMs.
 

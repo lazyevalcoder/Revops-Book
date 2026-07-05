@@ -460,7 +460,41 @@ Cut over teams one at a time over a 4-week window. Ran parallel operations for t
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company needs to track which products are sold on each opportunity, including quantity, list price, and discount per line item. Which relationship pattern should be used?
+   a) Opportunity → custom field with product names
+   b) Opportunity → OpportunityLineItem → PricebookEntry → Product2
+   c) Product2 → PricebookEntry directly
+   d) Contact → OpportunityLineItem → Product2
+
+2. A VP of Sales should see all opportunities in their region but should not be able to edit opportunities owned by other reps unless they are in their reporting hierarchy. Which CRM security layer addresses this?
+   a) Field-level security
+   b) Object-level permissions
+   c) Record-level access (sharing rules and role hierarchy)
+   d) Login IP restrictions
+
+3. A company needs to create a custom object for "Partner Deal Registration." What naming convention should the custom object API name follow?
+   a) PartnerDealRegistration
+   b) partner_deal_registration__c
+   c) Partner_Deal_Registration__c
+   d) PartnerDealRegistration_custom
+
+4. A company currently uses roles, manual data entry, and approval processes but no declarative automation (flows) or code. According to the automation maturity principle, what should they implement next?
+   a) Custom Apex triggers
+   b) Declarative automation (Flow/Workflow) before custom code
+   c) Third-party iPaaS
+   d) AI-based automation
+
+5. When a Lead is converted to a Contact, which standard CRM objects are typically created?
+   a) Contact, Account, and optionally an Opportunity
+   b) Contact and Account only
+   c) Contact and Opportunity only
+   d) Account and Opportunity only
+
+#### 6.2 Hands-On Exercises
 
 **Exercise 11.1 — Design a CRM Data Model**
 

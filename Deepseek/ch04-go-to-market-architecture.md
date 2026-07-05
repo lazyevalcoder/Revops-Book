@@ -330,7 +330,41 @@ Within a year, overall win rate improved 15%. SMB close rate stayed flat with fe
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A 200-person company has marketing reporting to the CMO, sales to the CRO, and customer success to the COO. There is no cross-functional GTM governance. What ownership model does this describe?
+   a) Pod-based
+   b) Function-led (siloed)
+   c) Center-led (hybrid)
+   d) Matrix organization
+
+2. Marketing generates 800 MQLs, SDRs accept 600 and pass 350 qualified meetings to AEs. What is the marketing-to-SDR handoff acceptance rate?
+   a) 43.8%
+   b) 58.3%
+   c) 75.0%
+   d) 85.7%
+
+3. A company with 30 AEs and 10 SDRs plans to expand to 5 new regions. Each region needs at least 2 AEs and 1 SDR. The current SDR:AE ratio is 1:3. The CRO wants 1:2. How many total SDRs are needed at the new ratio?
+   a) 15
+   b) 20
+   c) 25
+   d) 30
+
+4. A customer reports they were promised a feature during the sales cycle that the product does not have. This reveals a failure in which handoff?
+   a) Marketing to SDR
+   b) SDR to Sales
+   c) Sales to CS
+   d) CS to Sales
+
+5. Which GTM efficiency ratio would you use to determine whether a company can support more AEs without increasing sales engineering headcount?
+   a) SDR:AE ratio
+   b) SE:AE ratio
+   c) CS:Customer ratio
+   d) Marketing spend ratio
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 4.1: Design a GTM Architecture
 

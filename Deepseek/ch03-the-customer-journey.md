@@ -314,7 +314,41 @@ Within two quarters, ConstructCorp had a complete view of the customer journey. 
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A SaaS company improves its onboarding process and sees time-to-first-value drop from 30 days to 10 days. This improvement primarily affects which part of the customer journey?
+   a) Awareness
+   b) Evaluation
+   c) Purchase
+   d) Adoption
+
+2. A company finds that 25% of marketing leads never get contacted by sales, and 40% of closed-won customers experience a 2-week gap before their first CS call. What is the root cause?
+   a) Poor product quality
+   b) Weak handoff protocols
+   c) Insufficient marketing spend
+   d) Overpriced subscription tiers
+
+3. A customer health score combines product usage (40%), support tickets (25%), relationship strength (20%), and financial health (15%). A customer has strong usage and financials but has opened 8 support tickets this month. What color should the health band likely be?
+   a) Green
+   b) Yellow
+   c) Orange
+   d) Red
+
+4. A manufacturer evaluating an IoT platform sends the VP of Engineering to technical evaluations while the CFO separately leads procurement negotiations. These happen on different timelines with different success criteria. What concept does this illustrate?
+   a) Funnel acceleration
+   b) Divergent buying and user journeys
+   c) Handoff optimization
+   d) Account-based marketing
+
+5. A company benchmarks a 35% awareness-to-consideration rate and a 45% consideration-to-evaluation rate. The product team launches a new trial experience. Which metric would you watch first as a leading indicator of adoption improvement?
+   a) NPS score
+   b) Time-to-first-value
+   c) Annual churn rate
+   d) Customer acquisition cost
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 3.1: Map a Customer Journey
 

@@ -571,7 +571,41 @@ RevOps built a multi-dimensional health score model:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company has $10M starting ARR, lost $800K to churn, saw $200K in contraction, gained $1.5M from new customers, and $600K from expansion. What is the NRR?
+   a) 96%
+   b) 98%
+   c) 106%
+   d) 108%
+
+2. A customer with an annual contract at $50K logs in daily, has opened 0 support tickets this quarter, and responded to an NPS survey with a 9. Their CSM is concerned about renewal risk. What does this suggest about the health score model?
+   a) The model is accurate — the customer is clearly healthy
+   b) The model may overweight product usage and underweight relationship signals
+   c) The customer needs a higher-tier plan
+   d) The NPS score should be removed from the model
+
+3. A company runs a 90-day renewal motion starting at T-90. At T-60, the customer has not engaged with the renewal manager, has not logged in for 30 days, and has an open support escalation. What should the renewal status be?
+   a) On track — still 60 days left
+   b) At risk — requires immediate executive intervention
+   c) Auto-renew — the contract has an auto-renewal clause
+   d) Won — ignore the signals
+
+4. A CS team measures time-to-first-value (TTFV) at 45 days. Industry benchmark is 14 days. Which of the following would likely have the greatest impact on TTFV?
+   a) Reducing the product price
+   b) Redesigning the onboarding sequence to deliver a quick win in the first week
+   c) Hiring more CSMs
+   d) Sending weekly newsletters
+
+5. A company with 88% GRR and 112% NRR sees GRR drop to 84% while NRR stays at 112%. What does this divergence indicate?
+   a) Customers are expanding faster than ever
+   b) Logo churn is increasing but expansion revenue from remaining customers is masking the loss
+   c) The calculation is wrong
+   d) Pricing is too low
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 10.1: Design a Health Score Model
 

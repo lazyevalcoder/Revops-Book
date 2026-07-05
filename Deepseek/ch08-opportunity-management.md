@@ -445,7 +445,41 @@ RevOps designed and implemented stage exit criteria:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A deal has been in the "Negotiation" stage for 60 days with no change in amount, no new contacts added, and a close date that has slipped three times. What pipeline hygiene issue does this suggest?
+   a) Amount inflation
+   b) Ghost deal
+   c) Stage regression
+   d) Stale deal — needs verification
+
+2. A sales rep forecasts a $500K deal as "Commit" for this quarter. The deal is in "Proposal" stage with a 50% probability. Historical data shows that only 40% of Proposal-stage deals close, and the manager knows this rep has a pattern of 15% over-optimism. What should the adjusted forecast value be?
+   a) $200K
+   b) $170K
+   c) $250K
+   d) $500K
+
+3. A company defines exit criteria for the "Demo" stage as "technical validation completed with champion sign-off." Who should verify this criterion before the deal progresses?
+   a) The AE alone
+   b) The sales engineer who ran the demo
+   c) The deal desk or RevOps (independent verification)
+   d) The customer's procurement team
+
+4. A company runs a weekly pipeline call where each rep's top 3 deals are reviewed by the manager. Which level of deal review does this represent?
+   a) Executive review
+   b) Forecast call
+   c) Weekly 1:1
+   d) Quarterly business review
+
+5. An analysis of stage history shows that 22% of deals that reach "Negotiation" regress back to "Proposal." The cure rate (deals that eventually close after regression) is only 30%. What action should RevOps take?
+   a) Eliminate the Negotiation stage
+   b) Investigate whether exit criteria for Proposal stage are weak
+   c) Increase the probability for both stages
+   d) Require manager approval for all stage progression
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 8.1: Design Stage Definitions
 

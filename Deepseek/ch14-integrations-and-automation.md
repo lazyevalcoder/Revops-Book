@@ -543,7 +543,41 @@ Connected product usage events directly to Gainsight:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company connects Salesforce to Snowflake using a nightly batch job. The marketing team needs real-time lead assignment from a landing page form to SDRs. Which of the following describes the best architecture for this scenario?
+   a) Point-to-point for both connections
+   b) ETL for the analytical pipe (Salesforce → Snowflake) and API/webhook for the operational pipe (form → Salesforce)
+   c) Reverse ETL for both
+   d) Manual CSV upload for both
+
+2. An integration between Salesforce and the billing system fails at 2 AM due to a schema change on the billing side — a field was renamed from "Invoice_Amount" to "Amount." The integration log shows all records after the change were rejected. What integration pattern failure is this?
+   a) Transient error
+   b) Data error (schema mismatch)
+   c) Authentication error
+   d) Rate limit exceeded
+
+3. A company wants to automate the following: "When a support ticket is marked as 'Product Bug' and the customer is in 'Expansion' stage, notify the CSM and create a case in the product team's Jira." What automation pattern(s) are needed?
+   a) Notification only
+   b) Conditional field update and notification
+   c) Sequence orchestration with notification and record creation
+   d) Scheduled processing
+
+4. A company needs customer health scores from the CS platform to be available in Salesforce for the weekly pipeline review. The data changes daily but a 24-hour delay is acceptable. What integration type and frequency is appropriate?
+   a) Reverse ETL, daily batch
+   b) REST API, real-time
+   c) ETL, hourly
+   d) Webhook, event-driven
+
+5. A marketing automation integration has a 3.2% failure rate for lead creation events. Each failure means a lead from a paid ad campaign is lost. The system currently retries failed events once after 5 minutes. What should the next improvement be?
+   a) Increase retry to 10 attempts with exponential backoff
+   b) Stop retrying and alert immediately
+   c) Reduce the failure rate target to 5%
+   d) Switch from API to CSV import
+
+#### 6.2 Hands-On Exercises
 
 **Exercise 14.1 — Design an Integration Architecture**
 

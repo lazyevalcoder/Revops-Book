@@ -248,6 +248,20 @@ The curriculum's seven business models (Chapter 2) require different metric emph
 | Enterprise B2B | ACV, sales cycle, win rate by segment | Multi-threaded metrics, champion presence |
 | Hybrid | Weighted by revenue mix; segment reporting | Channel contribution, partner-influenced |
 
+#### Leading Indicator Selection Framework
+
+A leading indicator must satisfy three criteria: it changes before the outcome, it has a causal (not merely correlational) link, and it is measurable at the right frequency. For common RevOps outcomes:
+
+| Outcome | Best Leading Indicator | Why It Works |
+|---------|----------------------|-------------|
+| Customer churn | Product logins per week (30-day trailing avg) | Declining engagement precedes churn by 4-8 weeks; more direct than NPS or support ticket volume |
+| Pipeline shortfall | SDR activity (calls + emails per day) | Activity today generates pipeline in 2-4 weeks; a sustained dip predicts future coverage gaps |
+| Forecast miss | Stage-to-stage velocity (late stage) | Deals slowing in negotiation or proposal are statistically likely to slip the quarter |
+| Revenue growth | New business pipeline creation rate | Pipeline created this month closes in 2-4 months; current creation predicts future revenue |
+| Customer expansion | Feature adoption rate (post-onboarding) | Accounts adopting 3+ features in the first 90 days expand at 4x the rate of single-feature accounts |
+
+**How to use.** For each outcome, identify the leading indicator with the strongest empirical link in your data. Set a threshold that triggers a review 2-4 weeks before the outcome would materialize. The earlier the warning, the more intervention options available.
+
 ---
 
 ### 5. Case Studies
@@ -281,7 +295,41 @@ The curriculum's seven business models (Chapter 2) require different metric emph
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company's Tier 1 metric (ARR Growth) drops from 30% to 22%. The RevOps team traces it to a decline in New Business ARR while Expansion and Churn remain stable. This analysis uses which property of the metric hierarchy?
+   a) Tier 1 metrics are independent of Tier 2
+   b) Tier 3 metrics are lagging indicators
+   c) Tier 1 metrics decompose into Tier 2 drivers, enabling root cause analysis
+   d) All Tier 3 metrics roll up equally
+
+2. A metric is defined as "Net New ARR = New + Expansion - Churn - Contraction." The definition is stored in a version-controlled registry with owner, data source, and computation logic. Two analysts independently calculate it and get the same result. Which metric characteristic does this confirm?
+   a) Actionability
+   b) Timeliness
+   c) Attribution
+   d) Verifiability (reproducibility)
+
+3. A SaaS company with $50M ARR has 95% NRR, $15M in sales and marketing spend, and generated $20M in net new ARR. What is the Magic Number?
+   a) 0.75
+   b) 1.00
+   c) 1.33
+   d) 3.00
+
+4. A company reports a 60-day sales cycle length as an average. The RevOps team segments by deal size and finds that enterprise deals average 120 days while mid-market deals average 45 days. What does this illustrate about aggregated metrics?
+   a) The average is wrong
+   b) Averages can mask meaningful variation across segments — dimension analysis is necessary
+   c) Enterprise deals should be excluded
+   d) The metric should be calculated weekly instead
+
+5. A company wants a leading indicator for future churn. Which operational metric is likely the strongest predictor?
+   a) Average deal size
+   b) Number of employees
+   c) Product logins per week over trailing 30 days
+   d) Website traffic
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 15.1: Build a Metric Tree
 

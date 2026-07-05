@@ -52,9 +52,25 @@ Example: A company targeting $50M in new ARR with an average rep productivity of
 
 ```
 Fully-ramped reps needed: $50M / ($1M × 80%) = 62.5 → 63 reps
-Total headcount needed: 63 / (1 - 20%) = 78.75 → 79 reps
-Ramp adjustment: Depends on how many are new hires vs. tenured
+Total headcount needed (attrition-adjusted): 63 / (1 - 20%) = 78.75 → 79 reps
 ```
+
+#### Ramp-Adjusted Hiring Calculation
+
+When the team includes new hires still ramping, the total hires required exceeds the steady-state headcount. A rep with 6-month ramp (linear 0 to full productivity) contributes approximately 0.75 FTE in year 1: months 1-3 at ~50% + months 4-6 at ~75% + months 7-12 at 100% = 9 months of productive output.
+
+```
+Step 1 — Attrition-adjusted need: Target FTE / (1 - Attrition Rate)
+Step 2 — Ramp-adjusted hires: Step 1 result / Average Year-1 FTE per new hire
+```
+
+**Example.** Need 40 fully-ramped reps, 18% attrition, 6-month ramp (0.75 FTE per new hire):
+```
+Step 1: 40 / (1 - 0.18) = 48.8 → 49 reps needed after attrition
+Step 2: 49 / 0.75 = 65.3 → approximately 64 hires needed in year 1
+```
+
+The gap between 40 and 64 — a 60% margin — is the combined cost of attrition and ramp time. Organizations that ignore this margin consistently under-hire and miss revenue targets.
 
 Capacity planning must be done at the segment level because productivity varies significantly by segment. An enterprise rep at $500K ACV per deal has a different capacity profile than an SMB rep at $15K ACV.
 
@@ -320,7 +336,41 @@ RevOps rebuilt the ramp model:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A $100M ARR company targeting 25% growth calculates it needs 40 fully-ramped reps. With 18% attrition and 6-month ramp time, approximately how many total hires are needed in year 1?
+   a) 40
+   b) 47
+   c) 55
+   d) 64
+
+2. A company sets quotas at $1.2M per rep. Historical data shows 65% of reps hit at least 80% of quota, 30% hit 100%, and 5% exceed 120%. What does this distribution suggest about quota fairness?
+   a) Quotas are too low
+   b) Quotas are reasonable — 60-70% achieving near-target is healthy
+   c) Quotas are too high
+   d) The sales team is underperforming
+
+3. A company overassigns quotas by 15% (total quotas = 115% of target). If the target is $50M, what is the total quota pool?
+   a) $50.0M
+   b) $55.0M
+   c) $57.5M
+   d) $65.0M
+
+4. A plan allocates $500K to hire 5 new AEs starting in Q1. Each AE is expected to ramp to full productivity by Q3. The finance team questions the delay between hire and revenue. Which planning concept explains this?
+   a) Attrition buffer
+   b) Ramp curve impact
+   c) Coverage ratio
+   d) Quota attainability
+
+5. A company's planning process allocates budget in Q3 for the next fiscal year, finalizes quotas in late Q4, and conducts quarterly reviews. When should headcount planning occur relative to quota setting?
+   a) After quota setting
+   b) Before quota setting
+   c) Simultaneously — capacity drives quota
+   d) At the end of the fiscal year
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 6.1: Build a Capacity Plan
 

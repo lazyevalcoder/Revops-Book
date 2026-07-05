@@ -491,7 +491,41 @@ The analysis revealed:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company uses BANT for qualification. A lead matches the ICP on company size and industry (fit score 85/100) and has visited the pricing page 4 times this week (intent score 70/100). Total score with 30% decay for intent activity older than 7 days is 145. The MQL threshold is 120, SQL is 160. What should the lead status be?
+   a) Raw Lead
+   b) MQL
+   c) SAL
+   d) SQL
+
+2. An SDR receives a lead that was previously disqualified 90 days ago because the prospect had no budget. The prospect is now at a new company. How should the system handle this?
+   a) Auto-disqualify — once rejected, always rejected
+   b) Recycle — the lead re-enters scoring with fresh data
+   c) Route to the oldest SDR on the team
+   d) Convert to a contact and ignore the lead
+
+3. A company has 6 lead sources: organic search, paid ads, partner referral, outbound prospecting, trade show, and webinar. Each generates a different conversion rate to opportunity. What taxonomy structure best supports analysis?
+   a) Flat list of 6 sources
+   b) Two-level hierarchy: Category (Inbound/Outbound) → Source Detail
+   c) Alphabetical sorting by source name
+   d) Assignment by SDR preference
+
+4. The MQL-to-SQL conversion rate dropped from 30% to 18% after the SDR team was restructured. Which is the most appropriate diagnostic step?
+   a) Fire the SDR manager
+   b) Check whether the MQL threshold was changed or scoring criteria drifted
+   c) Reduce the number of MQLs generated
+   d) Increase the SQL threshold to compensate
+
+5. A lead scoring model has fit (explicit) weighted at 60% and intent (implicit) at 40%. A prospect from a target industry with a C-level title (fit = 90) has downloaded one white paper 45 days ago (intent score after decay = 15). What is the total score?
+   a) 54
+   b) 60
+   c) 69
+   d) 105
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 7.1: Build a Lead Scoring Model
 

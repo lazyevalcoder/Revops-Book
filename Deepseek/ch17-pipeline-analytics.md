@@ -263,7 +263,41 @@ The effective clean pipeline was $48M × (1 - 0.15 - 0.22 - 0.08 - 0.12) = $20.6
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A team has a $5M quarterly target and $20M in total pipeline. The expected win rate is 25%. What is the weighted pipeline coverage?
+   a) 1.0x
+   b) 2.0x
+   c) 3.0x
+   d) 4.0x
+
+2. A rep's pipeline shows $3.2M in value, but 35% of deals are stale (no activity in 30+ days) and 18% appear to be duplicates. The rep's forecast accuracy is 55%. What is the effective pipeline value after removing stale and duplicate deals?
+   a) $1.50M
+   b) $1.66M
+   c) $2.08M
+   d) $2.62M
+
+3. A company has 3:1 unweighted pipeline coverage but only 1.2x late-stage coverage (Negotiation and Proposal stages). The CRO is concerned about future quarter commitments. What does this gap indicate?
+   a) Pipeline is healthy overall
+   b) The team is generating enough early-stage pipeline but may not have enough deals ready to close in the current quarter
+   c) Coverage ratios are not useful
+   d) Late-stage coverage should not be measured separately
+
+4. A manager looks at a deal with a $100K value, 30% stage probability, and $30K weighted amount. The close date is 8 months out. How should this deal be categorized for forecasting?
+   a) Commit — the weighted amount is positive
+   b) Upside — it is too far out and low-probability for commit
+   c) Pipeline — early-stage deal with a distant close date
+   d) Omitted — deals beyond 6 months should be excluded
+
+5. A pipeline review reveals that Rep A has 2.1x coverage but 92% forecast accuracy, while Rep B has 5.0x coverage but 55% accuracy. Which rep is the bigger forecast risk?
+   a) Rep A — low coverage is always a risk
+   b) Rep B — low accuracy despite high coverage suggests pipeline quality issues
+   c) Equal risk
+   d) Neither — both are within acceptable ranges
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 17.1: Coverage Calculation and Diagnosis
 

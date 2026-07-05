@@ -512,6 +512,17 @@ flowchart LR
     R2 --> O
 ```
 
+**Decision rule.** Use the readiness score to guide whether to proceed with a transition:
+
+| Score Range | Recommendation |
+|---|---|
+| 80-100 | Ready to transition. Begin planning the next-stage build-out. |
+| 60-79 | Proceed with caution. Address the lowest-scoring dimensions first, then transition. |
+| 40-59 | Not ready. Focus on the bottom 3 dimensions for 6-12 months, then re-assess. |
+| <40 | Premature. Continue building current-stage foundations before considering a transition. |
+
+Stage transitions are expensive and disruptive. Transitioning too early means the organization lacks the infrastructure to handle the next stage's complexity. Transitioning too late means preventable revenue leakage and operational drag. The readiness score provides an objective checkpoint against the natural optimism bias of leadership teams.
+
 ---
 
 ## 25.5 Case Studies
@@ -570,7 +581,41 @@ flowchart LR
 
 ---
 
-## 25.6 Exercises
+## 25.6 Assessment
+
+### 25.6.1 Knowledge Check
+
+1. A company has $8M ARR, 30 employees, uses spreadsheets for pipeline tracking, and has no dedicated RevOps head. According to the four-stage framework, what stage is it in?
+   a) Startup ($0-10M)
+   b) Growth ($10-50M)
+   c) Scale ($50-200M)
+   d) Enterprise ($200M+)
+
+2. A $75M ARR company has 8 RevOps people, 45 tools, and a forecast accuracy MAPE of 14%. The CEO wants to reduce forecast error to under 10%. What is the most likely next step?
+   a) Hire more RevOps people
+   b) Implement revenue intelligence and ML-based forecasting tools
+   c) Reduce the number of tools
+   d) Replace the CRM
+
+3. A company is deciding whether to transition from Growth to Scale stage. The RevOps lead calculates a transition readiness score of 62 out of 100. Current stage pain includes manual reporting and inconsistent data definitions. What is the appropriate recommendation?
+   a) Transition immediately — the score is above 50
+   b) Do not transition yet — address data governance and reporting automation first to raise readiness above 70
+   c) Transition but hire a Director of RevOps
+   d) Ignore the score — stage transitions are arbitrary
+
+4. A $200M+ enterprise company has 50 RevOps staff organized into centers of excellence. The CFO asks whether each RevOps function should continue as a COE or realign into the business units. What framework should RevOps use to answer?
+   a) Hire a consultant
+   b) Assess spans of control and determine whether the COE structure creates bottlenecks or enables specialization
+   c) Keep the current structure — COEs are always best
+   d) Realign to business units immediately
+
+5. A growing company's RevOps cost is 0.4% of revenue. The CRO argues this is too low and wants to invest more. The CFO argues it is sufficient. What benchmark data supports the CRO's position?
+   a) 0.4% is at the top of the range — it is already high
+   b) At the Growth stage, the benchmark range is 0.3-0.6%, so 0.4% is within range but additional investment may be justified if pain points exist
+   c) All companies spend 1% on RevOps
+   d) RevOps investment does not correlate with revenue
+
+### 25.6.2 Hands-On Exercises
 
 ### Exercise 25.1: Stage Assessment
 

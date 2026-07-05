@@ -231,7 +231,41 @@ Cohort analysis (Chapter 3) is essential for funnel analytics because it normali
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A funnel has 10,000 visitors entering at the top, 3,000 becoming MQLs, 1,200 becoming SQLs, and 300 closing as won. What is the overall conversion rate from visitor to closed-won?
+   a) 1.5%
+   b) 3.0%
+   c) 10.0%
+   d) 30.0%
+
+2. A company's Qualification stage has a 40% conversion rate and 25 days average duration. The benchmark is 55% and 10 days. Which metric is the stronger indicator of a bottleneck?
+   a) Conversion rate alone — it is further from benchmark
+   b) Stage duration — 25 days vs. 10 days benchmark suggests deals are stuck
+   c) Both — low conversion and long duration together confirm a bottleneck
+   d) Neither — only overall funnel conversion matters
+
+3. A cohort of leads from January converts at 4.5% to won by March, while a February cohort converts at 5.2% by April. What conclusion can be drawn?
+   a) The February cohort is higher quality
+   b) A definitive comparison requires equal observation windows for both cohorts
+   c) January is a slower month
+   d) Conversion rates should not be compared across cohorts
+
+4. A company introduces a new lead qualification step and sees the MQL-to-SQL conversion rate drop from 35% to 22%. The SDR team claims the new step is hurting conversion. What should RevOps do?
+   a) Remove the new step immediately
+   b) Check whether the new step is filtering out genuinely unqualified leads (improving downstream conversion) or blocking good leads
+   c) Blame the SDR team for poor execution
+   d) Increase the MQL threshold to compensate
+
+5. A funnel analysis shows that 60% of drop-off happens between Evaluation and Commitment, and the average time in Evaluation is 45 days vs. 20 days benchmark. What is the likely root cause?
+   a) Pricing is too high
+   b) The product is too complex
+   c) The evaluation process lacks clear exit criteria or a forcing mechanism
+   d) Marketing is generating the wrong type of leads
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 16.1: Funnel Bottleneck Identification
 

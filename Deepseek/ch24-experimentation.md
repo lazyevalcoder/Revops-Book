@@ -114,6 +114,18 @@ Used for testing operational changes:
 - Contamination risk: treated and control teams may share processes
 - Washout period: allow time for new process to stabilize before measuring
 
+**Process Experiment Validity Checklist.** Experiments with region- or team-level randomization face distinct validity threats:
+
+| Threat | Description | Mitigation |
+|--------|-------------|------------|
+| Selection bias | Treatment and control regions differ in ways that affect the outcome independent of the treatment | Verify pre-treatment balance on all observable covariates; use stratified randomization |
+| Contamination | Control group adopts treatment behaviors through team interaction | Physically separate teams when possible; monitor for spillover; limit cross-team communication |
+| Maturation | Regions change over time for reasons unrelated to the treatment | Include a time-matched control group; use difference-in-differences analysis |
+| Novelty effect | Early positive results driven by change itself, not the specific change | Run for at least one full business cycle beyond the initial adoption period |
+| History effect | External events (market shift, competitor action) coincide with the treatment period | Document all external events; use time-series control methods; run staggered rollouts |
+
+Applying this checklist during experiment design reduces the risk of false conclusions when testing process changes.
+
 **C. Funnel Experiments**
 
 Used for testing multi-variable changes across the customer journey (see Ch 3.2):
@@ -139,6 +151,8 @@ Used for testing multi-variable changes across the customer journey (see Ch 3.2)
 | **Survivorship bias** | Only measuring those who remained in experiment | Intent-to-treat analysis |
 | **Omitted variable bias** | Unmeasured factor confounds results | Include guardrail metrics; run segmentation analysis |
 | **Low power** | Sample size too small to detect real effect | Power analysis before starting; accept larger MDE if needed |
+
+The most common pitfall — peeking — deserves special attention. Checking results early and stopping when p < 0.05 is equivalent to running multiple hypothesis tests on accumulating data. Each peek increases the chance of catching a random fluctuation that looks significant. With 10 peeks, the effective false positive rate can exceed 20%, making the reported result unreliable. The fix is to pre-register a fixed sample size and duration before the experiment starts, and resist the temptation to check results before the planned end date.
 
 ### 24.1.7 Guardrail Metrics
 
@@ -487,7 +501,41 @@ In practice, organizations achieve:
 
 ---
 
-## 24.6 Exercises
+## 24.6 Assessment
+
+### 24.6.1 Knowledge Check
+
+1. An A/B test has a baseline conversion rate of 5%, MDE of 15% relative lift, α=0.05, and β=0.20 (80% power). The calculated sample size is 25,000 per variant. The test runs for 4 weeks and reaches 20,000 per variant before the marketing team asks for results because the test variant appears to be winning. What is the primary risk?
+   a) The test is too expensive
+   b) Peeking — stopping before the required sample size inflates the false positive rate
+   c) The MDE was too large
+   d) The baseline rate is too low
+
+2. An experiment tests a new sales process: the treatment group (3 regions) uses a new discovery framework, and the control group (3 regions) uses the current process. Six months of data show a 12% lift in win rate. What is the most important threat to validity?
+   a) Selection bias — regions may differ in ways that affect the outcome independent of the treatment
+   b) Low sample size
+   c) The test duration is too long
+   d) The lift is too small to matter
+
+3. An experiment registry shows 48 experiments completed over 18 months. The ship rate (implemented as winner) is 27%. The average revenue lift per shipped experiment is 4.5%. Total experiment cost is $480K. Baseline revenue for the tested metrics is $40M. What is the experiment ROI?
+   a) 50%
+   b) 112%
+   c) 200%
+   d) 500%
+
+4. A product team runs a funnel experiment to test a redesigned pricing page. The treatment page shows 18% higher click-through to sign-up but 5% lower revenue per sign-up. The experiment is significant at p=0.03 for click-through but p=0.15 for revenue per sign-up. What should the decision be?
+   a) Ship it — the primary metric (click-through) is significant
+   b) Do not ship — the revenue per sign-up decline, while not significant, is concerning and needs further investigation as a guardrail metric
+   c) Run the experiment longer for both metrics
+   d) Ship the treatment for 50% of traffic and monitor
+
+5. A company tests a new onboarding sequence. The treatment group ships with p=0.04, but it is the 6th metric tested on the same experiment. What correction should be applied?
+   a) No correction needed — p < 0.05 is sufficient
+   b) Bonferroni correction — significance threshold should be 0.05 / 6 ≈ 0.008
+   c) Only test one metric per experiment
+   d) Ignore multiple comparisons — they are not relevant for business experiments
+
+### 24.6.2 Hands-On Exercises
 
 ### Exercise 24.1: Design a Funnel Experiment
 

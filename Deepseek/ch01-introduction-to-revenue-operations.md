@@ -243,7 +243,41 @@ The structural problem was not a specific person or team — it was the absence 
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company's sales team blames marketing for low-quality leads, marketing says sales never follows up, and CS says neither tells them what was promised at close. Which stage of the RevOps maturity model does this describe?
+   a) Siloed
+   b) Aware
+   c) Integrated
+   d) Optimized
+
+2. In the revenue lifecycle model, which stage directly follows "Convert"?
+   a) Attract
+   b) Engage
+   c) Onboard
+   d) Advocate
+
+3. A company reports 3.2x pipeline coverage, 82% forecast accuracy, and 95% data completeness. These metrics measure which dimension of RevOps health?
+   a) Financial performance
+   b) Customer satisfaction
+   c) Process health
+   d) Product quality
+
+4. A CFO asks why revenue fell despite marketing generating more leads than ever. Which "revenue as a system" property best explains this?
+   a) Linearity — more inputs always produce more outputs
+   b) Independence — departments operate without affecting each other
+   c) Interdependence — a breakdown in one stage can cancel gains in another
+   d) Predictability — revenue follows a fixed formula
+
+5. A RevOps analyst finds that 40% of closed-won deals experience a delay in handoff to customer success. What is this called?
+   a) Pipeline inflation
+   b) Forecast bias
+   c) Handoff friction
+   d) Lead decay
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 1.1: Assess RevOps Maturity
 

@@ -237,6 +237,19 @@ erDiagram
 | Pipeline Quality Score | Weighted pipeline / total pipeline by rep |
 | Unassigned Account Count | Number of accounts with no owner |
 
+#### Territory Balance Calculation
+
+When assessing territory fairness, calculate TAM variance between any two territories:
+
+`Variance % = |TAM₁ - TAM₂| / ((TAM₁ + TAM₂) / 2) × 100`
+
+**Thresholds:** <20% = well-balanced. 20-40% = moderate imbalance, investigate root cause. >40% = significant imbalance requiring redesign.
+
+**Example.** Territory A has $12M TAM, Territory B has $8M TAM:
+`Variance = |12-8| / ((12+8)/2) × 100 = 4/10 × 100 = 40%`
+
+This signals significant imbalance. Possible root causes: different segment composition, historical account additions without rebalancing, or outdated territory boundaries.
+
 ---
 
 ### 5. Case Studies
@@ -305,7 +318,41 @@ Within two quarters, win rate improved to 32%. Sales cycle shortened to 55 days.
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company calculates TAM at $2B but has only captured $20M in revenue with 500 customers at $40K ACV. Which approach was most likely used for the TAM estimate?
+   a) Bottom-up from CRM data
+   b) Top-down from industry analyst reports
+   c) Value-theory based on customer savings
+   d) Historical growth extrapolation
+
+2. A company segments customers by revenue band ($0-1M, $1-10M, $10-100M, $100M+) and assigns different sales motions to each. What segmentation framework is this?
+   a) Behavioral segmentation
+   b) Needs-based segmentation
+   c) Revenue-based segmentation
+   d) Technographic segmentation
+
+3. A VP of Sales wants all reps to have equal revenue potential. After territory design, one rep has $8M in TAM while another has $12M. What is the TAM variance?
+   a) 20%
+   b) 33%
+   c) 40%
+   d) 50%
+
+4. An AE has 200 accounts in their territory but only 15 are actively engaged. The CRM shows 140 accounts have no contact owner, no activity in 6 months, and no open opportunities. What is the most likely root cause?
+   a) The AE is not working hard enough
+   b) The territory was designed by capacity but not by coverage
+   c) The product-market fit is weak
+   d) The compensation plan does not pay enough
+
+5. A company's best-fit accounts are concentrated in the enterprise segment, but its enterprise reps have lower quota attainment than mid-market reps. What should RevOps investigate first?
+   a) Rep hiring criteria
+   b) Territory assignment fairness and account distribution
+   c) Product pricing
+   d) Marketing campaign effectiveness
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 5.1: Build a Territory Model
 

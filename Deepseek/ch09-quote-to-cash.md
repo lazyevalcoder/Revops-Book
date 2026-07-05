@@ -595,7 +595,41 @@ RevOps traced the gap:
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A $1M deal has an 85% discount on a product with 40% margin. The deal will lose money on every unit sold. The rep argues it is a strategic account worth the loss. Who should have approval authority for this deal?
+   a) The sales rep
+   b) The sales manager
+   c) The regional VP
+   d) Deal desk with CRO or CFO sign-off — it exceeds standard delegation
+
+2. A company invoices a customer $120K annually for a SaaS platform. The customer signs on January 15 but the invoice is sent on February 10 and paid on March 5. What is the impact on revenue recognition?
+   a) Revenue is recognized on January 15
+   b) Revenue is recognized ratably from January 15 over 12 months
+   c) Revenue is recognized on March 5 when cash is received
+   d) Revenue is deferred until the invoice is sent
+
+3. A company's DSO has risen from 38 days to 52 days over two quarters. Cash flow is tight. Which is the most effective first intervention?
+   a) Raise prices
+   b) Implement automated billing with payment reminders and shorten net terms
+   c) Hire a collections agency
+   d) Stop selling to new customers
+
+4. An audit finds that 12% of invoices in the past quarter were revised at least once after initial sending. The average revision delays payment by 6 days. What is the most likely root cause?
+   a) Customers are refusing to pay
+   b) Billing errors or missing information at quote-to-invoice handoff
+   c) Sales reps have too many deals
+   d) The CFO is too strict
+
+5. A customer has a $200K contract with a change in scope mid-term that adds $50K. The original contract had standard auto-renewal terms. How should this be handled?
+   a) Create a new contract at $250K
+   b) Process a contract amendment and adjust the remaining invoice schedule
+   c) Wait until renewal and renegotiate
+   d) Invoice the additional $50K as a one-time charge
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 9.1: Design a Discount Approval Matrix
 

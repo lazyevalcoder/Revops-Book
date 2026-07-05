@@ -376,7 +376,41 @@ The `dim_territory_quality` table scores each territory for fairness adjustments
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A company has 20 enterprise AEs at $150K OTE (50/50 split) and a $60M revenue target. Expected attainment is 85%. What is the overassignment ratio if total quotas equal $68M?
+   a) 85%
+   b) 100%
+   c) 113%
+   d) 125%
+
+2. A rep has a $1.2M quota and a tiered commission: 10% up to 80% attainment, 15% from 80-100%, and 20% above 100%. The rep closes $1.1M. What is the total commission?
+   a) $82,000
+   b) $96,000
+   c) $110,000
+   d) $138,000
+
+3. A company launches a SPIFF offering $500 for every new qualified meeting set by SDRs this month. After 4 weeks, SDRs set 3x the normal meetings but only 10% meet the quality bar (vs. usual 60%). What went wrong?
+   a) The SPIFF amount was too low
+   b) The SPIFF was not tied to quality — it rewarded volume without quality criteria
+   c) SDRs are not capable
+   d) The SPIFF period was too short
+
+4. A company's commission cost as a percentage of revenue has risen from 7% to 12% over two years. Revenue grew 40% but the number of reps grew 80%. What is the most likely explanation?
+   a) Reps are getting better at selling
+   b) The cost structure is shifting because headcount grew faster than revenue without proportional quota increases
+   c) Commissions are too low
+   d) The product is too expensive
+
+5. A territory fairness analysis shows the highest-potential territory has an attainment rate of 95% (quota achieved) while the lowest has 42%. Adjusted for territory quality scores, the gap narrows to 95% vs. 78%. What is the appropriate next step?
+   a) Fire the rep in the low-performing territory
+   b) Use the territory quality adjustment to set differentiated quotas and rebalance account assignments
+   c) Ignore the gap — sales is inherently uneven
+   d) Give the low-territory rep more SPIFFs
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 1: Design a Comp Plan
 

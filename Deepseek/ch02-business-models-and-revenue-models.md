@@ -361,7 +361,41 @@ GMV grew to $25M per quarter within 9 months. Freelancer satisfaction scores imp
 
 ---
 
-### 6. Exercises
+### 6. Assessment
+
+#### 6.1 Knowledge Check
+
+1. A SaaS company has $50M starting ARR, closed $12M in new business, lost $4M to churn, expanded $3M from existing customers, and lost $2M to contraction. What is the ending ARR?
+   a) $55M
+   b) $57M
+   c) $59M
+   d) $61M
+
+2. A salesperson negotiates a $200K, 3-year deal paid annually. Sales management reports it as $200K TCV, while finance records $200K in deferred revenue. What accounting principle explains this difference?
+   a) Accrual accounting
+   b) ASC 606 — revenue recognized when control transfers
+   c) The matching principle
+   d) GAAP depreciation rules
+
+3. An e-commerce company with a 2.5% conversion rate, $120 AOV, and 35% gross margin has a customer who makes 6 purchases per year for 4 years. What is the approximate LTV?
+   a) $288
+   b) $720
+   c) $1,008
+   d) $2,880
+
+4. A marketplace charges a 15% take rate. If GMV is $10M, what is the marketplace's revenue?
+   a) $850K
+   b) $1.0M
+   c) $1.5M
+   d) $8.5M
+
+5. A VC asks whether a company's growth is efficient. Which pair of metrics best answers this question?
+   a) Total revenue and net income
+   b) CAC ratio and Magic Number
+   c) Website traffic and conversion rate
+   d) Employee count and office size
+
+#### 6.2 Hands-On Exercises
 
 #### Exercise 2.1: Classify Business Models
 
