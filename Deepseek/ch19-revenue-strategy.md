@@ -446,41 +446,77 @@ The `fact_market_expansion` table tracks new market entry performance:
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+**For CEOs and CROs: Revenue strategy is the most important conversation you will have every year, and RevOps is the function that makes it real.**
+
+A revenue strategy without operational rigor is a PowerPoint exercise. The most common failure pattern is the "strategy hop" — changing growth levers every quarter without giving any lever enough time or investment to produce results. RevOps prevents this by building measurement systems that give honest feedback about whether each lever is working.
+
+When evaluating growth levers, resist the temptation to pursue all of them simultaneously. Focus on the one or two levers that have the highest expected return given your company's stage and market position. The cost of doing everything is that nothing gets the focus it needs.
+
+PLG is not a silver bullet. It requires product investment, system integration, and an operational model that most sales-led organizations do not have. If you pursue PLG, commit to at least 12-18 months of investment before expecting meaningful results.
+
+Market expansion should be treated as a portfolio, not a bet. Each new market should have explicit decision gates: how much are we willing to invest before we pull out? What would have to be true for us to double down? This prevents the sunk cost trap that plagues expansion efforts.
+
+The executive team should review growth lever performance monthly, not quarterly. Monthly reviews allow course correction within the quarter rather than after the quarter is lost.
+
+---
+
+### 7. RevOps View
+
+Revenue strategy is the most strategic work RevOps does — and the most invisible when done well.
+
+**You are the translator between strategy and operations.** The executive team thinks in terms of "enterprise expansion" and "PLG motion." Your job is to translate those concepts into data models, system configurations, process designs, and measurement frameworks. If you cannot operationalize a strategy, that strategy is not ready for execution.
+
+**Build the growth lever measurement system before the lever is pulled.** The worst time to build a PLG conversion funnel is after the free tier launches. The data infrastructure, attribution rules, and reporting should be in place before the first user signs up. This means you need to be in the strategy conversation early enough to plan the operational work.
+
+**Be the honest broker of data about what is working.** Every growth lever has internal advocates who will interpret ambiguous data as confirmation of their preferred strategy. Your job is to present data neutrally, with clear caveats about statistical significance and attribution limitations. Do not let the narrative drive the numbers.
+
+**Capacity for the strategy function is often underestimated.** A single growth initiative — launching a new market, building a PLG motion, adding a partner channel — can consume 25-50% of a RevOps team's bandwidth for 3-6 months. When planning the annual RevOps budget, explicitly allocate capacity for strategic initiatives beyond steady-state operations.
+
+**The most common failure mode is strategic ADD.** Organizations that pursue three growth motions simultaneously typically execute none of them well. If your executive team insists on a multi-motion strategy, push for phased implementation: sequence the motions over 6-month windows rather than launching them all at once.
+
+**Document strategic decisions in the CRM.** When an account is assigned to enterprise rather than mid-market, or when a deal is excluded from a PLG conversion funnel, record the rationale in a custom field. This creates an audit trail and prevents confusion when the strategy inevitably evolves.
+
+The ultimate measure of RevOps contribution to revenue strategy is not the quality of the strategy document — it is whether the strategy produced the expected revenue outcome. Build measurement systems that can answer that question with data, not opinions.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A $50M ARR company has $5M to invest across growth levers. Historical data shows acquisition spend has a 2:1 ROI, retention investment has a 5:1 ROI, and expansion programs have a 3:1 ROI. Which allocation is most likely to maximize revenue impact?
-   a) All $5M in acquisition
-   b) $2.5M acquisition, $2M retention, $500K expansion
-   c) $1M acquisition, $2.5M retention, $1.5M expansion
-   d) $5M equally split across all three
+   - a) All $5M in acquisition
+   - b) $2.5M acquisition, $2M retention, $500K expansion
+   - c) $1M acquisition, $2.5M retention, $1.5M expansion
+   - d) $5M equally split across all three
 
 2. A PLG company tracks users through signup → activation → PQL → conversion. The signup-to-activation rate is 40%, activation-to-PQL is 25%, and PQL-to-paid conversion is 30%. What is the overall free-to-paid conversion rate?
-   a) 1.5%
-   b) 3.0%
-   c) 10.0%
-   d) 24.0%
+   - a) 1.5%
+   - b) 3.0%
+   - c) 10.0%
+   - d) 24.0%
 
 3. A company acquired a competitor and needs to merge two CRMs, align overlapping territories, and harmonize compensation plans. Six months after close, sales productivity is down 25%. What was likely missed in the integration?
-   a) The brand name change
-   b) Pre-close assessment of system and process compatibility by RevOps
-   c) Marketing campaign alignment
-   d) Customer communication
+   - a) The brand name change
+   - b) Pre-close assessment of system and process compatibility by RevOps
+   - c) Marketing campaign alignment
+   - d) Customer communication
 
 4. A company expanding from the US to Europe has signed 5 customers but each took 9 months to close (vs. 4 months in the US). Ramp time for new reps is 8 months (vs. 3 months at home). What does this suggest?
-   a) European customers are harder to win — this is normal
-   b) The market expansion lacked adequate capacity planning and readiness assessment before launch
-   c) European reps are less skilled
-   d) The product needs localization
+   - a) European customers are harder to win — this is normal
+   - b) The market expansion lacked adequate capacity planning and readiness assessment before launch
+   - c) European reps are less skilled
+   - d) The product needs localization
 
 5. A mature company with $500M ARR uses all five growth levers. Which lever typically provides the highest ROI at this stage?
-   a) Acquisition — there is always more market to capture
-   b) Velocity — small improvements in sales cycle have outsized impact at scale
-   c) Price — a 5% price increase flows entirely to margin
-   d) Partner channel — new channel partners are easy to onboard
+   - a) Acquisition — there is always more market to capture
+   - b) Velocity — small improvements in sales cycle have outsized impact at scale
+   - c) Price — a 5% price increase flows entirely to margin
+   - d) Partner channel — new channel partners are easy to onboard
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 1: Growth Lever Allocation
 
@@ -518,37 +554,3 @@ Choose a real or hypothetical company and evaluate readiness for expansion into 
 4. Define the success criteria and decision gates (when would you pull out?)
 
 ---
-
-### 7. Executive View
-
-**For CEOs and CROs: Revenue strategy is the most important conversation you will have every year, and RevOps is the function that makes it real.**
-
-A revenue strategy without operational rigor is a PowerPoint exercise. The most common failure pattern is the "strategy hop" — changing growth levers every quarter without giving any lever enough time or investment to produce results. RevOps prevents this by building measurement systems that give honest feedback about whether each lever is working.
-
-When evaluating growth levers, resist the temptation to pursue all of them simultaneously. Focus on the one or two levers that have the highest expected return given your company's stage and market position. The cost of doing everything is that nothing gets the focus it needs.
-
-PLG is not a silver bullet. It requires product investment, system integration, and an operational model that most sales-led organizations do not have. If you pursue PLG, commit to at least 12-18 months of investment before expecting meaningful results.
-
-Market expansion should be treated as a portfolio, not a bet. Each new market should have explicit decision gates: how much are we willing to invest before we pull out? What would have to be true for us to double down? This prevents the sunk cost trap that plagues expansion efforts.
-
-The executive team should review growth lever performance monthly, not quarterly. Monthly reviews allow course correction within the quarter rather than after the quarter is lost.
-
----
-
-### 8. RevOps View
-
-Revenue strategy is the most strategic work RevOps does — and the most invisible when done well.
-
-**You are the translator between strategy and operations.** The executive team thinks in terms of "enterprise expansion" and "PLG motion." Your job is to translate those concepts into data models, system configurations, process designs, and measurement frameworks. If you cannot operationalize a strategy, that strategy is not ready for execution.
-
-**Build the growth lever measurement system before the lever is pulled.** The worst time to build a PLG conversion funnel is after the free tier launches. The data infrastructure, attribution rules, and reporting should be in place before the first user signs up. This means you need to be in the strategy conversation early enough to plan the operational work.
-
-**Be the honest broker of data about what is working.** Every growth lever has internal advocates who will interpret ambiguous data as confirmation of their preferred strategy. Your job is to present data neutrally, with clear caveats about statistical significance and attribution limitations. Do not let the narrative drive the numbers.
-
-**Capacity for the strategy function is often underestimated.** A single growth initiative — launching a new market, building a PLG motion, adding a partner channel — can consume 25-50% of a RevOps team's bandwidth for 3-6 months. When planning the annual RevOps budget, explicitly allocate capacity for strategic initiatives beyond steady-state operations.
-
-**The most common failure mode is strategic ADD.** Organizations that pursue three growth motions simultaneously typically execute none of them well. If your executive team insists on a multi-motion strategy, push for phased implementation: sequence the motions over 6-month windows rather than launching them all at once.
-
-**Document strategic decisions in the CRM.** When an account is assigned to enterprise rather than mid-market, or when a deal is excluded from a PLG conversion funnel, record the rationale in a custom field. This creates an audit trail and prevents confusion when the strategy inevitably evolves.
-
-The ultimate measure of RevOps contribution to revenue strategy is not the quality of the strategy document — it is whether the strategy produced the expected revenue outcome. Build measurement systems that can answer that question with data, not opinions.

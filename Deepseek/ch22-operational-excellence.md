@@ -457,41 +457,79 @@ The `fact_improvement` table tracks process improvement initiatives from identif
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+**For COOs and CROs: Operational excellence is not overhead. It is the difference between predictable revenue and surprise revenue.**
+
+Every process in your revenue engine has a natural error rate, cycle time, and cost. If you do not measure these, you do not know whether your processes are healthy or sick. The companies that consistently hit their revenue targets are not the ones with the best products or the most aggressive sales teams — they are the ones with the most reliable revenue processes.
+
+The metrics that matter for operational excellence are simple: first-pass yield (do things right the first time?), cycle time (how long does it take?), and cost per transaction (what does it cost to produce a dollar of revenue?). If all three are trending in the right direction, your operation is healthy. If any one is trending wrong, you have a problem that will eventually surface as a revenue miss.
+
+Do not confuse activity with improvement. A team that processes 50% more quotes per month is not necessarily improving — they may be working around a broken process. Measure outcomes, not output.
+
+The ROI of operational excellence is easy to calculate but hard to capture in a budget cycle. A process improvement that reduces cycle time by 5 days and improves forecast accuracy by 10% has a measurable financial impact, but it will not appear as a line item in the P&L. This does not make it less valuable. Make the case anyway.
+
+If you have not mapped your core revenue processes in the last 12 months, they have drifted. People develop workarounds. Systems change. The documented process and the actual process diverge. Re-mapping is not optional — it is maintenance.
+
+---
+
+### 7. RevOps View
+
+Operational excellence is the core competency of RevOps. If you cannot do this, nothing else you do matters.
+
+**Map before you automate.** The most common RevOps mistake is automating a broken process. Automation makes the broken process faster — it does not make it better. Always map and improve the as-is process before introducing automation. This one discipline will save you more time than any tool you will ever buy.
+
+**The people who do the work know the work.** Your process maps will be wrong if you build them from a conference room. Walk the process. Sit with the SDR who routes leads. Watch the AE enter a quote. Join the CSM's renewal call. The workarounds, the frustrations, and the inefficiencies are visible only at the point of work.
+
+**Measurement is not optional.** If you do not measure the baseline, you cannot prove the improvement. Every RevOps initiative should start with a measurement plan: what is the current state? What is the target? How will we know when we get there? Without these answers, you are guessing.
+
+**Your most important metric is first-pass yield.** In a manufacturing plant, defects are caught by quality control. In revenue operations, defects — incorrect quotes, misrouted leads, inaccurate forecasts — flow through to the customer or the P&L. A high first-pass yield means your processes are working. A low yield means you are spending your time fixing errors rather than generating revenue.
+
+**Continuous improvement is a habit, not a project.** The organizations that excel at operational excellence do not run "improvement initiatives." They run weekly process reviews. They have a backlog of improvement ideas. They celebrate small wins. The compounding effect of one improvement per week — 50 improvements per year — is far greater than one annual transformation project.
+
+**Documentation is an investment, not a cost.** Every time you document a process — a RACI, a process map, a data dictionary — you create an asset that can be trained from, audited against, and improved upon. The first time you document, it feels slow. The tenth time you need that documentation to onboard a new team member, resolve a dispute, or respond to an audit, it pays for itself a hundred times over.
+
+**You have permission to challenge the way things have always been done.** Operational excellence requires a willingness to question every assumption. Why do we require legal review on every contract? Why do we refresh data weekly instead of daily? Why do we export reports to Excel? The answer is often "because that is how we have always done it." That answer is an invitation to improve.
+
+The ultimate measure of operational excellence is boring: the absence of surprises. Revenue arrives when expected. Processes run without drama. Errors are caught before they reach the customer. It is not glamorous work, but it is the work that makes everything else possible.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A process map shows a step that takes 3 minutes of actual work but the cycle time from start to finish is 2 weeks because the step requires a manager's signature and the manager only reviews requests on Friday. Which lean concept does this illustrate?
-   a) Defect — the step creates errors
-   b) Waiting — the process is delayed by a bottleneck (approval cadence)
-   c) Overprocessing — too much checking
-   d) Motion — the manager is walking too much
+   - a) Defect — the step creates errors
+   - b) Waiting — the process is delayed by a bottleneck (approval cadence)
+   - c) Overprocessing — too much checking
+   - d) Motion — the manager is walking too much
 
 2. A team applies the 5 Whys to a problem of "30% of invoices are sent with incorrect amounts." After five iterations, they identify the root cause as "the price book is not updated when a new pricing tier is launched." What category does this root cause fall into?
-   a) People — the pricing team is not competent
-   b) Process — no process exists to trigger price book updates when tiers change
-   c) Technology — the CRM is broken
-   d) Measurement — no one tracks invoice errors
+   - a) People — the pricing team is not competent
+   - b) Process — no process exists to trigger price book updates when tiers change
+   - c) Technology — the CRM is broken
+   - d) Measurement — no one tracks invoice errors
 
 3. In a RACI matrix for the lead-to-cash process, the RevOps Analyst is marked as R for "Build pipeline report" and A for "Approve data quality rules." The RevOps Manager is A for the pipeline report and R for "Review forecast accuracy." What is one key issue with this matrix?
-   a) Too many people involved
-   b) The RevOps Analyst is Responsible for building the report but someone else (the Manager) is Accountable — this is correct design since R and A should differ
-   c) The RevOps Manager should be Responsible for everything
-   d) RACI matrices are not useful for RevOps
+   - a) Too many people involved
+   - b) The RevOps Analyst is Responsible for building the report but someone else (the Manager) is Accountable — this is correct design since R and A should differ
+   - c) The RevOps Manager should be Responsible for everything
+   - d) RACI matrices are not useful for RevOps
 
 4. A company identifies that its quote-to-cash process has 14 handoffs between systems and departments. The industry benchmark is 8. The average touch time is 45 minutes but the cycle time is 10 days. What is the process efficiency?
-   a) 0.3%
-   b) 0.5%
-   c) 0.7%
-   d) 3.1%
+   - a) 0.3%
+   - b) 0.5%
+   - c) 0.7%
+   - d) 3.1%
 
 5. A process improvement changes the lead routing step from manual assignment to automated rules. After implementation, the lead-to-contact time drops from 4 hours to 12 minutes. The improvement is sustained for 6 weeks. What is the next phase in the PDCA cycle?
-   a) Plan — the cycle restarts for the next improvement
-   b) Do — implement the next change immediately
-   c) Check — verify the improvement is sustained and standardize the new process
-   d) Act — roll back to the previous process
+   - a) Plan — the cycle restarts for the next improvement
+   - b) Do — implement the next change immediately
+   - c) Check — verify the improvement is sustained and standardize the new process
+   - d) Act — roll back to the previous process
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 1: Map and Improve a Revenue Process
 
@@ -539,39 +577,3 @@ Your company's quarterly forecast missed by 30%. The CRO is frustrated and wants
 5. Design a measurement plan to verify the countermeasure works
 
 ---
-
-### 7. Executive View
-
-**For COOs and CROs: Operational excellence is not overhead. It is the difference between predictable revenue and surprise revenue.**
-
-Every process in your revenue engine has a natural error rate, cycle time, and cost. If you do not measure these, you do not know whether your processes are healthy or sick. The companies that consistently hit their revenue targets are not the ones with the best products or the most aggressive sales teams — they are the ones with the most reliable revenue processes.
-
-The metrics that matter for operational excellence are simple: first-pass yield (do things right the first time?), cycle time (how long does it take?), and cost per transaction (what does it cost to produce a dollar of revenue?). If all three are trending in the right direction, your operation is healthy. If any one is trending wrong, you have a problem that will eventually surface as a revenue miss.
-
-Do not confuse activity with improvement. A team that processes 50% more quotes per month is not necessarily improving — they may be working around a broken process. Measure outcomes, not output.
-
-The ROI of operational excellence is easy to calculate but hard to capture in a budget cycle. A process improvement that reduces cycle time by 5 days and improves forecast accuracy by 10% has a measurable financial impact, but it will not appear as a line item in the P&L. This does not make it less valuable. Make the case anyway.
-
-If you have not mapped your core revenue processes in the last 12 months, they have drifted. People develop workarounds. Systems change. The documented process and the actual process diverge. Re-mapping is not optional — it is maintenance.
-
----
-
-### 8. RevOps View
-
-Operational excellence is the core competency of RevOps. If you cannot do this, nothing else you do matters.
-
-**Map before you automate.** The most common RevOps mistake is automating a broken process. Automation makes the broken process faster — it does not make it better. Always map and improve the as-is process before introducing automation. This one discipline will save you more time than any tool you will ever buy.
-
-**The people who do the work know the work.** Your process maps will be wrong if you build them from a conference room. Walk the process. Sit with the SDR who routes leads. Watch the AE enter a quote. Join the CSM's renewal call. The workarounds, the frustrations, and the inefficiencies are visible only at the point of work.
-
-**Measurement is not optional.** If you do not measure the baseline, you cannot prove the improvement. Every RevOps initiative should start with a measurement plan: what is the current state? What is the target? How will we know when we get there? Without these answers, you are guessing.
-
-**Your most important metric is first-pass yield.** In a manufacturing plant, defects are caught by quality control. In revenue operations, defects — incorrect quotes, misrouted leads, inaccurate forecasts — flow through to the customer or the P&L. A high first-pass yield means your processes are working. A low yield means you are spending your time fixing errors rather than generating revenue.
-
-**Continuous improvement is a habit, not a project.** The organizations that excel at operational excellence do not run "improvement initiatives." They run weekly process reviews. They have a backlog of improvement ideas. They celebrate small wins. The compounding effect of one improvement per week — 50 improvements per year — is far greater than one annual transformation project.
-
-**Documentation is an investment, not a cost.** Every time you document a process — a RACI, a process map, a data dictionary — you create an asset that can be trained from, audited against, and improved upon. The first time you document, it feels slow. The tenth time you need that documentation to onboard a new team member, resolve a dispute, or respond to an audit, it pays for itself a hundred times over.
-
-**You have permission to challenge the way things have always been done.** Operational excellence requires a willingness to question every assumption. Why do we require legal review on every contract? Why do we refresh data weekly instead of daily? Why do we export reports to Excel? The answer is often "because that is how we have always done it." That answer is an invitation to improve.
-
-The ultimate measure of operational excellence is boring: the absence of surprises. Revenue arrives when expected. Processes run without drama. Errors are caught before they reach the customer. It is not glamorous work, but it is the work that makes everything else possible.

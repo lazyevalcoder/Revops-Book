@@ -581,41 +581,99 @@ Stage transitions are expensive and disruptive. Transitioning too early means th
 
 ---
 
-## 25.6 Assessment
+## 25.6 Executive View
 
-### 25.6.1 Knowledge Check
+**How a CEO/CRO thinks about RevOps for Scale:**
+
+"You don't build a $100M RevOps team at $10M revenue. But you also don't build it overnight when you hit $50M."
+
+The fundamental tension in scaling RevOps is timing:
+- Too early: you spend money on overhead that doesn't generate revenue
+- Too late: the revenue engine breaks because processes, systems, and team can't keep up
+
+The right approach is **horizon planning**:
+
+- **Current stage needs** (0-6 months): What must RevOps do today to support current revenue?
+- **Next stage preparation** (6-18 months): What must RevOps start building now to avoid the "too late" trap?
+- **Future stage awareness** (18-36 months): What trends should RevOps be tracking?
+
+**Example horizon plan for Growth → Scale:**
+
+| Horizon | Initiatives | Investment |
+|---|---|---|
+| Current ($35M ARR) | Fix lead routing, build pipeline dashboard, hire 2nd RevOps | $250K |
+| Next ($50M ARR) | Implement CPQ, build forecast model, hire Analytics lead | $400K |
+| Future ($80M ARR) | Evaluate CS platform, plan integration architecture | $50K (evaluation only) |
+
+The executive's job is not to design the processes — it's to ensure the organization invests enough in RevOps at each stage to support growth without over-investing relative to current revenue. The rule of thumb: **RevOps budget should be 0.3-0.5% of revenue during Growth, 0.5-0.8% during Scale, and 0.7-1.2% at Enterprise.**
+
+---
+
+## 25.7 RevOps View
+
+**How an operator implements RevOps for Scale:**
+
+The single most important thing you can do as a RevOps leader preparing for scale is to **plan for your own succession between stages.** The skills that made you successful at the startup/growth stage will not make you successful at scale/enterprise. Specifically:
+
+**What changes about your job:**
+
+| Activity | Growth RevOps | Scale RevOps |
+|---|---|---|
+| Time spent doing | 70% execution, 30% strategy | 30% execution, 70% strategy |
+| Decision-making | You decide | You facilitate decisions |
+| Cross-functional work | Individual projects | Ongoing governance bodies |
+| Systems work | Configure and admin | Architect and oversee |
+| Relationships | Work with reps daily | Work with GTM leaders weekly |
+| Metrics | Build the dashboards | Define what to measure |
+| Fore-casting | Build the model | Challenge the assumptions |
+
+**Practical playbook for stage transitions:**
+
+1. **Before the transition, document everything.** Tribal knowledge kills stage transitions. The person who knew how the lead routing worked may not be the right person to run it at $100M scale.
+2. **Hire ahead of the curve by 6 months.** The first hire at the next stage should arrive before the pain is acute, so they can build while the current team operates.
+3. **Be willing to replace yourself.** The growth-stage RevOps Manager who builds a $10M process is a hero. The same person may be a bottleneck at $100M. Stage transitions require honest career conversations.
+4. **Build processes that assume turnover.** No process should depend on a specific person. If it does, it's tribal knowledge, not a process.
+5. **Measure what you'll need, not just what you have.** A Growth-stage company should track pipeline velocity even if they don't optimize it yet — the data history is invaluable when Scale-stage analytics starts.
+
+The ultimate goal: RevOps becomes a competitive advantage rather than a support function. At startup, RevOps is invisible. At growth, it's helpful. At scale, it's essential. At enterprise, it's strategic.
+
+---
+
+## 25.8 Assessment
+
+### 25.8.1 Knowledge Check
 
 1. A company has $8M ARR, 30 employees, uses spreadsheets for pipeline tracking, and has no dedicated RevOps head. According to the four-stage framework, what stage is it in?
-   a) Startup ($0-10M)
-   b) Growth ($10-50M)
-   c) Scale ($50-200M)
-   d) Enterprise ($200M+)
+   - a) Startup ($0-10M)
+   - b) Growth ($10-50M)
+   - c) Scale ($50-200M)
+   - d) Enterprise ($200M+)
 
 2. A $75M ARR company has 8 RevOps people, 45 tools, and a forecast accuracy MAPE of 14%. The CEO wants to reduce forecast error to under 10%. What is the most likely next step?
-   a) Hire more RevOps people
-   b) Implement revenue intelligence and ML-based forecasting tools
-   c) Reduce the number of tools
-   d) Replace the CRM
+   - a) Hire more RevOps people
+   - b) Implement revenue intelligence and ML-based forecasting tools
+   - c) Reduce the number of tools
+   - d) Replace the CRM
 
 3. A company is deciding whether to transition from Growth to Scale stage. The RevOps lead calculates a transition readiness score of 62 out of 100. Current stage pain includes manual reporting and inconsistent data definitions. What is the appropriate recommendation?
-   a) Transition immediately — the score is above 50
-   b) Do not transition yet — address data governance and reporting automation first to raise readiness above 70
-   c) Transition but hire a Director of RevOps
-   d) Ignore the score — stage transitions are arbitrary
+   - a) Transition immediately — the score is above 50
+   - b) Do not transition yet — address data governance and reporting automation first to raise readiness above 70
+   - c) Transition but hire a Director of RevOps
+   - d) Ignore the score — stage transitions are arbitrary
 
 4. A $200M+ enterprise company has 50 RevOps staff organized into centers of excellence. The CFO asks whether each RevOps function should continue as a COE or realign into the business units. What framework should RevOps use to answer?
-   a) Hire a consultant
-   b) Assess spans of control and determine whether the COE structure creates bottlenecks or enables specialization
-   c) Keep the current structure — COEs are always best
-   d) Realign to business units immediately
+   - a) Hire a consultant
+   - b) Assess spans of control and determine whether the COE structure creates bottlenecks or enables specialization
+   - c) Keep the current structure — COEs are always best
+   - d) Realign to business units immediately
 
 5. A growing company's RevOps cost is 0.4% of revenue. The CRO argues this is too low and wants to invest more. The CFO argues it is sufficient. What benchmark data supports the CRO's position?
-   a) 0.4% is at the top of the range — it is already high
-   b) At the Growth stage, the benchmark range is 0.3-0.6%, so 0.4% is within range but additional investment may be justified if pain points exist
-   c) All companies spend 1% on RevOps
-   d) RevOps investment does not correlate with revenue
+   - a) 0.4% is at the top of the range — it is already high
+   - b) At the Growth stage, the benchmark range is 0.3-0.6%, so 0.4% is within range but additional investment may be justified if pain points exist
+   - c) All companies spend 1% on RevOps
+   - d) RevOps investment does not correlate with revenue
 
-### 25.6.2 Hands-On Exercises
+### 25.8.2 Hands-On Exercises
 
 ### Exercise 25.1: Stage Assessment
 
@@ -656,59 +714,3 @@ EnterpriseCo is at $180M ARR and planning an IPO. Using the transition readiness
 5. Present the business case: what is the cost of NOT making the transition?
 
 ---
-
-## 25.7 Executive View
-
-**How a CEO/CRO thinks about RevOps for Scale:**
-
-"You don't build a $100M RevOps team at $10M revenue. But you also don't build it overnight when you hit $50M."
-
-The fundamental tension in scaling RevOps is timing:
-- Too early: you spend money on overhead that doesn't generate revenue
-- Too late: the revenue engine breaks because processes, systems, and team can't keep up
-
-The right approach is **horizon planning**:
-
-- **Current stage needs** (0-6 months): What must RevOps do today to support current revenue?
-- **Next stage preparation** (6-18 months): What must RevOps start building now to avoid the "too late" trap?
-- **Future stage awareness** (18-36 months): What trends should RevOps be tracking?
-
-**Example horizon plan for Growth → Scale:**
-
-| Horizon | Initiatives | Investment |
-|---|---|---|
-| Current ($35M ARR) | Fix lead routing, build pipeline dashboard, hire 2nd RevOps | $250K |
-| Next ($50M ARR) | Implement CPQ, build forecast model, hire Analytics lead | $400K |
-| Future ($80M ARR) | Evaluate CS platform, plan integration architecture | $50K (evaluation only) |
-
-The executive's job is not to design the processes — it's to ensure the organization invests enough in RevOps at each stage to support growth without over-investing relative to current revenue. The rule of thumb: **RevOps budget should be 0.3-0.5% of revenue during Growth, 0.5-0.8% during Scale, and 0.7-1.2% at Enterprise.**
-
----
-
-## 25.8 RevOps View
-
-**How an operator implements RevOps for Scale:**
-
-The single most important thing you can do as a RevOps leader preparing for scale is to **plan for your own succession between stages.** The skills that made you successful at the startup/growth stage will not make you successful at scale/enterprise. Specifically:
-
-**What changes about your job:**
-
-| Activity | Growth RevOps | Scale RevOps |
-|---|---|---|
-| Time spent doing | 70% execution, 30% strategy | 30% execution, 70% strategy |
-| Decision-making | You decide | You facilitate decisions |
-| Cross-functional work | Individual projects | Ongoing governance bodies |
-| Systems work | Configure and admin | Architect and oversee |
-| Relationships | Work with reps daily | Work with GTM leaders weekly |
-| Metrics | Build the dashboards | Define what to measure |
-| Fore-casting | Build the model | Challenge the assumptions |
-
-**Practical playbook for stage transitions:**
-
-1. **Before the transition, document everything.** Tribal knowledge kills stage transitions. The person who knew how the lead routing worked may not be the right person to run it at $100M scale.
-2. **Hire ahead of the curve by 6 months.** The first hire at the next stage should arrive before the pain is acute, so they can build while the current team operates.
-3. **Be willing to replace yourself.** The growth-stage RevOps Manager who builds a $10M process is a hero. The same person may be a bottleneck at $100M. Stage transitions require honest career conversations.
-4. **Build processes that assume turnover.** No process should depend on a specific person. If it does, it's tribal knowledge, not a process.
-5. **Measure what you'll need, not just what you have.** A Growth-stage company should track pipeline velocity even if they don't optimize it yet — the data history is invaluable when Scale-stage analytics starts.
-
-The ultimate goal: RevOps becomes a competitive advantage rather than a support function. At startup, RevOps is invisible. At growth, it's helpful. At scale, it's essential. At enterprise, it's strategic.

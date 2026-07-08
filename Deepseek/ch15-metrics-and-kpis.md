@@ -295,77 +295,7 @@ A leading indicator must satisfy three criteria: it changes before the outcome, 
 
 ---
 
-### 6. Assessment
-
-#### 6.1 Knowledge Check
-
-1. A company's Tier 1 metric (ARR Growth) drops from 30% to 22%. The RevOps team traces it to a decline in New Business ARR while Expansion and Churn remain stable. This analysis uses which property of the metric hierarchy?
-   a) Tier 1 metrics are independent of Tier 2
-   b) Tier 3 metrics are lagging indicators
-   c) Tier 1 metrics decompose into Tier 2 drivers, enabling root cause analysis
-   d) All Tier 3 metrics roll up equally
-
-2. A metric is defined as "Net New ARR = New + Expansion - Churn - Contraction." The definition is stored in a version-controlled registry with owner, data source, and computation logic. Two analysts independently calculate it and get the same result. Which metric characteristic does this confirm?
-   a) Actionability
-   b) Timeliness
-   c) Attribution
-   d) Verifiability (reproducibility)
-
-3. A SaaS company with $50M ARR has 95% NRR, $15M in sales and marketing spend, and generated $20M in net new ARR. What is the Magic Number?
-   a) 0.75
-   b) 1.00
-   c) 1.33
-   d) 3.00
-
-4. A company reports a 60-day sales cycle length as an average. The RevOps team segments by deal size and finds that enterprise deals average 120 days while mid-market deals average 45 days. What does this illustrate about aggregated metrics?
-   a) The average is wrong
-   b) Averages can mask meaningful variation across segments — dimension analysis is necessary
-   c) Enterprise deals should be excluded
-   d) The metric should be calculated weekly instead
-
-5. A company wants a leading indicator for future churn. Which operational metric is likely the strongest predictor?
-   a) Average deal size
-   b) Number of employees
-   c) Product logins per week over trailing 30 days
-   d) Website traffic
-
-#### 6.2 Hands-On Exercises
-
-#### Exercise 15.1: Build a Metric Tree
-
-Take a Tier 1 metric for a specific business model. If you are in SaaS, use Net New ARR. If you are in services, use Gross Profit. If you are in e-commerce, use Revenue per Visitor.
-
-1. Decompose the Tier 1 metric into three Tier 2 drivers.
-2. For each Tier 2 driver, identify two Tier 3 operational metrics.
-3. For each Tier 3 metric, specify: owner, data source, cadence, and target.
-4. Identify which Tier 3 metric is the strongest leading indicator of the Tier 1 metric.
-5. Document what action should be taken if that Tier 3 metric drops 20% below target.
-
-#### Exercise 15.2: Metric Definition Audit
-
-Select three metrics your organization currently tracks. For each, answer:
-
-1. Is the definition documented and version-controlled?
-2. Can two people independently calculate the same value and get the same result?
-3. Is the data source clearly specified?
-4. Is the metric actionable (does it point to a specific decision)?
-5. Is the lag-lead relationship documented?
-6. Does the metric have a target, a threshold, and an owner?
-
-Rate each metric on a scale of 1-5. Identify the single metric that needs the most work and write a proper definition for it using the registry template in Section 3.
-
-#### Exercise 15.3: Metric Selection
-
-You have been asked to design a metrics dashboard for a Series B B2B SaaS company with $10M ARR, 85% gross margin, and 12-month average contract length. The CEO wants five metrics and no more.
-
-1. Select the five metrics. Justify each selection.
-2. For each metric, specify: (a) target range, (b) review cadence, (c) owner.
-3. Draw the metric tree showing how the five metrics relate.
-4. Add one leading indicator that is not among the five but should be monitored weekly.
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 #### The Board-Ready Metrics Package
 
@@ -396,7 +326,7 @@ A Metric Council — typically the CEO, CFO, CRO, and RevOps leader — should m
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 #### The Metrics Operations Function
 
@@ -433,3 +363,75 @@ This often requires decommissioning departmental metric reports — a politicall
 **Averaging.** Averages hide distributions. Average deal size may be $50K while 70% of deals are $10K and 10% are $250K. Always look at distributions before averages.
 
 **Metric Sprawl.** Adding metrics without removing metrics. The dashboard grows until nobody uses it. Every new metric should require retiring an old one.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
+
+1. A company's Tier 1 metric (ARR Growth) drops from 30% to 22%. The RevOps team traces it to a decline in New Business ARR while Expansion and Churn remain stable. This analysis uses which property of the metric hierarchy?
+   - a) Tier 1 metrics are independent of Tier 2
+   - b) Tier 3 metrics are lagging indicators
+   - c) Tier 1 metrics decompose into Tier 2 drivers, enabling root cause analysis
+   - d) All Tier 3 metrics roll up equally
+
+2. A metric is defined as "Net New ARR = New + Expansion - Churn - Contraction." The definition is stored in a version-controlled registry with owner, data source, and computation logic. Two analysts independently calculate it and get the same result. Which metric characteristic does this confirm?
+   - a) Actionability
+   - b) Timeliness
+   - c) Attribution
+   - d) Verifiability (reproducibility)
+
+3. A SaaS company with $50M ARR has 95% NRR, $15M in sales and marketing spend, and generated $20M in net new ARR. What is the Magic Number?
+   - a) 0.75
+   - b) 1.00
+   - c) 1.33
+   - d) 3.00
+
+4. A company reports a 60-day sales cycle length as an average. The RevOps team segments by deal size and finds that enterprise deals average 120 days while mid-market deals average 45 days. What does this illustrate about aggregated metrics?
+   - a) The average is wrong
+   - b) Averages can mask meaningful variation across segments — dimension analysis is necessary
+   - c) Enterprise deals should be excluded
+   - d) The metric should be calculated weekly instead
+
+5. A company wants a leading indicator for future churn. Which operational metric is likely the strongest predictor?
+   - a) Average deal size
+   - b) Number of employees
+   - c) Product logins per week over trailing 30 days
+   - d) Website traffic
+
+#### 8.2 Hands-On Exercises
+
+#### Exercise 15.1: Build a Metric Tree
+
+Take a Tier 1 metric for a specific business model. If you are in SaaS, use Net New ARR. If you are in services, use Gross Profit. If you are in e-commerce, use Revenue per Visitor.
+
+1. Decompose the Tier 1 metric into three Tier 2 drivers.
+2. For each Tier 2 driver, identify two Tier 3 operational metrics.
+3. For each Tier 3 metric, specify: owner, data source, cadence, and target.
+4. Identify which Tier 3 metric is the strongest leading indicator of the Tier 1 metric.
+5. Document what action should be taken if that Tier 3 metric drops 20% below target.
+
+#### Exercise 15.2: Metric Definition Audit
+
+Select three metrics your organization currently tracks. For each, answer:
+
+1. Is the definition documented and version-controlled?
+2. Can two people independently calculate the same value and get the same result?
+3. Is the data source clearly specified?
+4. Is the metric actionable (does it point to a specific decision)?
+5. Is the lag-lead relationship documented?
+6. Does the metric have a target, a threshold, and an owner?
+
+Rate each metric on a scale of 1-5. Identify the single metric that needs the most work and write a proper definition for it using the registry template in Section 3.
+
+#### Exercise 15.3: Metric Selection
+
+You have been asked to design a metrics dashboard for a Series B B2B SaaS company with $10M ARR, 85% gross margin, and 12-month average contract length. The CEO wants five metrics and no more.
+
+1. Select the five metrics. Justify each selection.
+2. For each metric, specify: (a) target range, (b) review cadence, (c) owner.
+3. Draw the metric tree showing how the five metrics relate.
+4. Add one leading indicator that is not among the five but should be monitored weekly.
+
+---

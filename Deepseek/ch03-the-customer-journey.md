@@ -314,41 +314,103 @@ Within two quarters, ConstructCorp had a complete view of the customer journey. 
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+The customer journey is not a marketing initiative. It is a strategic framework for understanding how value is created — for the customer and for the business.
+
+A CEO should look at the customer journey and ask three questions:
+
+**1. Where does the journey break?**
+
+Every company has a stage where customers consistently struggle, slow down, or drop off. The problem might be awareness (nobody knows about the company), evaluation (demos are ineffective), onboarding (customers cannot get started), or expansion (no reason to buy more). The CEO's job is to find the bottleneck and allocate resources to fix it.
+
+**2. How long does it take customers to get value?**
+
+Time-to-first-value is one of the strongest leading indicators of long-term retention. If customers take too long to experience value, they will churn. The CEO should know the company's Time-to-Value number and track its trend monthly.
+
+**3. Does anyone own the full journey?**
+
+If marketing owns awareness, sales owns evaluation, and CS owns onboarding, but nobody owns the full journey, then the journey is unmanaged. The result is suboptimal outcomes — locally optimized stages that do not maximize the overall result. RevOps fills this ownership gap.
+
+For the CEO, the ultimate customer journey metric is a single number: **the percentage of customers who achieve their desired outcome**. This is sometimes called the customer success rate, outcome achievement rate, or value realization rate. Everything else — pipeline, bookings, revenue — is a leading indicator. This is the lagging indicator that matters most.
+
+---
+
+### 7. RevOps View
+
+For the operator, the customer journey is a design and measurement problem.
+
+**Designing the Journey**
+
+The journey should not be whatever happens to occur. It should be deliberately designed. For each stage, the RevOps team should define:
+
+- **Entry criteria** — How does a customer enter this stage?
+- **Success criteria** — How does the customer know they have completed this stage?
+- **Exit criteria** — How does the customer transition to the next stage?
+- **Required resources** — What content, tools, or human support does the customer need?
+- **Maximum duration** — How long should the customer spend in this stage?
+
+**Operational Checklist by Stage**
+
+| Stage | RevOps Deliverable |
+|-------|-------------------|
+| Awareness | Attribution tracking, campaign ROI models, lead source taxonomy |
+| Consideration | Content engagement tracking, lead scoring model, nurture flow design |
+| Evaluation | Demo booking process, trial activation workflow, POC tracking |
+| Purchase | Quote generation, approval workflows, contract management, payment processing |
+| Onboarding | Milestone definitions, automated task generation, progress tracking |
+| Adoption | Usage tracking, feature adoption dashboard, health score model |
+| Expansion | Trigger-based upsell workflows, cross-sell identification, advocacy program |
+| Renewal | Automated renewal notifications, health score alerts, escalation workflows |
+
+**Monitoring the Journey**
+
+The operator needs a daily operational view of journey health:
+
+- **Cohort tracking** — How are customers who started in January performing compared to February? This reveals improvements or regressions in process quality.
+- **Stage velocity** — How long are customers spending in each stage? Increasing duration is a leading indicator of friction.
+- **Dropout analysis** — Where are customers leaving the journey? Each dropout point is a candidate for process improvement.
+- **Handoff monitoring** — Are transitions between teams happening within SLAs? Each handoff should have a measured response time.
+
+The most effective tool for journey monitoring is a cohort-based stage progression report. This shows, for each cohort of customers, what percentage have reached each stage within a given time period. It immediately reveals whether the journey is improving or degrading over time.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A SaaS company improves its onboarding process and sees time-to-first-value drop from 30 days to 10 days. This improvement primarily affects which part of the customer journey?
-   a) Awareness
-   b) Evaluation
-   c) Purchase
-   d) Adoption
+   - a) Awareness
+   - b) Evaluation
+   - c) Purchase
+   - d) Adoption
 
 2. A company finds that 25% of marketing leads never get contacted by sales, and 40% of closed-won customers experience a 2-week gap before their first CS call. What is the root cause?
-   a) Poor product quality
-   b) Weak handoff protocols
-   c) Insufficient marketing spend
-   d) Overpriced subscription tiers
+   - a) Poor product quality
+   - b) Weak handoff protocols
+   - c) Insufficient marketing spend
+   - d) Overpriced subscription tiers
 
 3. A customer health score combines product usage (40%), support tickets (25%), relationship strength (20%), and financial health (15%). A customer has strong usage and financials but has opened 8 support tickets this month. What color should the health band likely be?
-   a) Green
-   b) Yellow
-   c) Orange
-   d) Red
+   - a) Green
+   - b) Yellow
+   - c) Orange
+   - d) Red
 
 4. A manufacturer evaluating an IoT platform sends the VP of Engineering to technical evaluations while the CFO separately leads procurement negotiations. These happen on different timelines with different success criteria. What concept does this illustrate?
-   a) Funnel acceleration
-   b) Divergent buying and user journeys
-   c) Handoff optimization
-   d) Account-based marketing
+   - a) Funnel acceleration
+   - b) Divergent buying and user journeys
+   - c) Handoff optimization
+   - d) Account-based marketing
 
 5. A company benchmarks a 35% awareness-to-consideration rate and a 45% consideration-to-evaluation rate. The product team launches a new trial experience. Which metric would you watch first as a leading indicator of adoption improvement?
-   a) NPS score
-   b) Time-to-first-value
-   c) Annual churn rate
-   d) Customer acquisition cost
+   - a) NPS score
+   - b) Time-to-first-value
+   - c) Annual churn rate
+   - d) Customer acquisition cost
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 3.1: Map a Customer Journey
 
@@ -389,63 +451,3 @@ A company's onboarding data shows:
 Plot time-to-value vs. retention. What is the inflection point? If the company acquires 100 customers per month at $10K ACV each, what is the annual revenue impact of reducing average onboarding time from 22 days to 10 days?
 
 ---
-
-### 7. Executive View
-
-The customer journey is not a marketing initiative. It is a strategic framework for understanding how value is created — for the customer and for the business.
-
-A CEO should look at the customer journey and ask three questions:
-
-**1. Where does the journey break?**
-
-Every company has a stage where customers consistently struggle, slow down, or drop off. The problem might be awareness (nobody knows about the company), evaluation (demos are ineffective), onboarding (customers cannot get started), or expansion (no reason to buy more). The CEO's job is to find the bottleneck and allocate resources to fix it.
-
-**2. How long does it take customers to get value?**
-
-Time-to-first-value is one of the strongest leading indicators of long-term retention. If customers take too long to experience value, they will churn. The CEO should know the company's Time-to-Value number and track its trend monthly.
-
-**3. Does anyone own the full journey?**
-
-If marketing owns awareness, sales owns evaluation, and CS owns onboarding, but nobody owns the full journey, then the journey is unmanaged. The result is suboptimal outcomes — locally optimized stages that do not maximize the overall result. RevOps fills this ownership gap.
-
-For the CEO, the ultimate customer journey metric is a single number: **the percentage of customers who achieve their desired outcome**. This is sometimes called the customer success rate, outcome achievement rate, or value realization rate. Everything else — pipeline, bookings, revenue — is a leading indicator. This is the lagging indicator that matters most.
-
----
-
-### 8. RevOps View
-
-For the operator, the customer journey is a design and measurement problem.
-
-**Designing the Journey**
-
-The journey should not be whatever happens to occur. It should be deliberately designed. For each stage, the RevOps team should define:
-
-- **Entry criteria** — How does a customer enter this stage?
-- **Success criteria** — How does the customer know they have completed this stage?
-- **Exit criteria** — How does the customer transition to the next stage?
-- **Required resources** — What content, tools, or human support does the customer need?
-- **Maximum duration** — How long should the customer spend in this stage?
-
-**Operational Checklist by Stage**
-
-| Stage | RevOps Deliverable |
-|-------|-------------------|
-| Awareness | Attribution tracking, campaign ROI models, lead source taxonomy |
-| Consideration | Content engagement tracking, lead scoring model, nurture flow design |
-| Evaluation | Demo booking process, trial activation workflow, POC tracking |
-| Purchase | Quote generation, approval workflows, contract management, payment processing |
-| Onboarding | Milestone definitions, automated task generation, progress tracking |
-| Adoption | Usage tracking, feature adoption dashboard, health score model |
-| Expansion | Trigger-based upsell workflows, cross-sell identification, advocacy program |
-| Renewal | Automated renewal notifications, health score alerts, escalation workflows |
-
-**Monitoring the Journey**
-
-The operator needs a daily operational view of journey health:
-
-- **Cohort tracking** — How are customers who started in January performing compared to February? This reveals improvements or regressions in process quality.
-- **Stage velocity** — How long are customers spending in each stage? Increasing duration is a leading indicator of friction.
-- **Dropout analysis** — Where are customers leaving the journey? Each dropout point is a candidate for process improvement.
-- **Handoff monitoring** — Are transitions between teams happening within SLAs? Each handoff should have a measured response time.
-
-The most effective tool for journey monitoring is a cohort-based stage progression report. This shows, for each cohort of customers, what percentage have reached each stage within a given time period. It immediately reveals whether the journey is improving or degrading over time.

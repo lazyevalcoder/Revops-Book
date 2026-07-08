@@ -263,41 +263,105 @@ The effective clean pipeline was $48M × (1 - 0.15 - 0.22 - 0.08 - 0.12) = $20.6
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+#### The Pipeline Health Dashboard
+
+An executive pipeline dashboard should fit on one page and answer four questions:
+
+1. **Do we have enough pipeline?** Coverage ratio (weighted and late-stage) against target, with trend. Red if weighted coverage <2:1 or late-stage coverage <1.5:1.
+2. **Is the pipeline real?** Quality indicators: stale percentage, duplicate rate, and forecast accuracy. Red if stale >20% or accuracy <75%.
+3. **Where is the pipeline coming from?** Source mix with trend. A deteriorating source mix (over-reliance on one channel) is a strategic risk.
+4. **What is the pipeline doing?** Movement ratio — the percentage of deals that advanced or closed in the last week. Low movement indicates a stalled sales process.
+
+#### When to Intervene
+
+The following table connects pipeline signals to recommended actions:
+
+| Signal | Likely Cause | Recommended Action |
+|---|---|---|
+| Coverage <2:1 in a territory | Under-sourced territory | Shift SDR capacity; increase marketing spend in that geo |
+| High stale % (>25%) | Poor pipeline hygiene or rep overload | Clean pipeline; redistribute accounts |
+| Low movement ratio (<15%) | Stage definitions wrong or no buyer engagement | Audit stages; check deal quality |
+| Dropping win rate by source | Source quality degradation | Adjust lead scoring; change messaging |
+| Coverage disparity >3:1 between teams | Territory design imbalance | Rebalance territories next planning cycle |
+
+---
+
+### 7. RevOps View
+
+#### Pipeline Operations
+
+Pipeline analytics cannot happen without pipeline operations. The RevOps team must ensure that every opportunity in the CRM has the correct stage, probability, expected close date, and value. This requires:
+
+**Data Quality Rules at Point of Entry.** Mandatory fields on opportunity creation and stage advancement. An opportunity cannot move to Negotiation without a proposal sent date and a competitor field. Chapter 11's CRM configuration enforces these rules.
+
+**Stage Advancement Criteria.** Clear criteria for each stage transition (Chapter 8). Without objective criteria, reps keep deals in earlier stages to pad coverage ratios or advance deals prematurely to inflate forecasts.
+
+**Automated Probability Assignment.** Stage-based default probabilities prevent the common problem of reps setting a "gut feel" probability of 90% on a deal that is still in early evaluation. The RevOps team defines the default probability for each stage, and any override requires a reason.
+
+**Regular Pipeline Scrubs.** A scheduled process (monthly) where the RevOps team reviews pipeline quality, identifies stale or duplicate records, and works with sales management to clean the pipeline. This is the operational implementation of the pipeline hygiene framework.
+
+#### Pipeline Analytics Tooling
+
+Basic pipeline analytics can be done in the CRM (Salesforce reports, HubSpot dashboards). Advanced pipeline analytics requires a data warehouse and a BI tool. The setup is:
+
+1. **Extract** pipeline data from the CRM daily via API or replication.
+2. **Transform** into the pipeline fact table (Section 3), adding derived fields (aging, stage duration, weighted value).
+3. **Load** into a BI layer (Looker, Tableau, Power BI) for dashboarding and ad-hoc analysis.
+4. **Model** using the coverage, velocity, and quality frameworks described above.
+
+The metric registry from Chapter 15 should include every pipeline metric with its definition, calculation, and data source.
+
+#### Common Pipeline Analytics Mistakes
+
+**Treating All Pipeline Equally.** Pipeline created through different sources has different conversion rates, velocities, and deal sizes. Aggregate analysis hides these differences. Always segment by source.
+
+**Using Average Age as a Quality Metric.** Average opportunity age is easily skewed by a few very old deals. Use the age distribution (median and percentiles) instead of the mean.
+
+**Ignoring Rep Ramp.** New reps (Chapter 6 ramp curves) produce lower pipeline initially. Their coverage ratios should be compared against ramped-expected coverage, not against tenured rep benchmarks.
+
+**Over-Counting Channel Pipeline.** Pipeline managed by partners is less visible and typically has lower conversion rates. Apply a channel-specific discount factor to partner pipeline in coverage calculations.
+
+**Confusing Pipeline with Forecast.** Pipeline coverage indicates future potential; the forecast is a specific prediction of what will close. They are related but different — the pipeline provides the raw material for the forecast, but the forecast requires judgment about which deals will actually close and when.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A team has a $5M quarterly target and $20M in total pipeline. The expected win rate is 25%. What is the weighted pipeline coverage?
-   a) 1.0x
-   b) 2.0x
-   c) 3.0x
-   d) 4.0x
+   - a) 1.0x
+   - b) 2.0x
+   - c) 3.0x
+   - d) 4.0x
 
 2. A rep's pipeline shows $3.2M in value, but 35% of deals are stale (no activity in 30+ days) and 18% appear to be duplicates. The rep's forecast accuracy is 55%. What is the effective pipeline value after removing stale and duplicate deals?
-   a) $1.50M
-   b) $1.66M
-   c) $2.08M
-   d) $2.62M
+   - a) $1.50M
+   - b) $1.66M
+   - c) $2.08M
+   - d) $2.62M
 
 3. A company has 3:1 unweighted pipeline coverage but only 1.2x late-stage coverage (Negotiation and Proposal stages). The CRO is concerned about future quarter commitments. What does this gap indicate?
-   a) Pipeline is healthy overall
-   b) The team is generating enough early-stage pipeline but may not have enough deals ready to close in the current quarter
-   c) Coverage ratios are not useful
-   d) Late-stage coverage should not be measured separately
+   - a) Pipeline is healthy overall
+   - b) The team is generating enough early-stage pipeline but may not have enough deals ready to close in the current quarter
+   - c) Coverage ratios are not useful
+   - d) Late-stage coverage should not be measured separately
 
 4. A manager looks at a deal with a $100K value, 30% stage probability, and $30K weighted amount. The close date is 8 months out. How should this deal be categorized for forecasting?
-   a) Commit — the weighted amount is positive
-   b) Upside — it is too far out and low-probability for commit
-   c) Pipeline — early-stage deal with a distant close date
-   d) Omitted — deals beyond 6 months should be excluded
+   - a) Commit — the weighted amount is positive
+   - b) Upside — it is too far out and low-probability for commit
+   - c) Pipeline — early-stage deal with a distant close date
+   - d) Omitted — deals beyond 6 months should be excluded
 
 5. A pipeline review reveals that Rep A has 2.1x coverage but 92% forecast accuracy, while Rep B has 5.0x coverage but 55% accuracy. Which rep is the bigger forecast risk?
-   a) Rep A — low coverage is always a risk
-   b) Rep B — low accuracy despite high coverage suggests pipeline quality issues
-   c) Equal risk
-   d) Neither — both are within acceptable ranges
+   - a) Rep A — low coverage is always a risk
+   - b) Rep B — low accuracy despite high coverage suggests pipeline quality issues
+   - c) Equal risk
+   - d) Neither — both are within acceptable ranges
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 17.1: Coverage Calculation and Diagnosis
 
@@ -344,65 +408,3 @@ Design a single-page pipeline dashboard for the VP of Sales that covers:
 For each component, specify: data source, update frequency, visualization type, and the decision the VP should make based on the data.
 
 ---
-
-### 7. Executive View
-
-#### The Pipeline Health Dashboard
-
-An executive pipeline dashboard should fit on one page and answer four questions:
-
-1. **Do we have enough pipeline?** Coverage ratio (weighted and late-stage) against target, with trend. Red if weighted coverage <2:1 or late-stage coverage <1.5:1.
-2. **Is the pipeline real?** Quality indicators: stale percentage, duplicate rate, and forecast accuracy. Red if stale >20% or accuracy <75%.
-3. **Where is the pipeline coming from?** Source mix with trend. A deteriorating source mix (over-reliance on one channel) is a strategic risk.
-4. **What is the pipeline doing?** Movement ratio — the percentage of deals that advanced or closed in the last week. Low movement indicates a stalled sales process.
-
-#### When to Intervene
-
-The following table connects pipeline signals to recommended actions:
-
-| Signal | Likely Cause | Recommended Action |
-|---|---|---|
-| Coverage <2:1 in a territory | Under-sourced territory | Shift SDR capacity; increase marketing spend in that geo |
-| High stale % (>25%) | Poor pipeline hygiene or rep overload | Clean pipeline; redistribute accounts |
-| Low movement ratio (<15%) | Stage definitions wrong or no buyer engagement | Audit stages; check deal quality |
-| Dropping win rate by source | Source quality degradation | Adjust lead scoring; change messaging |
-| Coverage disparity >3:1 between teams | Territory design imbalance | Rebalance territories next planning cycle |
-
----
-
-### 8. RevOps View
-
-#### Pipeline Operations
-
-Pipeline analytics cannot happen without pipeline operations. The RevOps team must ensure that every opportunity in the CRM has the correct stage, probability, expected close date, and value. This requires:
-
-**Data Quality Rules at Point of Entry.** Mandatory fields on opportunity creation and stage advancement. An opportunity cannot move to Negotiation without a proposal sent date and a competitor field. Chapter 11's CRM configuration enforces these rules.
-
-**Stage Advancement Criteria.** Clear criteria for each stage transition (Chapter 8). Without objective criteria, reps keep deals in earlier stages to pad coverage ratios or advance deals prematurely to inflate forecasts.
-
-**Automated Probability Assignment.** Stage-based default probabilities prevent the common problem of reps setting a "gut feel" probability of 90% on a deal that is still in early evaluation. The RevOps team defines the default probability for each stage, and any override requires a reason.
-
-**Regular Pipeline Scrubs.** A scheduled process (monthly) where the RevOps team reviews pipeline quality, identifies stale or duplicate records, and works with sales management to clean the pipeline. This is the operational implementation of the pipeline hygiene framework.
-
-#### Pipeline Analytics Tooling
-
-Basic pipeline analytics can be done in the CRM (Salesforce reports, HubSpot dashboards). Advanced pipeline analytics requires a data warehouse and a BI tool. The setup is:
-
-1. **Extract** pipeline data from the CRM daily via API or replication.
-2. **Transform** into the pipeline fact table (Section 3), adding derived fields (aging, stage duration, weighted value).
-3. **Load** into a BI layer (Looker, Tableau, Power BI) for dashboarding and ad-hoc analysis.
-4. **Model** using the coverage, velocity, and quality frameworks described above.
-
-The metric registry from Chapter 15 should include every pipeline metric with its definition, calculation, and data source.
-
-#### Common Pipeline Analytics Mistakes
-
-**Treating All Pipeline Equally.** Pipeline created through different sources has different conversion rates, velocities, and deal sizes. Aggregate analysis hides these differences. Always segment by source.
-
-**Using Average Age as a Quality Metric.** Average opportunity age is easily skewed by a few very old deals. Use the age distribution (median and percentiles) instead of the mean.
-
-**Ignoring Rep Ramp.** New reps (Chapter 6 ramp curves) produce lower pipeline initially. Their coverage ratios should be compared against ramped-expected coverage, not against tenured rep benchmarks.
-
-**Over-Counting Channel Pipeline.** Pipeline managed by partners is less visible and typically has lower conversion rates. Apply a channel-specific discount factor to partner pipeline in coverage calculations.
-
-**Confusing Pipeline with Forecast.** Pipeline coverage indicates future potential; the forecast is a specific prediction of what will close. They are related but different — the pipeline provides the raw material for the forecast, but the forecast requires judgment about which deals will actually close and when.

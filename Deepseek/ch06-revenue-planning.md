@@ -1,6 +1,7 @@
 # Part II: Revenue Organization Design
 
 ## Chapter 6: Revenue Planning
+
 ---
 
 **Key Outcomes:**
@@ -336,41 +337,106 @@ RevOps rebuilt the ramp model:
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+Revenue planning is the mechanism through which strategy becomes operational reality. A strategic plan without a revenue plan is a wish.
+
+For the CEO, the critical questions are:
+
+**Does our plan reflect reality or hope?** The most common mistake in revenue planning is optimistic bias. Plans assume every rep will hit quota, every hire will ramp on time, and every deal will close. A good plan accounts for variance — it has buffers, contingency plans, and downside scenarios.
+
+**Can we explain the math?** A revenue plan should be transparent. Anyone in the organization should be able to understand how the target breaks down into headcount, quota, and pipeline requirements. If the math does not work at a granular level, the plan is not a plan — it is a target with no path.
+
+**Are we investing ahead of the curve or behind it?** The timing of investment is critical. If a company hires after the revenue is booked, growth stalls. If it hires too far ahead, margins suffer. The right approach is to invest in capacity based on leading indicators of demand — pipeline creation, demo requests, trial signups.
+
+**What happens if we miss?** Every plan should have a contingency framework. If revenue is tracking 10% below plan by mid-Q2, what actions are triggered? Reduced hiring? Increased marketing spend? Price adjustments? A plan without downside scenarios is fragile.
+
+For the executive team, the planning process is as valuable as the plan itself. The discussions about assumptions, trade-offs, and priorities build alignment that persists throughout the year.
+
+---
+
+### 7. RevOps View
+
+For the RevOps operator, revenue planning is the most complex and time-sensitive operational cycle of the year.
+
+**The Planning Calendar**
+
+| Timeframe | Activity | RevOps Deliverable |
+|-----------|----------|--------------------|
+| August | Strategic context gathering | Market data pack, historical performance analysis |
+| September | Target setting | Capacity models, scenario analysis |
+| October | Quota development | Territory analysis, quota model, fairness analysis |
+| November | Budget development | Tool renewal analysis, headcount cost modeling |
+| December | System readiness | CRM quota loading, report creation, training materials |
+| January | Launch | Plan documentation, team communications, enablement sessions |
+| Ongoing | Monitoring | Attainment tracking, forecast updates, variance analysis |
+
+**System Configuration**
+
+Before the fiscal year starts, RevOps must configure:
+- Quota objects in CRM (with start/end dates, amounts, and types)
+- Territory and team structures
+- Forecast categories and pipeline views
+- Dashboard and report templates for attainment tracking
+- Commission plan inputs (rates, accelerators, caps)
+- Approval workflows for over-quota deals
+
+**Common Planning Pitfalls**
+
+- **Sandbagging** — Reps intentionally lowball forecasts to set easier targets. Mitigation: use historical data and territory analysis to independently validate quotas.
+- **Hockey-stick hiring** — Assuming new hires will contribute in the quarter they are hired. Mitigation: apply realistic ramp curves.
+- **One-number planning** — Setting a single revenue target without segmenting by source (new, expansion, renewals). Mitigation: build the plan as a sum of its parts.
+- **Static planning** — Treating the plan as fixed once approved. Mitigation: implement quarterly re-forecasting with formal revision cycles.
+- **Ignoring capacity constraints** — Setting targets that exceed the organization's ability to execute. Mitigation: validate targets against historical productivity benchmarks.
+
+**Tools and Templates**
+
+The RevOps team should maintain a planning workbook that includes:
+- Capacity model with adjustable inputs
+- Quota model with territory scoring
+- Headcount model with ramp curves
+- Budget model with cost assumptions
+- Scenario comparison (best case, base case, worst case)
+
+The workbook should be version-controlled and have a clear audit trail. When someone asks "why was the quota set at $1.2M?", the RevOps team should be able to trace the calculation back to its inputs.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A $100M ARR company targeting 25% growth calculates it needs 40 fully-ramped reps. With 18% attrition and 6-month ramp time, approximately how many total hires are needed in year 1?
-   a) 40
-   b) 47
-   c) 55
-   d) 64
+   - a) 40
+   - b) 47
+   - c) 55
+   - d) 64
 
 2. A company sets quotas at $1.2M per rep. Historical data shows 65% of reps hit at least 80% of quota, 30% hit 100%, and 5% exceed 120%. What does this distribution suggest about quota fairness?
-   a) Quotas are too low
-   b) Quotas are reasonable — 60-70% achieving near-target is healthy
-   c) Quotas are too high
-   d) The sales team is underperforming
+   - a) Quotas are too low
+   - b) Quotas are reasonable — 60-70% achieving near-target is healthy
+   - c) Quotas are too high
+   - d) The sales team is underperforming
 
 3. A company overassigns quotas by 15% (total quotas = 115% of target). If the target is $50M, what is the total quota pool?
-   a) $50.0M
-   b) $55.0M
-   c) $57.5M
-   d) $65.0M
+   - a) $50.0M
+   - b) $55.0M
+   - c) $57.5M
+   - d) $65.0M
 
 4. A plan allocates $500K to hire 5 new AEs starting in Q1. Each AE is expected to ramp to full productivity by Q3. The finance team questions the delay between hire and revenue. Which planning concept explains this?
-   a) Attrition buffer
-   b) Ramp curve impact
-   c) Coverage ratio
-   d) Quota attainability
+   - a) Attrition buffer
+   - b) Ramp curve impact
+   - c) Coverage ratio
+   - d) Quota attainability
 
 5. A company's planning process allocates budget in Q3 for the next fiscal year, finalizes quotas in late Q4, and conducts quarterly reviews. When should headcount planning occur relative to quota setting?
-   a) After quota setting
-   b) Before quota setting
-   c) Simultaneously — capacity drives quota
-   d) At the end of the fiscal year
+   - a) After quota setting
+   - b) Before quota setting
+   - c) Simultaneously — capacity drives quota
+   - d) At the end of the fiscal year
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 6.1: Build a Capacity Plan
 
@@ -417,66 +483,3 @@ Current spend is:
 The company's primary challenge is retention (NRR is 92%). Recommend a budget reallocation with justification.
 
 ---
-
-### 7. Executive View
-
-Revenue planning is the mechanism through which strategy becomes operational reality. A strategic plan without a revenue plan is a wish.
-
-For the CEO, the critical questions are:
-
-**Does our plan reflect reality or hope?** The most common mistake in revenue planning is optimistic bias. Plans assume every rep will hit quota, every hire will ramp on time, and every deal will close. A good plan accounts for variance — it has buffers, contingency plans, and downside scenarios.
-
-**Can we explain the math?** A revenue plan should be transparent. Anyone in the organization should be able to understand how the target breaks down into headcount, quota, and pipeline requirements. If the math does not work at a granular level, the plan is not a plan — it is a target with no path.
-
-**Are we investing ahead of the curve or behind it?** The timing of investment is critical. If a company hires after the revenue is booked, growth stalls. If it hires too far ahead, margins suffer. The right approach is to invest in capacity based on leading indicators of demand — pipeline creation, demo requests, trial signups.
-
-**What happens if we miss?** Every plan should have a contingency framework. If revenue is tracking 10% below plan by mid-Q2, what actions are triggered? Reduced hiring? Increased marketing spend? Price adjustments? A plan without downside scenarios is fragile.
-
-For the executive team, the planning process is as valuable as the plan itself. The discussions about assumptions, trade-offs, and priorities build alignment that persists throughout the year.
-
----
-
-### 8. RevOps View
-
-For the RevOps operator, revenue planning is the most complex and time-sensitive operational cycle of the year.
-
-**The Planning Calendar**
-
-| Timeframe | Activity | RevOps Deliverable |
-|-----------|----------|--------------------|
-| August | Strategic context gathering | Market data pack, historical performance analysis |
-| September | Target setting | Capacity models, scenario analysis |
-| October | Quota development | Territory analysis, quota model, fairness analysis |
-| November | Budget development | Tool renewal analysis, headcount cost modeling |
-| December | System readiness | CRM quota loading, report creation, training materials |
-| January | Launch | Plan documentation, team communications, enablement sessions |
-| Ongoing | Monitoring | Attainment tracking, forecast updates, variance analysis |
-
-**System Configuration**
-
-Before the fiscal year starts, RevOps must configure:
-- Quota objects in CRM (with start/end dates, amounts, and types)
-- Territory and team structures
-- Forecast categories and pipeline views
-- Dashboard and report templates for attainment tracking
-- Commission plan inputs (rates, accelerators, caps)
-- Approval workflows for over-quota deals
-
-**Common Planning Pitfalls**
-
-- **Sandbagging** — Reps intentionally lowball forecasts to set easier targets. Mitigation: use historical data and territory analysis to independently validate quotas.
-- **Hockey-stick hiring** — Assuming new hires will contribute in the quarter they are hired. Mitigation: apply realistic ramp curves.
-- **One-number planning** — Setting a single revenue target without segmenting by source (new, expansion, renewals). Mitigation: build the plan as a sum of its parts.
-- **Static planning** — Treating the plan as fixed once approved. Mitigation: implement quarterly re-forecasting with formal revision cycles.
-- **Ignoring capacity constraints** — Setting targets that exceed the organization's ability to execute. Mitigation: validate targets against historical productivity benchmarks.
-
-**Tools and Templates**
-
-The RevOps team should maintain a planning workbook that includes:
-- Capacity model with adjustable inputs
-- Quota model with territory scoring
-- Headcount model with ramp curves
-- Budget model with cost assumptions
-- Scenario comparison (best case, base case, worst case)
-
-The workbook should be version-controlled and have a clear audit trail. When someone asks "why was the quota set at $1.2M?", the RevOps team should be able to trace the calculation back to its inputs.

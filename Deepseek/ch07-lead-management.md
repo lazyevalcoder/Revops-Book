@@ -491,41 +491,103 @@ The analysis revealed:
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+Lead management is not a marketing operations function or a sales operations function. It is the system that determines whether the company's demand generation investment translates into revenue or waste.
+
+For the CRO or CEO, the critical questions are:
+
+**Are we wasting our demand spend?** The typical company spends 20-40% of marketing budget on leads that are never contacted or never qualified. This is not a marketing problem or a sales problem — it is a lead management problem. A lead that arrives and is not routed to the right person within the hour loses 80% of its conversion potential. The executive question is not "are we generating enough leads?" but "is our lead management system processing leads at the speed and quality required?"
+
+**Do we know which sources produce revenue?** Most companies can tell you which sources produce the most MQLs. Few can tell you which sources produce the most revenue, at what cost, and with what customer retention rate. The lead source taxonomy and attribution model must go deep enough to answer these questions. If the CMO and VP of Sales cannot agree on source quality, the lead management system has failed.
+
+**What is our lead capacity?** Just as sales capacity determines how many deals can be worked, lead management capacity determines how many leads can be processed. If the SDR team can handle 200 qualified leads per month and marketing is producing 400, the system will break. Leaders must balance demand generation with lead processing capacity, or invest in automation to close the gap.
+
+**How fast are we responding?** Speed of response is the single highest-leverage variable in lead management. Companies that respond to leads within 5 minutes achieve 10x higher conversion than those that respond within 1 hour — and 100x higher than those that respond within 24 hours. Every hour of delay is revenue lost.
+
+The executive's role is not to design the scoring model. It is to insist that a lead management system exists, that its performance is visible on a dashboard, and that it improves month over month.
+
+---
+
+### 7. RevOps View
+
+For the RevOps operator, lead management is a system of rules, data, and automation that must be designed, built, monitored, and continuously improved.
+
+**System Design Principles**
+
+- **Capture everything** — Every inbound touchpoint should generate a lead record. The cost of capturing an unqualified lead is near zero. The cost of missing a qualified lead is potentially infinite.
+- **Classify immediately** — Scoring and routing should happen in real time, not in a batch process. A lead that waits 2 hours for scoring is a lead that has already begun aging.
+- **Route with intelligence** — The routing engine should consider availability, capacity, skill set, and relationship history, not just territory.
+- **Track the full chain** — Every lead should be traceable from source through opportunity to revenue. This requires a data model that preserves the lead ID through conversion.
+
+**Implementation Checklist**
+
+| Component | RevOps Deliverable |
+|-----------|--------------------|
+| Source taxonomy | Standardized picklist with mapping from all upstream systems |
+| Lead capture | Form integrations, API endpoints, email parsing, chat connectors |
+| Scoring model | Rule configuration, field creation, score calculation logic |
+| Routing rules | Assignment rules, queue configuration, escalation triggers |
+| SLA framework | Timer-based automation, notification triggers, escalation workflows |
+| Disposition tracking | Picklist values, required fields on status change |
+| Feedback loops | Weekly reports showing source quality, scoring accuracy, routing performance |
+| Lead conversion | Lead-to-contact conversion settings, field mapping, data preservation |
+
+**Common Pitfalls**
+
+- **Over-scoring** — Scoring models with 50+ variables that nobody understands. Leads get delayed because scoring takes too long. Keep it simple: 5-10 variables per dimension with clear rationale.
+- **Static thresholds** — MQL thresholds set once and never reviewed. Markets change, products change, ICP changes. Score thresholds should be recalibrated quarterly based on conversion data.
+- **No recycle loop** — Leads that are not ready today are dumped into a black-hole nurture database. A lead that was qualified six months ago but not ready will never be re-evaluated.
+- **SDR as gatekeeper** — SDRs given too much discretion to accept or reject leads. This introduces variability and bias. Scoring and routing should be automated. SDR judgment should be limited to qualification depth, not routing decisions.
+- **Data loss on conversion** — When a lead becomes a contact and later an opportunity, the lead source, score history, and behavior data are lost if the data model does not preserve them.
+
+**Monitoring Cadence**
+
+| Frequency | Activity |
+|-----------|----------|
+| Daily | Lead volume, aging report, SLA compliance |
+| Weekly | Conversion rates by source, scoring model accuracy |
+| Monthly | Lead-to-revenue analysis, model recalibration, routing effectiveness |
+| Quarterly | Full lead management process audit, threshold review |
+| Annually | Source taxonomy review, routing design refresh |
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A company uses BANT for qualification. A lead matches the ICP on company size and industry (fit score 85/100) and has visited the pricing page 4 times this week (intent score 70/100). Total score with 30% decay for intent activity older than 7 days is 145. The MQL threshold is 120, SQL is 160. What should the lead status be?
-   a) Raw Lead
-   b) MQL
-   c) SAL
-   d) SQL
+   - a) Raw Lead
+   - b) MQL
+   - c) SAL
+   - d) SQL
 
 2. An SDR receives a lead that was previously disqualified 90 days ago because the prospect had no budget. The prospect is now at a new company. How should the system handle this?
-   a) Auto-disqualify — once rejected, always rejected
-   b) Recycle — the lead re-enters scoring with fresh data
-   c) Route to the oldest SDR on the team
-   d) Convert to a contact and ignore the lead
+   - a) Auto-disqualify — once rejected, always rejected
+   - b) Recycle — the lead re-enters scoring with fresh data
+   - c) Route to the oldest SDR on the team
+   - d) Convert to a contact and ignore the lead
 
 3. A company has 6 lead sources: organic search, paid ads, partner referral, outbound prospecting, trade show, and webinar. Each generates a different conversion rate to opportunity. What taxonomy structure best supports analysis?
-   a) Flat list of 6 sources
-   b) Two-level hierarchy: Category (Inbound/Outbound) → Source Detail
-   c) Alphabetical sorting by source name
-   d) Assignment by SDR preference
+   - a) Flat list of 6 sources
+   - b) Two-level hierarchy: Category (Inbound/Outbound) → Source Detail
+   - c) Alphabetical sorting by source name
+   - d) Assignment by SDR preference
 
 4. The MQL-to-SQL conversion rate dropped from 30% to 18% after the SDR team was restructured. Which is the most appropriate diagnostic step?
-   a) Fire the SDR manager
-   b) Check whether the MQL threshold was changed or scoring criteria drifted
-   c) Reduce the number of MQLs generated
-   d) Increase the SQL threshold to compensate
+   - a) Fire the SDR manager
+   - b) Check whether the MQL threshold was changed or scoring criteria drifted
+   - c) Reduce the number of MQLs generated
+   - d) Increase the SQL threshold to compensate
 
 5. A lead scoring model has fit (explicit) weighted at 60% and intent (implicit) at 40%. A prospect from a target industry with a C-level title (fit = 90) has downloaded one white paper 45 days ago (intent score after decay = 15). What is the total score?
-   a) 54
-   b) 60
-   c) 69
-   d) 105
+   - a) 54
+   - b) 60
+   - c) 69
+   - d) 105
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 7.1: Build a Lead Scoring Model
 
@@ -588,63 +650,3 @@ Design a program to improve the recycle-to-revenue conversion including:
 4. Archive policy for permanently cold leads
 
 ---
-
-### 7. Executive View
-
-Lead management is not a marketing operations function or a sales operations function. It is the system that determines whether the company's demand generation investment translates into revenue or waste.
-
-For the CRO or CEO, the critical questions are:
-
-**Are we wasting our demand spend?** The typical company spends 20-40% of marketing budget on leads that are never contacted or never qualified. This is not a marketing problem or a sales problem — it is a lead management problem. A lead that arrives and is not routed to the right person within the hour loses 80% of its conversion potential. The executive question is not "are we generating enough leads?" but "is our lead management system processing leads at the speed and quality required?"
-
-**Do we know which sources produce revenue?** Most companies can tell you which sources produce the most MQLs. Few can tell you which sources produce the most revenue, at what cost, and with what customer retention rate. The lead source taxonomy and attribution model must go deep enough to answer these questions. If the CMO and VP of Sales cannot agree on source quality, the lead management system has failed.
-
-**What is our lead capacity?** Just as sales capacity determines how many deals can be worked, lead management capacity determines how many leads can be processed. If the SDR team can handle 200 qualified leads per month and marketing is producing 400, the system will break. Leaders must balance demand generation with lead processing capacity, or invest in automation to close the gap.
-
-**How fast are we responding?** Speed of response is the single highest-leverage variable in lead management. Companies that respond to leads within 5 minutes achieve 10x higher conversion than those that respond within 1 hour — and 100x higher than those that respond within 24 hours. Every hour of delay is revenue lost.
-
-The executive's role is not to design the scoring model. It is to insist that a lead management system exists, that its performance is visible on a dashboard, and that it improves month over month.
-
----
-
-### 8. RevOps View
-
-For the RevOps operator, lead management is a system of rules, data, and automation that must be designed, built, monitored, and continuously improved.
-
-**System Design Principles**
-
-- **Capture everything** — Every inbound touchpoint should generate a lead record. The cost of capturing an unqualified lead is near zero. The cost of missing a qualified lead is potentially infinite.
-- **Classify immediately** — Scoring and routing should happen in real time, not in a batch process. A lead that waits 2 hours for scoring is a lead that has already begun aging.
-- **Route with intelligence** — The routing engine should consider availability, capacity, skill set, and relationship history, not just territory.
-- **Track the full chain** — Every lead should be traceable from source through opportunity to revenue. This requires a data model that preserves the lead ID through conversion.
-
-**Implementation Checklist**
-
-| Component | RevOps Deliverable |
-|-----------|--------------------|
-| Source taxonomy | Standardized picklist with mapping from all upstream systems |
-| Lead capture | Form integrations, API endpoints, email parsing, chat connectors |
-| Scoring model | Rule configuration, field creation, score calculation logic |
-| Routing rules | Assignment rules, queue configuration, escalation triggers |
-| SLA framework | Timer-based automation, notification triggers, escalation workflows |
-| Disposition tracking | Picklist values, required fields on status change |
-| Feedback loops | Weekly reports showing source quality, scoring accuracy, routing performance |
-| Lead conversion | Lead-to-contact conversion settings, field mapping, data preservation |
-
-**Common Pitfalls**
-
-- **Over-scoring** — Scoring models with 50+ variables that nobody understands. Leads get delayed because scoring takes too long. Keep it simple: 5-10 variables per dimension with clear rationale.
-- **Static thresholds** — MQL thresholds set once and never reviewed. Markets change, products change, ICP changes. Score thresholds should be recalibrated quarterly based on conversion data.
-- **No recycle loop** — Leads that are not ready today are dumped into a black-hole nurture database. A lead that was qualified six months ago but not ready will never be re-evaluated.
-- **SDR as gatekeeper** — SDRs given too much discretion to accept or reject leads. This introduces variability and bias. Scoring and routing should be automated. SDR judgment should be limited to qualification depth, not routing decisions.
-- **Data loss on conversion** — When a lead becomes a contact and later an opportunity, the lead source, score history, and behavior data are lost if the data model does not preserve them.
-
-**Monitoring Cadence**
-
-| Frequency | Activity |
-|-----------|----------|
-| Daily | Lead volume, aging report, SLA compliance |
-| Weekly | Conversion rates by source, scoring model accuracy |
-| Monthly | Lead-to-revenue analysis, model recalibration, routing effectiveness |
-| Quarterly | Full lead management process audit, threshold review |
-| Annually | Source taxonomy review, routing design refresh |

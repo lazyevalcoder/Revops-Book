@@ -854,72 +854,8 @@ flowchart LR
 
 ---
 
-### 6. Exercises
 
-#### Exercise 1: ICP Profile Card
-
-Given the following customer segments for a fictional B2B SaaS company (not Nexus), create an ICP profile card:
-
-- Segment A: 120 customers, $15K avg ACV, 55% GRR, mostly funded startups
-- Segment B: 45 customers, $85K avg ACV, 92% GRR, mostly public companies
-- Segment C: 80 customers, $30K avg ACV, 78% GRR, growth-stage private companies
-
-Which segment is the ICP? What additional data would you need to confirm?
-
-#### Exercise 2: Territory Fairness Calculation
-
-Two territories have the following account distribution. Calculate the Gini coefficient and determine whether the territories need rebalancing.
-
-| Territory | Account 1 ACV | Account 2 ACV | Account 3 ACV | Account 4 ACV | Account 5 ACV |
-|-----------|--------------|--------------|--------------|--------------|--------------|
-| West | $120K | $200K | $90K | $150K | $40K |
-| East | $180K | $110K | $85K | $95K | $230K |
-
-#### Exercise 3: Lead Scoring Model Design
-
-Design a 100-point lead scoring model for a B2B professional services company. Define three scoring dimensions, assign point values, and set thresholds for MQL, SAL, and SQL. Consider that the company sells to HR departments and the buying cycle involves 3-5 stakeholders.
-
-#### Exercise 4: CRM Object Model
-
-Draw an entity-relationship diagram for a B2B marketplace that connects buyers and sellers. The marketplace charges a commission on each transaction. Include objects for: Account (both buyer and seller types), Listing, Order, Commission, Payout, and Dispute.
-
-#### Exercise 5: Funnel Bottleneck Diagnosis
-
-The following funnel data shows a 3-month trend. Identify the primary bottleneck, calculate the bottleneck index, and recommend three possible root causes.
-
-| Month | Visit | Trial | MQL | SAL | Demo | Proposal | Won |
-|-------|-------|-------|-----|-----|------|----------|-----|
-| Jan | 5,000 | 450 | 90 | 65 | 48 | 22 | 10 |
-| Feb | 5,200 | 420 | 72 | 50 | 36 | 16 | 7 |
-| Mar | 4,800 | 380 | 58 | 40 | 28 | 12 | 5 |
-
-#### Exercise 6: Forecast Accuracy Analysis
-
-A sales team forecast $1.2M in Q1. Actual was $780K. Using the four forecast methods from Chapter 18, calculate MAPE and forecast bias. If the stage-weighted model predicted $850K and the ML model predicted $810K, which single method would have been most accurate? What hybrid weighting would you recommend for Q2?
-
-#### Exercise 7: Compensation Plan Calculation
-
-An AE has a $500K annual quota, $120K OTE (50/50 split), and a threshold of 80%. She closes $420K in the first half and $280K in the second half. Calculate:
-a) Is she above the 80% threshold for the full year?
-b) What is her total commission at 1.0x rate (12%)?
-c) If the first half closes at 25% above plan rate and second half at 15% below plan rate, what are the implications?
-
-#### Exercise 8: Health Score Composition
-
-A customer has the following data:
-- Product usage: Logs in 2x/week (benchmark for their tier is 5x/week), uses 3 of 8 core features
-- Support: 4 tickets in the last month (2 medium, 2 low severity), average resolution time 48 hours
-- NPS: 42 (industry average: 35)
-
-Calculate the composite health score using the framework from Deliverable 8. Is this account Green, Yellow, Orange, or Red? What action would you recommend?
-
-#### Exercise 9: Executive Dashboard Design
-
-You are the RevOps lead for a $25M ARR B2B SaaS company. Your CEO asks for a one-page dashboard that tells the board whether the company is healthy. Select 8-12 metrics from the Tier-1, Tier-2, and Tier-3 hierarchy. For each metric, define the target, the data source, and the owner. Draw the dashboard layout showing how you would visually arrange the metrics.
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 #### The CEO's Perspective: From Chaos to Operating System
 
@@ -949,7 +885,7 @@ The nine deliverables are not a checklist — they are an integrated system. A c
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 #### Building the Operating Model: Lessons from the Field
 
@@ -1013,6 +949,71 @@ For a RevOps leader starting from scratch at a company similar to Nexus Analytic
 - Process refinement
 
 This sequence prioritizes foundation before measurement, infrastructure before incentives, and integration before iteration. It is not the only sequence, but it is a proven one that minimizes rework and maximizes early credibility.
+
+---
+
+### 8. Exercises
+
+#### Exercise 1: ICP Profile Card
+
+Given the following customer segments for a fictional B2B SaaS company (not Nexus), create an ICP profile card:
+
+- Segment A: 120 customers, $15K avg ACV, 55% GRR, mostly funded startups
+- Segment B: 45 customers, $85K avg ACV, 92% GRR, mostly public companies
+- Segment C: 80 customers, $30K avg ACV, 78% GRR, growth-stage private companies
+
+Which segment is the ICP? What additional data would you need to confirm?
+
+#### Exercise 2: Territory Fairness Calculation
+
+Two territories have the following account distribution. Calculate the Gini coefficient and determine whether the territories need rebalancing.
+
+| Territory | Account 1 ACV | Account 2 ACV | Account 3 ACV | Account 4 ACV | Account 5 ACV |
+|-----------|--------------|--------------|--------------|--------------|--------------|
+| West | $120K | $200K | $90K | $150K | $40K |
+| East | $180K | $110K | $85K | $95K | $230K |
+
+#### Exercise 3: Lead Scoring Model Design
+
+Design a 100-point lead scoring model for a B2B professional services company. Define three scoring dimensions, assign point values, and set thresholds for MQL, SAL, and SQL. Consider that the company sells to HR departments and the buying cycle involves 3-5 stakeholders.
+
+#### Exercise 4: CRM Object Model
+
+Draw an entity-relationship diagram for a B2B marketplace that connects buyers and sellers. The marketplace charges a commission on each transaction. Include objects for: Account (both buyer and seller types), Listing, Order, Commission, Payout, and Dispute.
+
+#### Exercise 5: Funnel Bottleneck Diagnosis
+
+The following funnel data shows a 3-month trend. Identify the primary bottleneck, calculate the bottleneck index, and recommend three possible root causes.
+
+| Month | Visit | Trial | MQL | SAL | Demo | Proposal | Won |
+|-------|-------|-------|-----|-----|------|----------|-----|
+| Jan | 5,000 | 450 | 90 | 65 | 48 | 22 | 10 |
+| Feb | 5,200 | 420 | 72 | 50 | 36 | 16 | 7 |
+| Mar | 4,800 | 380 | 58 | 40 | 28 | 12 | 5 |
+
+#### Exercise 6: Forecast Accuracy Analysis
+
+A sales team forecast $1.2M in Q1. Actual was $780K. Using the four forecast methods from Chapter 18, calculate MAPE and forecast bias. If the stage-weighted model predicted $850K and the ML model predicted $810K, which single method would have been most accurate? What hybrid weighting would you recommend for Q2?
+
+#### Exercise 7: Compensation Plan Calculation
+
+An AE has a $500K annual quota, $120K OTE (50/50 split), and a threshold of 80%. She closes $420K in the first half and $280K in the second half. Calculate:
+a) Is she above the 80% threshold for the full year?
+b) What is her total commission at 1.0x rate (12%)?
+c) If the first half closes at 25% above plan rate and second half at 15% below plan rate, what are the implications?
+
+#### Exercise 8: Health Score Composition
+
+A customer has the following data:
+- Product usage: Logs in 2x/week (benchmark for their tier is 5x/week), uses 3 of 8 core features
+- Support: 4 tickets in the last month (2 medium, 2 low severity), average resolution time 48 hours
+- NPS: 42 (industry average: 35)
+
+Calculate the composite health score using the framework from Deliverable 8. Is this account Green, Yellow, Orange, or Red? What action would you recommend?
+
+#### Exercise 9: Executive Dashboard Design
+
+You are the RevOps lead for a $25M ARR B2B SaaS company. Your CEO asks for a one-page dashboard that tells the board whether the company is healthy. Select 8-12 metrics from the Tier-1, Tier-2, and Tier-3 hierarchy. For each metric, define the target, the data source, and the owner. Draw the dashboard layout showing how you would visually arrange the metrics.
 
 ---
 

@@ -361,77 +361,7 @@ GMV grew to $25M per quarter within 9 months. Freelancer satisfaction scores imp
 
 ---
 
-### 6. Assessment
-
-#### 6.1 Knowledge Check
-
-1. A SaaS company has $50M starting ARR, closed $12M in new business, lost $4M to churn, expanded $3M from existing customers, and lost $2M to contraction. What is the ending ARR?
-   a) $55M
-   b) $57M
-   c) $59M
-   d) $61M
-
-2. A salesperson negotiates a $200K, 3-year deal paid annually. Sales management reports it as $200K TCV, while finance records $200K in deferred revenue. What accounting principle explains this difference?
-   a) Accrual accounting
-   b) ASC 606 — revenue recognized when control transfers
-   c) The matching principle
-   d) GAAP depreciation rules
-
-3. An e-commerce company with a 2.5% conversion rate, $120 AOV, and 35% gross margin has a customer who makes 6 purchases per year for 4 years. What is the approximate LTV?
-   a) $288
-   b) $720
-   c) $1,008
-   d) $2,880
-
-4. A marketplace charges a 15% take rate. If GMV is $10M, what is the marketplace's revenue?
-   a) $850K
-   b) $1.0M
-   c) $1.5M
-   d) $8.5M
-
-5. A VC asks whether a company's growth is efficient. Which pair of metrics best answers this question?
-   a) Total revenue and net income
-   b) CAC ratio and Magic Number
-   c) Website traffic and conversion rate
-   d) Employee count and office size
-
-#### 6.2 Hands-On Exercises
-
-#### Exercise 2.1: Classify Business Models
-
-For each of the following companies, identify the primary business model type and list three RevOps implications:
-
-1. Zoom
-2. Upwork
-3. Peloton
-4. Stripe
-5. McKinsey & Company
-
-#### Exercise 2.2: Build an ARR Waterfall
-
-Given the following data for a SaaS company, calculate the ending ARR:
-
-- Starting ARR: $10M
-- New business closed: $2.5M
-- Expansion from existing: $800K
-- Customer churn: $600K
-- Downgrades / contraction: $200K
-
-Then, calculate NRR and GRR. What does each tell you about the business?
-
-#### Exercise 2.3: Choose the Right Model
-
-A startup has built an AI-powered recruitment tool. Candidates create profiles (free). Employers pay to search and contact candidates. The founders are debating: should they charge employers a subscription fee, a per-contact fee, or a placement fee (percentage of salary)?
-
-Write a one-page analysis for each option covering:
-1. How each model affects sales process design
-2. How each model affects forecastability
-3. How each model affects revenue recognition
-4. Which model you recommend and why
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 A CEO or CRO evaluating business model decisions should focus on three things: **predictability, leverage, and alignment.**
 
@@ -445,7 +375,7 @@ For the executive, the most important operational question is: *Does our current
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 For the RevOps practitioner, business model understanding informs daily decisions about systems, processes, and metrics.
 
@@ -484,3 +414,75 @@ RevOps supports pricing changes by ensuring the CRM, CPQ, and billing systems ca
 - Building dashboards to monitor adoption of new pricing
 
 A business model change is not a one-time project — it is a permanent shift in how the revenue system operates. The RevOps team should expect to revisit and refine processes for at least 12 months after any significant business model change.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
+
+1. A SaaS company has $50M starting ARR, closed $12M in new business, lost $4M to churn, expanded $3M from existing customers, and lost $2M to contraction. What is the ending ARR?
+   - a) $55M
+   - b) $57M
+   - c) $59M
+   - d) $61M
+
+2. A salesperson negotiates a $200K, 3-year deal paid annually. Sales management reports it as $200K TCV, while finance records $200K in deferred revenue. What accounting principle explains this difference?
+   - a) Accrual accounting
+   - b) ASC 606 — revenue recognized when control transfers
+   - c) The matching principle
+   - d) GAAP depreciation rules
+
+3. An e-commerce company with a 2.5% conversion rate, $120 AOV, and 35% gross margin has a customer who makes 6 purchases per year for 4 years. What is the approximate LTV?
+   - a) $288
+   - b) $720
+   - c) $1,008
+   - d) $2,880
+
+4. A marketplace charges a 15% take rate. If GMV is $10M, what is the marketplace's revenue?
+   - a) $850K
+   - b) $1.0M
+   - c) $1.5M
+   - d) $8.5M
+
+5. A VC asks whether a company's growth is efficient. Which pair of metrics best answers this question?
+   - a) Total revenue and net income
+   - b) CAC ratio and Magic Number
+   - c) Website traffic and conversion rate
+   - d) Employee count and office size
+
+#### 8.2 Hands-On Exercises
+
+#### Exercise 2.1: Classify Business Models
+
+For each of the following companies, identify the primary business model type and list three RevOps implications:
+
+1. Zoom
+2. Upwork
+3. Peloton
+4. Stripe
+5. McKinsey & Company
+
+#### Exercise 2.2: Build an ARR Waterfall
+
+Given the following data for a SaaS company, calculate the ending ARR:
+
+- Starting ARR: $10M
+- New business closed: $2.5M
+- Expansion from existing: $800K
+- Customer churn: $600K
+- Downgrades / contraction: $200K
+
+Then, calculate NRR and GRR. What does each tell you about the business?
+
+#### Exercise 2.3: Choose the Right Model
+
+A startup has built an AI-powered recruitment tool. Candidates create profiles (free). Employers pay to search and contact candidates. The founders are debating: should they charge employers a subscription fee, a per-contact fee, or a placement fee (percentage of salary)?
+
+Write a one-page analysis for each option covering:
+1. How each model affects sales process design
+2. How each model affects forecastability
+3. How each model affects revenue recognition
+4. Which model you recommend and why
+
+---

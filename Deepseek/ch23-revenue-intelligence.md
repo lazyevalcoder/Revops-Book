@@ -577,41 +577,95 @@ The right metric to optimize depends on the model's use case:
 
 ---
 
-## 23.6 Assessment
+## 23.6 Executive View
 
-### 23.6.1 Knowledge Check
+**How a CEO/CRO thinks about Revenue Intelligence:**
+
+"Revenue intelligence is the difference between knowing and guessing."
+
+The executive value proposition of RI rests on three numbers:
+
+1. **Efficiency:** How much selling time is wasted on dead-end deals or lost in administrative work? RI reduces that waste by 20-30%, effectively giving you 20-30% more selling capacity without headcount growth.
+
+2. **Predictability:** Most forecasts are guesswork dressed up in spreadsheets. RI produces calibrated probability scores, reducing forecast error by 30-50% within 12 months.
+
+3. **Coaching leverage:** A VP of Sales with 8 direct reports can personally observe maybe 2% of their team's calls. RI instruments the other 98%, creating coaching moments at scale. This is how you improve your entire revenue team, not just the top performers you're already watching.
+
+The key question executives must answer: **What decision will this intelligence change?** If the insight doesn't change a decision or behavior, it's noise. Data-rich models that don't drive action are a cost center, not a strategic asset.
+
+**Watch for:** The "black box" trap. If your models make recommendations that your sales leaders can't explain or defend to the board, you'll lose adoption. Invest in explainability before you invest in model complexity.
+
+---
+
+## 23.7 RevOps View
+
+**How an operator implements Revenue Intelligence:**
+
+Revenue intelligence is a spiral, not a straight line. The implementation path is:
+
+**Phase 1: Instrument (Month 1-3)**
+- Deploy call recording and transcription for at least one team
+- Connect primary data sources (CRM, billing, product telemetry)
+- Establish the data pipeline: source → warehouse → model → action
+- Get one model live: lead scoring is usually the highest-ROI starting point
+
+**Phase 2: Validate (Month 4-6)**
+- Collect ground truth data for 90 days before expecting model accuracy
+- Run champion/challenger tests: model-assisted group vs. control
+- Build the feedback loop: every prediction should have a mechanism to capture the actual outcome
+- Measure adoption before measuring accuracy — a perfect model nobody uses generates zero value
+
+**Phase 3: Expand (Month 7-12)**
+- Add conversation intelligence across all revenue-facing teams
+- Implement NBA for the highest-volume rep action (lead outreach, follow-up timing, deal stage progression)
+- Automate data capture to reduce manual CRM entry
+- Deploy model monitoring dashboard for data science team
+
+**Phase 4: Institutionalize (Month 13+)**
+- Full model lifecycle governance
+- Cross-functional RI council (Sales Ops, Marketing Ops, CS Ops, Data Science, IT)
+- Continuous experimentation framework for model improvements
+- RI competency center: train power users who champion intelligence adoption in each team
+
+**Critical success factor:** Do not build models in isolation. Every model needs a "human in the loop" who understands its strengths, weaknesses, and blind spots. The best revenue intelligence system is one where the human asks "what does the model say?" and the model asks "what does the human see?" — and the conversation between them produces the best decision.
+
+---
+
+## 23.8 Assessment
+
+### 23.8.1 Knowledge Check
 
 1. A company's conversation intelligence platform flags that reps talk 65% of the time during discovery calls (benchmark: <50%), and competitors are mentioned in 40% of deals that later become lost. What action should RevOps take?
-   a) Tell reps to talk less
-   b) Use the data to build objection-handling playbooks and coach reps on discovery questioning technique
-   c) Block competitor mentions from the report
-   d) Reduce the number of discovery calls
+   - a) Tell reps to talk less
+   - b) Use the data to build objection-handling playbooks and coach reps on discovery questioning technique
+   - c) Block competitor mentions from the report
+   - d) Reduce the number of discovery calls
 
 2. A predictive lead scoring model achieves AUC-ROC of 0.82, lift of 2.1x at 20% threshold, and calibration of 0.72. The business wants to use it to prioritize outbound prospecting. Which metric is most concerning?
-   a) AUC-ROC 0.82 — this is too low
-   b) Calibration 0.72 — the model's probability estimates do not match actual outcomes, meaning a "70% score" actually converts at ~50%
-   c) Lift 2.1x — not enough improvement over random
-   d) None — all metrics are acceptable
+   - a) AUC-ROC 0.82 — this is too low
+   - b) Calibration 0.72 — the model's probability estimates do not match actual outcomes, meaning a "70% score" actually converts at ~50%
+   - c) Lift 2.1x — not enough improvement over random
+   - d) None — all metrics are acceptable
 
 3. A company deploys a next-best-action (NBA) engine. The NBA-001 rule fires when `decision_criteria IS NULL AND opp_age_days > 14`. Acceptance rate is 38% and completion rate is 72%. What do these rates indicate?
-   a) The rule is not useful — 38% acceptance is too low
-   b) The rule is reasonably effective — nearly 4 in 10 reps take the recommendation and 3 in 4 of those complete it
-   c) The model version needs to be updated
-   d) The confidence threshold is too high
+   - a) The rule is not useful — 38% acceptance is too low
+   - b) The rule is reasonably effective — nearly 4 in 10 reps take the recommendation and 3 in 4 of those complete it
+   - c) The model version needs to be updated
+   - d) The confidence threshold is too high
 
 4. An AI-assisted selling tool costs $50/rep/month and saves each rep 1 hour per week on data entry. 20 reps use the tool. The average hourly cost per rep (fully loaded) is $25. What is the monthly ROI?
-   a) 10%
-   b) 25%
-   c) 40%
-   d) 100%
+   - a) 10%
+   - b) 25%
+   - c) 40%
+   - d) 100%
 
 5. A company builds a churn prediction model using usage, support, and financial data. The model's feature importance shifts significantly from month to month: login frequency goes from rank 1 to rank 8 in one quarter. What does this suggest?
-   a) The model is learning fast
-   b) Feature instability — the model may lack robust signal or the data pipeline has quality issues
-   c) Login frequency was incorrectly selected as a feature
-   d) The business is changing too quickly for any model
+   - a) The model is learning fast
+   - b) Feature instability — the model may lack robust signal or the data pipeline has quality issues
+   - c) Login frequency was incorrectly selected as a feature
+   - d) The business is changing too quickly for any model
 
-### 23.6.2 Hands-On Exercises
+### 23.8.2 Hands-On Exercises
 
 ### Exercise 23.1: Build a Feature Matrix
 
@@ -651,55 +705,3 @@ Assess your organization's current revenue intelligence maturity against the Sta
 4. Prioritization: which gap delivers the highest ROI?
 
 ---
-
-## 23.7 Executive View
-
-**How a CEO/CRO thinks about Revenue Intelligence:**
-
-"Revenue intelligence is the difference between knowing and guessing."
-
-The executive value proposition of RI rests on three numbers:
-
-1. **Efficiency:** How much selling time is wasted on dead-end deals or lost in administrative work? RI reduces that waste by 20-30%, effectively giving you 20-30% more selling capacity without headcount growth.
-
-2. **Predictability:** Most forecasts are guesswork dressed up in spreadsheets. RI produces calibrated probability scores, reducing forecast error by 30-50% within 12 months.
-
-3. **Coaching leverage:** A VP of Sales with 8 direct reports can personally observe maybe 2% of their team's calls. RI instruments the other 98%, creating coaching moments at scale. This is how you improve your entire revenue team, not just the top performers you're already watching.
-
-The key question executives must answer: **What decision will this intelligence change?** If the insight doesn't change a decision or behavior, it's noise. Data-rich models that don't drive action are a cost center, not a strategic asset.
-
-**Watch for:** The "black box" trap. If your models make recommendations that your sales leaders can't explain or defend to the board, you'll lose adoption. Invest in explainability before you invest in model complexity.
-
----
-
-## 23.8 RevOps View
-
-**How an operator implements Revenue Intelligence:**
-
-Revenue intelligence is a spiral, not a straight line. The implementation path is:
-
-**Phase 1: Instrument (Month 1-3)**
-- Deploy call recording and transcription for at least one team
-- Connect primary data sources (CRM, billing, product telemetry)
-- Establish the data pipeline: source → warehouse → model → action
-- Get one model live: lead scoring is usually the highest-ROI starting point
-
-**Phase 2: Validate (Month 4-6)**
-- Collect ground truth data for 90 days before expecting model accuracy
-- Run champion/challenger tests: model-assisted group vs. control
-- Build the feedback loop: every prediction should have a mechanism to capture the actual outcome
-- Measure adoption before measuring accuracy — a perfect model nobody uses generates zero value
-
-**Phase 3: Expand (Month 7-12)**
-- Add conversation intelligence across all revenue-facing teams
-- Implement NBA for the highest-volume rep action (lead outreach, follow-up timing, deal stage progression)
-- Automate data capture to reduce manual CRM entry
-- Deploy model monitoring dashboard for data science team
-
-**Phase 4: Institutionalize (Month 13+)**
-- Full model lifecycle governance
-- Cross-functional RI council (Sales Ops, Marketing Ops, CS Ops, Data Science, IT)
-- Continuous experimentation framework for model improvements
-- RI competency center: train power users who champion intelligence adoption in each team
-
-**Critical success factor:** Do not build models in isolation. Every model needs a "human in the loop" who understands its strengths, weaknesses, and blind spots. The best revenue intelligence system is one where the human asks "what does the model say?" and the model asks "what does the human see?" — and the conversation between them produces the best decision.

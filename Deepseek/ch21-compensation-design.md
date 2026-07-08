@@ -376,41 +376,77 @@ The `dim_territory_quality` table scores each territory for fairness adjustments
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+**For CROs and CFOs: Sales compensation is the most expensive communication tool you have. Use it wisely.**
+
+Every dollar of commission is a message to the sales organization about what you value. If you pay more for new logos than for expansions, reps will prioritize new logos. If you pay equally for all products, reps will sell the easiest product. If you cap commissions, reps will stop selling when they hit the cap. Your comp plan is your strategy made concrete.
+
+The most common comp failure is complexity. A comp plan that takes more than one page to explain is too complex. If reps cannot calculate their own commission from their deal data, the plan is not driving behavior — it is driving confusion. Simple plans with clear line of sight between effort and reward outperform complex plans with perfect incentive alignment.
+
+Quotas should be achievable but not automatic. The evidence is clear: attainment rates of 50-70% (at 100% quota) produce the best overall performance. If 90% of reps hit quota, your quotas are too low and you are overpaying for mediocrity. If 20% hit quota, your quotas are demotivating and you will lose talent.
+
+Do not change comp plans mid-year unless there is a material change in role or market. Mid-year changes destroy trust and create the perception that the company moves goalposts. The cost of an imperfect plan through year-end is almost always lower than the cost of the disruption from changing it.
+
+SPIFFs are tactical tools, not strategic solutions. If you need a SPIFF to sell a product, the product or the compensation design is wrong. SPIFFs should be reserved for short-term objectives, temporary situations, and behavioral nudges — not as a permanent crutch for a broken comp plan.
+
+---
+
+### 7. RevOps View
+
+Compensation administration is the most visible, most stressful, and most thankless job in RevOps. When commissions are wrong, everyone knows. When they are right, no one notices.
+
+**Accuracy beats speed.** A late-but-correct commission statement damages trust less than an on-time-but-wrong one. Build your commission calculation process with validation checkpoints at every stage. If you have to choose between paying on time and paying accurately, pay accurately and communicate the delay clearly.
+
+**Build the commission audit trail.** Every commission dollar should be traceable to: (1) the source deal, (2) the comp plan, (3) the rate applied, (4) the person who calculated it, and (5) the person who approved it. This audit trail protects the company in disputes and protects you in audits.
+
+**Automate everything except judgment.** Commission calculation is an ideal automation candidate: deterministic rules, high volume, recurring. Automate the matching of deals to comp plans, the computation of rates, and the generation of statements. Reserve human judgment for edge cases: split credits, manual adjustments, and disputed deals.
+
+**Make comp data transparent.** Reps should be able to see their attainment, commissionable deals, and calculated commission in real time. Transparency reduces disputes, increases trust, and improves motivation. If your commission system produces a monthly PDF that reps cannot interrogate, you are creating unnecessary friction.
+
+**Prepare for the end-of-year commission spike.** Year-end queries, disputes, and adjustments will consume 2-4 weeks of your team's time. Plan for it. Build buffers into the schedule. Have clear cutoff dates for year-end adjustments. The reps who wait until December 31 to submit their disputes will not be happy, but a clear policy is better than case-by-case negotiation.
+
+**Comp is not HR's job.** HR handles base salary, benefits, and employment policy. Finance handles the budget and cost modeling. Sales leadership handles the plan design philosophy. RevOps is the function that connects all three: turning strategy into a calculable, payable, auditable system. Own that role, or someone else will — and they will do it without the operational rigor required.
+
+The ultimate test of your compensation system is not whether commissions are calculated correctly — it is whether the comp plan drove the revenue outcomes the company needed. Build measurement systems that answer that question, and your seat at the strategy table is guaranteed.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A company has 20 enterprise AEs at $150K OTE (50/50 split) and a $60M revenue target. Expected attainment is 85%. What is the overassignment ratio if total quotas equal $68M?
-   a) 85%
-   b) 100%
-   c) 113%
-   d) 125%
+   - a) 85%
+   - b) 100%
+   - c) 113%
+   - d) 125%
 
 2. A rep has a $1.2M quota and a tiered commission: 10% up to 80% attainment, 15% from 80-100%, and 20% above 100%. The rep closes $1.1M. What is the total commission?
-   a) $82,000
-   b) $96,000
-   c) $110,000
-   d) $138,000
+   - a) $82,000
+   - b) $96,000
+   - c) $110,000
+   - d) $138,000
 
 3. A company launches a SPIFF offering $500 for every new qualified meeting set by SDRs this month. After 4 weeks, SDRs set 3x the normal meetings but only 10% meet the quality bar (vs. usual 60%). What went wrong?
-   a) The SPIFF amount was too low
-   b) The SPIFF was not tied to quality — it rewarded volume without quality criteria
-   c) SDRs are not capable
-   d) The SPIFF period was too short
+   - a) The SPIFF amount was too low
+   - b) The SPIFF was not tied to quality — it rewarded volume without quality criteria
+   - c) SDRs are not capable
+   - d) The SPIFF period was too short
 
 4. A company's commission cost as a percentage of revenue has risen from 7% to 12% over two years. Revenue grew 40% but the number of reps grew 80%. What is the most likely explanation?
-   a) Reps are getting better at selling
-   b) The cost structure is shifting because headcount grew faster than revenue without proportional quota increases
-   c) Commissions are too low
-   d) The product is too expensive
+   - a) Reps are getting better at selling
+   - b) The cost structure is shifting because headcount grew faster than revenue without proportional quota increases
+   - c) Commissions are too low
+   - d) The product is too expensive
 
 5. A territory fairness analysis shows the highest-potential territory has an attainment rate of 95% (quota achieved) while the lowest has 42%. Adjusted for territory quality scores, the gap narrows to 95% vs. 78%. What is the appropriate next step?
-   a) Fire the rep in the low-performing territory
-   b) Use the territory quality adjustment to set differentiated quotas and rebalance account assignments
-   c) Ignore the gap — sales is inherently uneven
-   d) Give the low-territory rep more SPIFFs
+   - a) Fire the rep in the low-performing territory
+   - b) Use the territory quality adjustment to set differentiated quotas and rebalance account assignments
+   - c) Ignore the gap — sales is inherently uneven
+   - d) Give the low-territory rep more SPIFFs
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 1: Design a Comp Plan
 
@@ -457,37 +493,3 @@ Your company launches a new competitive displacement program targeting a specifi
 5. Design the post-SPIFF analysis to determine whether the behavior will persist
 
 ---
-
-### 7. Executive View
-
-**For CROs and CFOs: Sales compensation is the most expensive communication tool you have. Use it wisely.**
-
-Every dollar of commission is a message to the sales organization about what you value. If you pay more for new logos than for expansions, reps will prioritize new logos. If you pay equally for all products, reps will sell the easiest product. If you cap commissions, reps will stop selling when they hit the cap. Your comp plan is your strategy made concrete.
-
-The most common comp failure is complexity. A comp plan that takes more than one page to explain is too complex. If reps cannot calculate their own commission from their deal data, the plan is not driving behavior — it is driving confusion. Simple plans with clear line of sight between effort and reward outperform complex plans with perfect incentive alignment.
-
-Quotas should be achievable but not automatic. The evidence is clear: attainment rates of 50-70% (at 100% quota) produce the best overall performance. If 90% of reps hit quota, your quotas are too low and you are overpaying for mediocrity. If 20% hit quota, your quotas are demotivating and you will lose talent.
-
-Do not change comp plans mid-year unless there is a material change in role or market. Mid-year changes destroy trust and create the perception that the company moves goalposts. The cost of an imperfect plan through year-end is almost always lower than the cost of the disruption from changing it.
-
-SPIFFs are tactical tools, not strategic solutions. If you need a SPIFF to sell a product, the product or the compensation design is wrong. SPIFFs should be reserved for short-term objectives, temporary situations, and behavioral nudges — not as a permanent crutch for a broken comp plan.
-
----
-
-### 8. RevOps View
-
-Compensation administration is the most visible, most stressful, and most thankless job in RevOps. When commissions are wrong, everyone knows. When they are right, no one notices.
-
-**Accuracy beats speed.** A late-but-correct commission statement damages trust less than an on-time-but-wrong one. Build your commission calculation process with validation checkpoints at every stage. If you have to choose between paying on time and paying accurately, pay accurately and communicate the delay clearly.
-
-**Build the commission audit trail.** Every commission dollar should be traceable to: (1) the source deal, (2) the comp plan, (3) the rate applied, (4) the person who calculated it, and (5) the person who approved it. This audit trail protects the company in disputes and protects you in audits.
-
-**Automate everything except judgment.** Commission calculation is an ideal automation candidate: deterministic rules, high volume, recurring. Automate the matching of deals to comp plans, the computation of rates, and the generation of statements. Reserve human judgment for edge cases: split credits, manual adjustments, and disputed deals.
-
-**Make comp data transparent.** Reps should be able to see their attainment, commissionable deals, and calculated commission in real time. Transparency reduces disputes, increases trust, and improves motivation. If your commission system produces a monthly PDF that reps cannot interrogate, you are creating unnecessary friction.
-
-**Prepare for the end-of-year commission spike.** Year-end queries, disputes, and adjustments will consume 2-4 weeks of your team's time. Plan for it. Build buffers into the schedule. Have clear cutoff dates for year-end adjustments. The reps who wait until December 31 to submit their disputes will not be happy, but a clear policy is better than case-by-case negotiation.
-
-**Comp is not HR's job.** HR handles base salary, benefits, and employment policy. Finance handles the budget and cost modeling. Sales leadership handles the plan design philosophy. RevOps is the function that connects all three: turning strategy into a calculable, payable, auditable system. Own that role, or someone else will — and they will do it without the operational rigor required.
-
-The ultimate test of your compensation system is not whether commissions are calculated correctly — it is whether the comp plan drove the revenue outcomes the company needed. Build measurement systems that answer that question, and your seat at the strategy table is guaranteed.

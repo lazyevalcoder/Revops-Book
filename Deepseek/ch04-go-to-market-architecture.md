@@ -330,74 +330,7 @@ Within a year, overall win rate improved 15%. SMB close rate stayed flat with fe
 
 ---
 
-### 6. Assessment
-
-#### 6.1 Knowledge Check
-
-1. A 200-person company has marketing reporting to the CMO, sales to the CRO, and customer success to the COO. There is no cross-functional GTM governance. What ownership model does this describe?
-   a) Pod-based
-   b) Function-led (siloed)
-   c) Center-led (hybrid)
-   d) Matrix organization
-
-2. Marketing generates 800 MQLs, SDRs accept 600 and pass 350 qualified meetings to AEs. What is the marketing-to-SDR handoff acceptance rate?
-   a) 43.8%
-   b) 58.3%
-   c) 75.0%
-   d) 85.7%
-
-3. A company with 30 AEs and 10 SDRs plans to expand to 5 new regions. Each region needs at least 2 AEs and 1 SDR. The current SDR:AE ratio is 1:3. The CRO wants 1:2. How many total SDRs are needed at the new ratio?
-   a) 15
-   b) 20
-   c) 25
-   d) 30
-
-4. A customer reports they were promised a feature during the sales cycle that the product does not have. This reveals a failure in which handoff?
-   a) Marketing to SDR
-   b) SDR to Sales
-   c) Sales to CS
-   d) CS to Sales
-
-5. Which GTM efficiency ratio would you use to determine whether a company can support more AEs without increasing sales engineering headcount?
-   a) SDR:AE ratio
-   b) SE:AE ratio
-   c) CS:Customer ratio
-   d) Marketing spend ratio
-
-#### 6.2 Hands-On Exercises
-
-#### Exercise 4.1: Design a GTM Architecture
-
-A Series B SaaS company ($10M ARR, 120 employees) sells to both mid-market companies ($50K ACV) and enterprise ($250K ACV). The current structure is a single sales team of 15 AEs supported by 5 SDRs. Marketing has 8 people. CS has 6 people.
-
-Design a new GTM architecture. Specify:
-1. Which functions report to which leaders
-2. The pod structure (if any)
-3. Handoff protocols between teams
-4. How headcount should be reallocated
-5. The metrics each function will be measured on
-
-#### Exercise 4.2: Analyze Handoff Data
-
-Given the following handoff data for a quarter, identify the biggest problem and recommend a fix:
-
-- MQLs generated: 800
-- MQLs accepted by SDR within 24 hours: 320
-- MQLs accepted within 48 hours: 200
-- MQLs never accepted: 280
-- Meetings booked: 210
-- Meetings attended: 175
-- Opportunities created: 90
-- Closed-won handoff to CS completed within 72 hours: 45
-- Closed-won handoff > 7 days: 25
-
-#### Exercise 4.3: Recommend Functional Ownership
-
-A $20M ARR company is deciding whether CS and AM should be separate roles or combined. The company has 500 accounts with an average ACV of $40K. NRR is 95%. Write a recommendation analyzing the trade-offs.
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 GTM architecture is the organizational expression of revenue strategy. If the strategy changes but the architecture does not, the strategy will fail.
 
@@ -415,7 +348,7 @@ For the executive, the goal is not to design the perfect organization chart. It 
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 For the RevOps operator, GTM architecture is not an org chart — it is a system of role definitions, data permissions, process automations, and metric frameworks.
 
@@ -451,3 +384,72 @@ The architecture must be maintained, not just designed:
 - **Metric conflict** — Marketing is measured on MQLs, Sales on revenue. Neither has incentive to optimize the handoff.
 
 The operator's job is not just to configure the CRM for the current architecture — it is to ensure the architecture is visible, measurable, and adaptable. When the CEO asks "should we reorganize?" the RevOps team should have the data to answer: here is how the current architecture is performing, and here is what would change.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
+
+1. A 200-person company has marketing reporting to the CMO, sales to the CRO, and customer success to the COO. There is no cross-functional GTM governance. What ownership model does this describe?
+   - a) Pod-based
+   - b) Function-led (siloed)
+   - c) Center-led (hybrid)
+   - d) Matrix organization
+
+2. Marketing generates 800 MQLs, SDRs accept 600 and pass 350 qualified meetings to AEs. What is the marketing-to-SDR handoff acceptance rate?
+   - a) 43.8%
+   - b) 58.3%
+   - c) 75.0%
+   - d) 85.7%
+
+3. A company with 30 AEs and 10 SDRs plans to expand to 5 new regions. Each region needs at least 2 AEs and 1 SDR. The current SDR:AE ratio is 1:3. The CRO wants 1:2. How many total SDRs are needed at the new ratio?
+   - a) 15
+   - b) 20
+   - c) 25
+   - d) 30
+
+4. A customer reports they were promised a feature during the sales cycle that the product does not have. This reveals a failure in which handoff?
+   - a) Marketing to SDR
+   - b) SDR to Sales
+   - c) Sales to CS
+   - d) CS to Sales
+
+5. Which GTM efficiency ratio would you use to determine whether a company can support more AEs without increasing sales engineering headcount?
+   - a) SDR:AE ratio
+   - b) SE:AE ratio
+   - c) CS:Customer ratio
+   - d) Marketing spend ratio
+
+#### 8.2 Hands-On Exercises
+
+#### Exercise 4.1: Design a GTM Architecture
+
+A Series B SaaS company ($10M ARR, 120 employees) sells to both mid-market companies ($50K ACV) and enterprise ($250K ACV). The current structure is a single sales team of 15 AEs supported by 5 SDRs. Marketing has 8 people. CS has 6 people.
+
+Design a new GTM architecture. Specify:
+1. Which functions report to which leaders
+2. The pod structure (if any)
+3. Handoff protocols between teams
+4. How headcount should be reallocated
+5. The metrics each function will be measured on
+
+#### Exercise 4.2: Analyze Handoff Data
+
+Given the following handoff data for a quarter, identify the biggest problem and recommend a fix:
+
+- MQLs generated: 800
+- MQLs accepted by SDR within 24 hours: 320
+- MQLs accepted within 48 hours: 200
+- MQLs never accepted: 280
+- Meetings booked: 210
+- Meetings attended: 175
+- Opportunities created: 90
+- Closed-won handoff to CS completed within 72 hours: 45
+- Closed-won handoff > 7 days: 25
+
+#### Exercise 4.3: Recommend Functional Ownership
+
+A $20M ARR company is deciding whether CS and AM should be separate roles or combined. The company has 500 accounts with an average ACV of $40K. NRR is 95%. Write a recommendation analyzing the trade-offs.
+
+---

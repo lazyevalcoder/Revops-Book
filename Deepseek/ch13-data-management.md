@@ -541,88 +541,7 @@ Executed a systematic dedup across Accounts, Contacts, and Leads:
 
 ---
 
-### 6. Assessment
-
-#### 6.1 Knowledge Check
-
-1. A CRM has 10,000 account records. An audit finds 1,200 have no phone number, 800 have no industry, and 150 are confirmed duplicates. What is the completeness rate for phone number?
-   a) 78%
-   b) 85%
-   c) 88%
-   d) 92%
-
-2. A company merges two duplicate accounts. One has the correct phone number but an outdated industry; the other has the correct industry but a wrong phone number. What merge strategy would produce the most complete record?
-   a) Always use the most recently updated record
-   b) Use the oldest record
-   c) Apply rules by field: use the most recent non-null value per field
-   d) Always use the master record
-
-3. A data enrichment vendor charges $5 per contact and processes 100 contacts. The API finds 30 corrections. Each incorrect phone number costs an estimated $200 in missed sales calls. What is the ROI?
-   a) 150%
-   b) 600%
-   c) 1,100%
-   d) 3,000%
-
-4. A data governance policy states that Account Name is sourced from the billing system, not from CRM manual entry. The CRM field should be read-only for sales users. What framework concept does this illustrate?
-   a) Data classification
-   b) Single source of truth (data provenance)
-   c) Owner designation
-   d) Data retention
-
-5. A company has a data quality score (DQS) of 72/100. The VP of Sales argues data quality is fine. The RevOps analyst shows that 15% of opportunities have missing close dates and 22% have no campaign source. Which quality dimension is most affected?
-   a) Accuracy
-   b) Completeness
-   c) Uniqueness
-   d) Timeliness
-
-#### 6.2 Hands-On Exercises
-
-**Exercise 13.1 — Design a Data Quality Scorecard**
-
-Design a data quality scorecard for a B2B SaaS company. Include:
-1. 5 metrics with their formulas and targets
-2. A weight for each metric in an overall score
-3. A visual representation (conceptual — describe the chart)
-4. The audience for each metric (executive vs. operational)
-
-**Exercise 13.2 — Write a Data Governance Policy**
-
-Draft the following policies for a 200-person revenue organization:
-1. Account naming standards (rules for 3 scenarios: new company, subsidiary, DBA)
-2. Data retention policy for Leads (how long before recycling or deleting)
-3. Field modification governance (who can add/change/delete a field)
-4. Data export control (who can download CRM data, and under what conditions)
-
-**Exercise 13.3 — Build a Matching Rule**
-
-Design a matching rule for Contact deduplication. Specify:
-1. The fields you would use for matching
-2. The weight for each field
-3. The confidence thresholds for auto-merge, manual review, and ignore
-4. How you would handle the case where Email matches but Name does not
-
-**Exercise 13.4 — Calculate Enrichment ROI**
-
-Your company spends $40K/year on ZoomInfo. In the past year, enriched Contact records have:
-- 12% higher email deliverability
-- 8% higher lead-to-meeting conversion
-- 5% higher opportunity win rate
-
-Currently, 30% of your 200K Contact records are enriched. Average deal size is $25K. Average enriched Contact generates 0.5 touches per year. Calculate the ROI of enrichment. Should you increase enrichment coverage?
-
-**Exercise 13.5 — Audit Your Own Data**
-
-If you have access to a CRM, run a quality audit on one object:
-1. What percentage of records have populated Industry, Employee Count, and Annual Revenue?
-2. How many duplicate Account names can you find?
-3. What is the oldest record that has never been updated?
-4. How many Contacts have no Email or no Phone?
-
-If you do not have CRM access, design the SQL query you would run to answer each question.
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 > "We spent $2M on a new CRM and $400K on training. We still have bad data because we never defined what 'good data' looks like."
 
@@ -647,7 +566,7 @@ A CEO or CRO depends on revenue data for every strategic decision. Board decks, 
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 Data management is the least glamorous and most valuable thing a RevOps team does. A data steward who prevents one major forecast error pays for themselves many times over. The operator's perspective is relentlessly practical — data quality is maintained in small, consistent actions, not big projects.
 
@@ -713,3 +632,86 @@ flowchart LR
 
 **The golden rule of data management:**
 Data quality is not something you fix once. It is something you maintain every day, like brushing your teeth. The organizations that treat data quality as a project fail. The ones that treat it as a discipline succeed.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
+
+1. A CRM has 10,000 account records. An audit finds 1,200 have no phone number, 800 have no industry, and 150 are confirmed duplicates. What is the completeness rate for phone number?
+   - a) 78%
+   - b) 85%
+   - c) 88%
+   - d) 92%
+
+2. A company merges two duplicate accounts. One has the correct phone number but an outdated industry; the other has the correct industry but a wrong phone number. What merge strategy would produce the most complete record?
+   - a) Always use the most recently updated record
+   - b) Use the oldest record
+   - c) Apply rules by field: use the most recent non-null value per field
+   - d) Always use the master record
+
+3. A data enrichment vendor charges $5 per contact and processes 100 contacts. The API finds 30 corrections. Each incorrect phone number costs an estimated $200 in missed sales calls. What is the ROI?
+   - a) 150%
+   - b) 600%
+   - c) 1,100%
+   - d) 3,000%
+
+4. A data governance policy states that Account Name is sourced from the billing system, not from CRM manual entry. The CRM field should be read-only for sales users. What framework concept does this illustrate?
+   - a) Data classification
+   - b) Single source of truth (data provenance)
+   - c) Owner designation
+   - d) Data retention
+
+5. A company has a data quality score (DQS) of 72/100. The VP of Sales argues data quality is fine. The RevOps analyst shows that 15% of opportunities have missing close dates and 22% have no campaign source. Which quality dimension is most affected?
+   - a) Accuracy
+   - b) Completeness
+   - c) Uniqueness
+   - d) Timeliness
+
+#### 8.2 Hands-On Exercises
+
+**Exercise 13.1 — Design a Data Quality Scorecard**
+
+Design a data quality scorecard for a B2B SaaS company. Include:
+1. 5 metrics with their formulas and targets
+2. A weight for each metric in an overall score
+3. A visual representation (conceptual — describe the chart)
+4. The audience for each metric (executive vs. operational)
+
+**Exercise 13.2 — Write a Data Governance Policy**
+
+Draft the following policies for a 200-person revenue organization:
+1. Account naming standards (rules for 3 scenarios: new company, subsidiary, DBA)
+2. Data retention policy for Leads (how long before recycling or deleting)
+3. Field modification governance (who can add/change/delete a field)
+4. Data export control (who can download CRM data, and under what conditions)
+
+**Exercise 13.3 — Build a Matching Rule**
+
+Design a matching rule for Contact deduplication. Specify:
+1. The fields you would use for matching
+2. The weight for each field
+3. The confidence thresholds for auto-merge, manual review, and ignore
+4. How you would handle the case where Email matches but Name does not
+
+**Exercise 13.4 — Calculate Enrichment ROI**
+
+Your company spends $40K/year on ZoomInfo. In the past year, enriched Contact records have:
+- 12% higher email deliverability
+- 8% higher lead-to-meeting conversion
+- 5% higher opportunity win rate
+
+Currently, 30% of your 200K Contact records are enriched. Average deal size is $25K. Average enriched Contact generates 0.5 touches per year. Calculate the ROI of enrichment. Should you increase enrichment coverage?
+
+**Exercise 13.5 — Audit Your Own Data**
+
+If you have access to a CRM, run a quality audit on one object:
+1. What percentage of records have populated Industry, Employee Count, and Annual Revenue?
+2. How many duplicate Account names can you find?
+3. What is the oldest record that has never been updated?
+4. How many Contacts have no Email or no Phone?
+
+If you do not have CRM access, design the SQL query you would run to answer each question.
+
+---

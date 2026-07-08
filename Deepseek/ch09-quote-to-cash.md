@@ -595,41 +595,114 @@ RevOps traced the gap:
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+Quote-to-Cash is where revenue strategy meets revenue reality. Everything before QTC is potential. QTC is where potential becomes actual — or does not.
+
+For the CEO, CFO, and CRO, the critical questions are:
+
+**What is our revenue leakage rate?** Most executives have no idea how much revenue they are leaving on the table. A 2-5% leakage rate is common. For a $100M company, that is $2-5M of existing revenue being lost to process failures. The CFO should receive a monthly revenue assurance report showing leakage by category with an action plan.
+
+**Are we pricing with discipline?** Discounting is the most common form of value destruction. Every discount that does not have a clear strategic rationale (competitive win-back, volume commitment, strategic partnership) is giving away margin unnecessarily. The CRO should know the average discount by rep, by segment, and by product, and should have a clear policy for when discounts are appropriate.
+
+**How fast do we convert a signed deal to cash?** The time from contract signature to cash-in-bank is a measure of operational efficiency. Every day of delay is a day the company is financing the customer's purchase. The CEO should track time-to-first-invoice and DSO as operational metrics, not just finance metrics.
+
+**Are our systems integrated or stitched?** If the CRM, CPQ, contract management, billing, and collections systems do not share a common data model, revenue leakage is inevitable. The executive sponsor for QTC integration should be the CFO, because the cost of poor integration shows up on the balance sheet as unbilled receivables and revenue restatements.
+
+Quote-to-Cash is not a finance process with sales inputs. It is a revenue process with finance implications. The distinction matters because it determines who owns the design — and the accountability for its performance.
+
+---
+
+### 7. RevOps View
+
+For the RevOps operator, Quote-to-Cash is the most system-intensive revenue process. It spans CRM, CPQ, CLM, billing, ERP, and collections platforms. Each integration point is a risk of data loss or discrepancy.
+
+**System Architecture**
+
+The ideal QTC architecture maintains a single source of truth through the process:
+
+```
+Opportunity (CRM)
+    → Quote (CPQ) — Pricing rules, product config, discount approval
+        → Order (CPQ/CRM) — Order capture, credit check
+            → Contract (CLM) — Legal terms, e-signature, amendment history
+                → Subscription (Billing) — Active services, usage tracking
+                    → Invoice (Billing/ERP) — Billing schedule, tax, payment processing
+                        → Payment (ERP) — Cash application, reconciliation
+```
+
+Each arrow represents an integration. The fewer manual steps between each arrow, the lower the risk of revenue leakage.
+
+**Implementation Checklist**
+
+| Component | RevOps Deliverable |
+|-----------|--------------------|
+| Product catalog | Product objects with pricing, margin, dependencies |
+| CPQ rules | Configuration rules, pricing formulas, discount tiers |
+| Approval workflows | Approval routing, delegation, escalation, notification |
+| Quote templates | Branded PDF generation, line item grouping |
+| E-signature | Integration with DocuSign / Adobe Sign, template mapping |
+| Contract lifecycle | Contract record, amendment workflow, renewal automation |
+| Billing integration | Automated invoice generation from contract/subscription data |
+| Revenue schedules | ASC 606-compliant revenue recognition schedules |
+| Collections automation | Dunning workflows, payment portal, dispute tracking |
+| Reconciliation | Daily contract-to-billing comparison, alert rules |
+
+**Common Pitfalls**
+
+- **CPQ before product clarity** — Implementing CPQ when pricing and packaging are still in flux leads to constant rebuilds. Stabilize pricing first, then automate.
+- **Over-configuration** — Too many discount tiers, approval rules, and product options create system complexity that slows down deals. Start simple and add complexity as needed.
+- **Ignoring renewals** — QTC is often designed for new business only. Renewals, expansions, and contractions are an afterthought. The data model must handle all contract lifecycle events.
+- **Manual handoffs between systems** — The biggest source of billing errors is manual re-entry between CPQ and billing. Every handoff should be automated.
+- **No audit trail** — When a deal is approved, revised, re-approved, and finally signed, the audit trail should capture every version. Otherwise, post-deal disputes become he-said-she-said.
+
+**Operating Rhythms**
+
+| Frequency | Activity |
+|-----------|----------|
+| Daily | Contract-to-billing reconciliation, urgent approval queue review |
+| Weekly | Discount report by rep/segment, quote aging, billing exception review |
+| Monthly | Revenue leakage analysis, DSO tracking, bad debt review |
+| Quarterly | Pricing effectiveness review, approval matrix audit, CPQ rule review |
+| Annually | Full QTC process audit, pricing model refresh, system architecture review |
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A $1M deal has an 85% discount on a product with 40% margin. The deal will lose money on every unit sold. The rep argues it is a strategic account worth the loss. Who should have approval authority for this deal?
-   a) The sales rep
-   b) The sales manager
-   c) The regional VP
-   d) Deal desk with CRO or CFO sign-off — it exceeds standard delegation
+   - a) The sales rep
+   - b) The sales manager
+   - c) The regional VP
+   - d) Deal desk with CRO or CFO sign-off — it exceeds standard delegation
 
 2. A company invoices a customer $120K annually for a SaaS platform. The customer signs on January 15 but the invoice is sent on February 10 and paid on March 5. What is the impact on revenue recognition?
-   a) Revenue is recognized on January 15
-   b) Revenue is recognized ratably from January 15 over 12 months
-   c) Revenue is recognized on March 5 when cash is received
-   d) Revenue is deferred until the invoice is sent
+   - a) Revenue is recognized on January 15
+   - b) Revenue is recognized ratably from January 15 over 12 months
+   - c) Revenue is recognized on March 5 when cash is received
+   - d) Revenue is deferred until the invoice is sent
 
 3. A company's DSO has risen from 38 days to 52 days over two quarters. Cash flow is tight. Which is the most effective first intervention?
-   a) Raise prices
-   b) Implement automated billing with payment reminders and shorten net terms
-   c) Hire a collections agency
-   d) Stop selling to new customers
+   - a) Raise prices
+   - b) Implement automated billing with payment reminders and shorten net terms
+   - c) Hire a collections agency
+   - d) Stop selling to new customers
 
 4. An audit finds that 12% of invoices in the past quarter were revised at least once after initial sending. The average revision delays payment by 6 days. What is the most likely root cause?
-   a) Customers are refusing to pay
-   b) Billing errors or missing information at quote-to-invoice handoff
-   c) Sales reps have too many deals
-   d) The CFO is too strict
+   - a) Customers are refusing to pay
+   - b) Billing errors or missing information at quote-to-invoice handoff
+   - c) Sales reps have too many deals
+   - d) The CFO is too strict
 
 5. A customer has a $200K contract with a change in scope mid-term that adds $50K. The original contract had standard auto-renewal terms. How should this be handled?
-   a) Create a new contract at $250K
-   b) Process a contract amendment and adjust the remaining invoice schedule
-   c) Wait until renewal and renegotiate
-   d) Invoice the additional $50K as a one-time charge
+   - a) Create a new contract at $250K
+   - b) Process a contract amendment and adjust the remaining invoice schedule
+   - c) Wait until renewal and renegotiate
+   - d) Invoice the additional $50K as a one-time charge
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 9.1: Design a Discount Approval Matrix
 
@@ -702,74 +775,3 @@ Calculate:
 4. Recommend 3 process changes to reduce DSO
 
 ---
-
-### 7. Executive View
-
-Quote-to-Cash is where revenue strategy meets revenue reality. Everything before QTC is potential. QTC is where potential becomes actual — or does not.
-
-For the CEO, CFO, and CRO, the critical questions are:
-
-**What is our revenue leakage rate?** Most executives have no idea how much revenue they are leaving on the table. A 2-5% leakage rate is common. For a $100M company, that is $2-5M of existing revenue being lost to process failures. The CFO should receive a monthly revenue assurance report showing leakage by category with an action plan.
-
-**Are we pricing with discipline?** Discounting is the most common form of value destruction. Every discount that does not have a clear strategic rationale (competitive win-back, volume commitment, strategic partnership) is giving away margin unnecessarily. The CRO should know the average discount by rep, by segment, and by product, and should have a clear policy for when discounts are appropriate.
-
-**How fast do we convert a signed deal to cash?** The time from contract signature to cash-in-bank is a measure of operational efficiency. Every day of delay is a day the company is financing the customer's purchase. The CEO should track time-to-first-invoice and DSO as operational metrics, not just finance metrics.
-
-**Are our systems integrated or stitched?** If the CRM, CPQ, contract management, billing, and collections systems do not share a common data model, revenue leakage is inevitable. The executive sponsor for QTC integration should be the CFO, because the cost of poor integration shows up on the balance sheet as unbilled receivables and revenue restatements.
-
-Quote-to-Cash is not a finance process with sales inputs. It is a revenue process with finance implications. The distinction matters because it determines who owns the design — and the accountability for its performance.
-
----
-
-### 8. RevOps View
-
-For the RevOps operator, Quote-to-Cash is the most system-intensive revenue process. It spans CRM, CPQ, CLM, billing, ERP, and collections platforms. Each integration point is a risk of data loss or discrepancy.
-
-**System Architecture**
-
-The ideal QTC architecture maintains a single source of truth through the process:
-
-```
-Opportunity (CRM)
-    → Quote (CPQ) — Pricing rules, product config, discount approval
-        → Order (CPQ/CRM) — Order capture, credit check
-            → Contract (CLM) — Legal terms, e-signature, amendment history
-                → Subscription (Billing) — Active services, usage tracking
-                    → Invoice (Billing/ERP) — Billing schedule, tax, payment processing
-                        → Payment (ERP) — Cash application, reconciliation
-```
-
-Each arrow represents an integration. The fewer manual steps between each arrow, the lower the risk of revenue leakage.
-
-**Implementation Checklist**
-
-| Component | RevOps Deliverable |
-|-----------|--------------------|
-| Product catalog | Product objects with pricing, margin, dependencies |
-| CPQ rules | Configuration rules, pricing formulas, discount tiers |
-| Approval workflows | Approval routing, delegation, escalation, notification |
-| Quote templates | Branded PDF generation, line item grouping |
-| E-signature | Integration with DocuSign / Adobe Sign, template mapping |
-| Contract lifecycle | Contract record, amendment workflow, renewal automation |
-| Billing integration | Automated invoice generation from contract/subscription data |
-| Revenue schedules | ASC 606-compliant revenue recognition schedules |
-| Collections automation | Dunning workflows, payment portal, dispute tracking |
-| Reconciliation | Daily contract-to-billing comparison, alert rules |
-
-**Common Pitfalls**
-
-- **CPQ before product clarity** — Implementing CPQ when pricing and packaging are still in flux leads to constant rebuilds. Stabilize pricing first, then automate.
-- **Over-configuration** — Too many discount tiers, approval rules, and product options create system complexity that slows down deals. Start simple and add complexity as needed.
-- **Ignoring renewals** — QTC is often designed for new business only. Renewals, expansions, and contractions are an afterthought. The data model must handle all contract lifecycle events.
-- **Manual handoffs between systems** — The biggest source of billing errors is manual re-entry between CPQ and billing. Every handoff should be automated.
-- **No audit trail** — When a deal is approved, revised, re-approved, and finally signed, the audit trail should capture every version. Otherwise, post-deal disputes become he-said-she-said.
-
-**Operating Rhythms**
-
-| Frequency | Activity |
-|-----------|----------|
-| Daily | Contract-to-billing reconciliation, urgent approval queue review |
-| Weekly | Discount report by rep/segment, quote aging, billing exception review |
-| Monthly | Revenue leakage analysis, DSO tracking, bad debt review |
-| Quarterly | Pricing effectiveness review, approval matrix audit, CPQ rule review |
-| Annually | Full QTC process audit, pricing model refresh, system architecture review |

@@ -318,41 +318,94 @@ Within two quarters, win rate improved to 32%. Sales cycle shortened to 55 days.
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+Segmentation and territory design are not sales administration tasks. They are strategic allocation decisions that determine how effectively the company converts market opportunity into revenue.
+
+A CEO should consider:
+
+**Are we treating all customers the same?** If an enterprise account and an SMB account receive the same sales process, the company is over-serving SMB and under-serving enterprise. The result is lower margins on small deals and lower win rates on large deals.
+
+**Are our best reps working the best territories?** It is common for senior reps to accumulate the best territories over time through tenure-based assignment. This creates an unfair system where organizational structure, not rep skill, determines success.
+
+**Does our segmentation match our product?** As products evolve, the ideal customer profile changes. If the ICP was defined three years ago, it is likely wrong today. The data will show the truth — but someone has to look.
+
+**What is the cost of poor assignment?** Every unassigned account is a missed opportunity. Every misassigned account is an inefficient sales interaction. The cumulative effect of these small failures is significant.
+
+The most important executive insight: a well-designed territory system is a force multiplier. It does not cost more money — it simply allocates existing resources better.
+
+---
+
+### 7. RevOps View
+
+For the RevOps operator, territory and segmentation design is a recurring operational cycle.
+
+**Annual Redesign Cycle**
+
+1. **Data collection** (Q4) — Export account data, TAM estimates, historical performance, and headcount plans.
+2. **Modeling** (Q4) — Build territory scenarios in a modeling tool. Run 3-5 variations.
+3. **Validation** (Early Q1) — Review with sales leadership. Adjust based on feedback.
+4. **Implementation** (Q1) — Update account assignments in CRM. Notify affected reps. Update reports and dashboards.
+5. **Monitoring** (Ongoing) — Track territory balance metrics monthly.
+
+**System Configuration**
+
+Territory management in CRM requires:
+- Territory hierarchy definition
+- Assignment rules (automatic account routing)
+- Team structures for reporting
+- Sharing rules for data visibility
+- Quota management setup
+
+**Common Pitfalls**
+
+- **Designing without data** — Territories should be based on TAM, revenue potential, and workload data, not intuition
+- **Static territories** — Territories must be reviewed quarterly and adjusted annually
+- **Over-engineering** — A territory model with 50 criteria is not better than one with 5 clear criteria
+- **Ignoring relationships** — Some accounts have relationship value beyond their revenue potential
+- **Changing too frequently** — Reps need stability to build pipeline. Quarterly adjustments are frequent enough.
+
+**Tooling Considerations**
+
+Most CRM platforms have built-in territory management, but complex territory designs may require specialized tools. The operator should evaluate whether the native CRM solution supports the required complexity level before adding another tool.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A company calculates TAM at $2B but has only captured $20M in revenue with 500 customers at $40K ACV. Which approach was most likely used for the TAM estimate?
-   a) Bottom-up from CRM data
-   b) Top-down from industry analyst reports
-   c) Value-theory based on customer savings
-   d) Historical growth extrapolation
+   - a) Bottom-up from CRM data
+   - b) Top-down from industry analyst reports
+   - c) Value-theory based on customer savings
+   - d) Historical growth extrapolation
 
 2. A company segments customers by revenue band ($0-1M, $1-10M, $10-100M, $100M+) and assigns different sales motions to each. What segmentation framework is this?
-   a) Behavioral segmentation
-   b) Needs-based segmentation
-   c) Revenue-based segmentation
-   d) Technographic segmentation
+   - a) Behavioral segmentation
+   - b) Needs-based segmentation
+   - c) Revenue-based segmentation
+   - d) Technographic segmentation
 
 3. A VP of Sales wants all reps to have equal revenue potential. After territory design, one rep has $8M in TAM while another has $12M. What is the TAM variance?
-   a) 20%
-   b) 33%
-   c) 40%
-   d) 50%
+   - a) 20%
+   - b) 33%
+   - c) 40%
+   - d) 50%
 
 4. An AE has 200 accounts in their territory but only 15 are actively engaged. The CRM shows 140 accounts have no contact owner, no activity in 6 months, and no open opportunities. What is the most likely root cause?
-   a) The AE is not working hard enough
-   b) The territory was designed by capacity but not by coverage
-   c) The product-market fit is weak
-   d) The compensation plan does not pay enough
+   - a) The AE is not working hard enough
+   - b) The territory was designed by capacity but not by coverage
+   - c) The product-market fit is weak
+   - d) The compensation plan does not pay enough
 
 5. A company's best-fit accounts are concentrated in the enterprise segment, but its enterprise reps have lower quota attainment than mid-market reps. What should RevOps investigate first?
-   a) Rep hiring criteria
-   b) Territory assignment fairness and account distribution
-   c) Product pricing
-   d) Marketing campaign effectiveness
+   - a) Rep hiring criteria
+   - b) Territory assignment fairness and account distribution
+   - c) Product pricing
+   - d) Marketing campaign effectiveness
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 5.1: Build a Territory Model
 
@@ -387,54 +440,3 @@ A company has 1,000 customers acquired through a self-serve model. Average ACV i
 Design a scoring model that identifies upgrade candidates. What data points would you use? What threshold would trigger a sales outreach?
 
 ---
-
-### 7. Executive View
-
-Segmentation and territory design are not sales administration tasks. They are strategic allocation decisions that determine how effectively the company converts market opportunity into revenue.
-
-A CEO should consider:
-
-**Are we treating all customers the same?** If an enterprise account and an SMB account receive the same sales process, the company is over-serving SMB and under-serving enterprise. The result is lower margins on small deals and lower win rates on large deals.
-
-**Are our best reps working the best territories?** It is common for senior reps to accumulate the best territories over time through tenure-based assignment. This creates an unfair system where organizational structure, not rep skill, determines success.
-
-**Does our segmentation match our product?** As products evolve, the ideal customer profile changes. If the ICP was defined three years ago, it is likely wrong today. The data will show the truth — but someone has to look.
-
-**What is the cost of poor assignment?** Every unassigned account is a missed opportunity. Every misassigned account is an inefficient sales interaction. The cumulative effect of these small failures is significant.
-
-The most important executive insight: a well-designed territory system is a force multiplier. It does not cost more money — it simply allocates existing resources better.
-
----
-
-### 8. RevOps View
-
-For the RevOps operator, territory and segmentation design is a recurring operational cycle.
-
-**Annual Redesign Cycle**
-
-1. **Data collection** (Q4) — Export account data, TAM estimates, historical performance, and headcount plans.
-2. **Modeling** (Q4) — Build territory scenarios in a modeling tool. Run 3-5 variations.
-3. **Validation** (Early Q1) — Review with sales leadership. Adjust based on feedback.
-4. **Implementation** (Q1) — Update account assignments in CRM. Notify affected reps. Update reports and dashboards.
-5. **Monitoring** (Ongoing) — Track territory balance metrics monthly.
-
-**System Configuration**
-
-Territory management in CRM requires:
-- Territory hierarchy definition
-- Assignment rules (automatic account routing)
-- Team structures for reporting
-- Sharing rules for data visibility
-- Quota management setup
-
-**Common Pitfalls**
-
-- **Designing without data** — Territories should be based on TAM, revenue potential, and workload data, not intuition
-- **Static territories** — Territories must be reviewed quarterly and adjusted annually
-- **Over-engineering** — A territory model with 50 criteria is not better than one with 5 clear criteria
-- **Ignoring relationships** — Some accounts have relationship value beyond their revenue potential
-- **Changing too frequently** — Reps need stability to build pipeline. Quarterly adjustments are frequent enough.
-
-**Tooling Considerations**
-
-Most CRM platforms have built-in territory management, but complex territory designs may require specialized tools. The operator should evaluate whether the native CRM solution supports the required complexity level before adding another tool.

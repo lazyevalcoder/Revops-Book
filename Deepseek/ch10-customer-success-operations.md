@@ -571,41 +571,121 @@ RevOps built a multi-dimensional health score model:
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+Customer Success Operations is the system that ensures the revenue the company worked so hard to acquire is not quietly leaking out the back door.
+
+For the CEO, CRO, and CFO, the critical questions are:
+
+**What is our NRR and GRR, and are they improving?** These are the two most important CS metrics. GRR tells you whether your product is sticky. NRR tells you whether your business model is growing. A company with GRR of 95% and NRR of 115% has a fundamentally different growth trajectory than one with GRR of 85% and NRR of 95%. The executive should track these monthly and understand the drivers of each.
+
+**Do we know who is at risk before they leave?** If the first sign of churn is the customer saying "we are not renewing," the CS system has failed. Leading indicators — declining usage, decreased engagement, support escalation trends — should predict churn 30-90 days in advance. The executive should ask: what percentage of churned customers were flagged as at risk in the previous quarter? If the answer is under 80%, invest in health scoring.
+
+**Is onboarding a competitive advantage?** Time-to-first-value is the strongest leading indicator of long-term retention. If customers are not reaching value quickly, they will not stay. The executive should know TTFV by segment and track its trend monthly. Every day of reduction in TTFV has a measurable impact on retention and LTV.
+
+**Are we expanding accounts or just replacing them?** A company that acquires $10M in new business but churns $8M is not growing sustainably. The executive should track the ratio of expansion revenue to churned revenue. A ratio above 1:1 means the existing customer base is a growth engine. Below 1:1 means growth depends entirely on new business, which is the most expensive path to growth.
+
+**Is CS a cost center or a profit center?** In most companies, CS is funded as a cost center — a necessary expense to keep customers happy. In the best companies, CS is a profit center because expansion revenue exceeds the cost of the CS team. The executive should track the CS return on investment: (Expansion Revenue - CS Cost) / CS Cost.
+
+For the customer success organization, the ultimate metric is not customer satisfaction. It is customer outcome achievement — the percentage of customers who achieve their desired outcome from the product. Everything else — usage, engagement, NPS — is a proxy for this.
+
+---
+
+### 7. RevOps View
+
+For the RevOps operator, CS Ops is the newest and least standardized operations discipline. It requires building systems and processes that most organizations have not yet formalized.
+
+**Onboarding as a Product**
+
+Onboarding should be treated as a product, not a process. It has a user experience, a flow, milestones, and conversion metrics. The RevOps approach:
+
+- Define the onboarding funnel with stages (Signed → Kickoff → Config → Training → First Value → Go-Live)
+- Track conversion rates between each stage
+- Measure time between stages
+- Identify drop-off points (where do customers fail to progress)
+- A/B test onboarding interventions
+
+**Health Score as a Predictor**
+
+The health score model requires ongoing scientific discipline:
+- Start with hypotheses about what signals predict retention
+- Build a simple weighted model
+- Validate against historical data — does the score actually predict churn?
+- Refine based on prediction accuracy
+- Recalibrate quarterly as product and market evolve
+
+A health score that never changes is not a health score. It should be dynamic, with components that update daily or weekly.
+
+**Implementation Checklist**
+
+| Component | RevOps Deliverable |
+|-----------|--------------------|
+| Onboarding flow | Milestone definitions, automated task generation, progress dashboards |
+| Success plan template | Standardized plan per segment with configurable milestones |
+| Health score model | Signal selection, weight configuration, calculation engine, band thresholds |
+| Health score dashboard | Account-level score, component breakdown, trend, comparison to segment |
+| Renewal tracking | Renewal opportunity automation, forecast categories, health score snapshot |
+| Expansion trigger framework | Trigger definitions, automated notification, handoff protocol |
+| Escalation workflows | Escalation criteria, routing rules, SLA framework, progress tracking |
+| CS performance dashboard | Book of business health, CSM activity, renewal pipeline, expansion metrics |
+
+**Common Pitfalls**
+
+- **Health score as a vanity metric** — A model that produces 90% green accounts is not useful. The score should create honest differentiation. Calibrate so that distribution is roughly 60% green, 20% yellow, 15% orange, 5% red.
+- **Over-complex onboarding** — Too many milestones, too much data entry, too many required steps. The onboarding process should accelerate value delivery, not add overhead.
+- **CSM as universal owner** — CSMs cannot be responsible for everything post-sale. Define clear boundaries between CS, Support, and Sales. CSMs should focus on proactive engagement, not reactive ticket handling.
+- **Renewals as an afterthought** — If renewal management starts 30 days before expiry, the company is hoping, not managing. The renewal process should begin 90 days out with health review and risk assessment.
+- **No handoff back to Sales** — Expansion opportunities identified by CS must have a clear handoff process. Without it, expansion revenue will be ad-hoc and inconsistent.
+
+**CS Ops Maturity Model**
+
+| Level | Characteristics |
+|-------|----------------|
+| Level 1: Reactive | No health score, manual onboarding, reactive support, spreadsheets for renewals |
+| Level 2: Defined | Standard onboarding process, basic health score (1-2 signals), renewal calendar |
+| Level 3: Measured | Multi-signal health score, onboarding conversion tracking, renewal forecasting |
+| Level 4: Proactive | Predictive health score, automated triggers for adoption/expansion, segmented renewal cadence |
+| Level 5: Optimized | AI-driven health prediction, automated intervention sequencing, expansion as a predictable revenue stream |
+
+The operator's goal is to advance the organization through this maturity model, building the systems and data foundations at each level that enable the next level.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A company has $10M starting ARR, lost $800K to churn, saw $200K in contraction, gained $1.5M from new customers, and $600K from expansion. What is the NRR?
-   a) 96%
-   b) 98%
-   c) 106%
-   d) 108%
+   - a) 96%
+   - b) 98%
+   - c) 106%
+   - d) 108%
 
 2. A customer with an annual contract at $50K logs in daily, has opened 0 support tickets this quarter, and responded to an NPS survey with a 9. Their CSM is concerned about renewal risk. What does this suggest about the health score model?
-   a) The model is accurate — the customer is clearly healthy
-   b) The model may overweight product usage and underweight relationship signals
-   c) The customer needs a higher-tier plan
-   d) The NPS score should be removed from the model
+   - a) The model is accurate — the customer is clearly healthy
+   - b) The model may overweight product usage and underweight relationship signals
+   - c) The customer needs a higher-tier plan
+   - d) The NPS score should be removed from the model
 
 3. A company runs a 90-day renewal motion starting at T-90. At T-60, the customer has not engaged with the renewal manager, has not logged in for 30 days, and has an open support escalation. What should the renewal status be?
-   a) On track — still 60 days left
-   b) At risk — requires immediate executive intervention
-   c) Auto-renew — the contract has an auto-renewal clause
-   d) Won — ignore the signals
+   - a) On track — still 60 days left
+   - b) At risk — requires immediate executive intervention
+   - c) Auto-renew — the contract has an auto-renewal clause
+   - d) Won — ignore the signals
 
 4. A CS team measures time-to-first-value (TTFV) at 45 days. Industry benchmark is 14 days. Which of the following would likely have the greatest impact on TTFV?
-   a) Reducing the product price
-   b) Redesigning the onboarding sequence to deliver a quick win in the first week
-   c) Hiring more CSMs
-   d) Sending weekly newsletters
+   - a) Reducing the product price
+   - b) Redesigning the onboarding sequence to deliver a quick win in the first week
+   - c) Hiring more CSMs
+   - d) Sending weekly newsletters
 
 5. A company with 88% GRR and 112% NRR sees GRR drop to 84% while NRR stays at 112%. What does this divergence indicate?
-   a) Customers are expanding faster than ever
-   b) Logo churn is increasing but expansion revenue from remaining customers is masking the loss
-   c) The calculation is wrong
-   d) Pricing is too low
+   - a) Customers are expanding faster than ever
+   - b) Logo churn is increasing but expansion revenue from remaining customers is masking the loss
+   - c) The calculation is wrong
+   - d) Pricing is too low
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 10.1: Design a Health Score Model
 
@@ -667,81 +747,3 @@ Identify 10 specific triggers (signals) that indicate a customer is ready for an
 5. The expected win rate for that trigger type
 
 ---
-
-### 7. Executive View
-
-Customer Success Operations is the system that ensures the revenue the company worked so hard to acquire is not quietly leaking out the back door.
-
-For the CEO, CRO, and CFO, the critical questions are:
-
-**What is our NRR and GRR, and are they improving?** These are the two most important CS metrics. GRR tells you whether your product is sticky. NRR tells you whether your business model is growing. A company with GRR of 95% and NRR of 115% has a fundamentally different growth trajectory than one with GRR of 85% and NRR of 95%. The executive should track these monthly and understand the drivers of each.
-
-**Do we know who is at risk before they leave?** If the first sign of churn is the customer saying "we are not renewing," the CS system has failed. Leading indicators — declining usage, decreased engagement, support escalation trends — should predict churn 30-90 days in advance. The executive should ask: what percentage of churned customers were flagged as at risk in the previous quarter? If the answer is under 80%, invest in health scoring.
-
-**Is onboarding a competitive advantage?** Time-to-first-value is the strongest leading indicator of long-term retention. If customers are not reaching value quickly, they will not stay. The executive should know TTFV by segment and track its trend monthly. Every day of reduction in TTFV has a measurable impact on retention and LTV.
-
-**Are we expanding accounts or just replacing them?** A company that acquires $10M in new business but churns $8M is not growing sustainably. The executive should track the ratio of expansion revenue to churned revenue. A ratio above 1:1 means the existing customer base is a growth engine. Below 1:1 means growth depends entirely on new business, which is the most expensive path to growth.
-
-**Is CS a cost center or a profit center?** In most companies, CS is funded as a cost center — a necessary expense to keep customers happy. In the best companies, CS is a profit center because expansion revenue exceeds the cost of the CS team. The executive should track the CS return on investment: (Expansion Revenue - CS Cost) / CS Cost.
-
-For the customer success organization, the ultimate metric is not customer satisfaction. It is customer outcome achievement — the percentage of customers who achieve their desired outcome from the product. Everything else — usage, engagement, NPS — is a proxy for this.
-
----
-
-### 8. RevOps View
-
-For the RevOps operator, CS Ops is the newest and least standardized operations discipline. It requires building systems and processes that most organizations have not yet formalized.
-
-**Onboarding as a Product**
-
-Onboarding should be treated as a product, not a process. It has a user experience, a flow, milestones, and conversion metrics. The RevOps approach:
-
-- Define the onboarding funnel with stages (Signed → Kickoff → Config → Training → First Value → Go-Live)
-- Track conversion rates between each stage
-- Measure time between stages
-- Identify drop-off points (where do customers fail to progress)
-- A/B test onboarding interventions
-
-**Health Score as a Predictor**
-
-The health score model requires ongoing scientific discipline:
-- Start with hypotheses about what signals predict retention
-- Build a simple weighted model
-- Validate against historical data — does the score actually predict churn?
-- Refine based on prediction accuracy
-- Recalibrate quarterly as product and market evolve
-
-A health score that never changes is not a health score. It should be dynamic, with components that update daily or weekly.
-
-**Implementation Checklist**
-
-| Component | RevOps Deliverable |
-|-----------|--------------------|
-| Onboarding flow | Milestone definitions, automated task generation, progress dashboards |
-| Success plan template | Standardized plan per segment with configurable milestones |
-| Health score model | Signal selection, weight configuration, calculation engine, band thresholds |
-| Health score dashboard | Account-level score, component breakdown, trend, comparison to segment |
-| Renewal tracking | Renewal opportunity automation, forecast categories, health score snapshot |
-| Expansion trigger framework | Trigger definitions, automated notification, handoff protocol |
-| Escalation workflows | Escalation criteria, routing rules, SLA framework, progress tracking |
-| CS performance dashboard | Book of business health, CSM activity, renewal pipeline, expansion metrics |
-
-**Common Pitfalls**
-
-- **Health score as a vanity metric** — A model that produces 90% green accounts is not useful. The score should create honest differentiation. Calibrate so that distribution is roughly 60% green, 20% yellow, 15% orange, 5% red.
-- **Over-complex onboarding** — Too many milestones, too much data entry, too many required steps. The onboarding process should accelerate value delivery, not add overhead.
-- **CSM as universal owner** — CSMs cannot be responsible for everything post-sale. Define clear boundaries between CS, Support, and Sales. CSMs should focus on proactive engagement, not reactive ticket handling.
-- **Renewals as an afterthought** — If renewal management starts 30 days before expiry, the company is hoping, not managing. The renewal process should begin 90 days out with health review and risk assessment.
-- **No handoff back to Sales** — Expansion opportunities identified by CS must have a clear handoff process. Without it, expansion revenue will be ad-hoc and inconsistent.
-
-**CS Ops Maturity Model**
-
-| Level | Characteristics |
-|-------|----------------|
-| Level 1: Reactive | No health score, manual onboarding, reactive support, spreadsheets for renewals |
-| Level 2: Defined | Standard onboarding process, basic health score (1-2 signals), renewal calendar |
-| Level 3: Measured | Multi-signal health score, onboarding conversion tracking, renewal forecasting |
-| Level 4: Proactive | Predictive health score, automated triggers for adoption/expansion, segmented renewal cadence |
-| Level 5: Optimized | AI-driven health prediction, automated intervention sequencing, expansion as a predictable revenue stream |
-
-The operator's goal is to advance the organization through this maturity model, building the systems and data foundations at each level that enable the next level.

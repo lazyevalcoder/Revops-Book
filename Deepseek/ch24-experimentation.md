@@ -501,41 +501,95 @@ In practice, organizations achieve:
 
 ---
 
-## 24.6 Assessment
+## 24.6 Executive View
 
-### 24.6.1 Knowledge Check
+**How a CEO/CRO thinks about Experimentation:**
+
+"The opposite of experimentation is opinion-based decision-making."
+
+Experimentation is not about being "data-driven" in the abstract sense. It's about building a decision-making culture where the team argues about hypotheses instead of arguing about opinions. This has three concrete benefits:
+
+1. **Speed of learning:** Every experiment produces knowledge, regardless of outcome. A null result ("the change didn't matter") is valuable — it prevents wasted rollout effort and focuses attention on higher-impact changes.
+
+2. **De-risking change:** The most expensive decision in revenue operations is rolling out a bad process change at scale. Experimentation lets you fail cheap and fast instead of failing expensive and slow.
+
+3. **Org alignment:** When Marketing argues for a new lead scoring model and Sales argues against it, the correct response is not to escalate to the CRO — it's to run a 4-week experiment.
+
+**The investment case:** A single RevOps experiment specialist costs ~$150K/year. If they run 12 experiments per year and 3 produce significant revenue lifts averaging 8% on $10M in pipeline, that's $2.4M in incremental pipeline — a 16x return.
+
+**Watch for:** Analysis paralysis. Experimentation is a tool for decision-making, not a replacement for it. If the cost of running the experiment exceeds the expected value of the decision improvement, just make the call.
+
+---
+
+## 24.7 RevOps View
+
+**How an operator implements Experimentation:**
+
+Building an experimentation culture is harder than building an experimentation platform. The playbook:
+
+**Phase 1: Foundation (Month 1-3)**
+- Set up an experiment registry (see 24.3.3) — this is the single source of truth
+- Standardize one experiment template: hypothesis, design, metrics, results, decision
+- Run 2-3 "easy wins": A/B tests on email send times, landing page CTAs, or call scripts
+- Document and share every result, significant or not
+
+**Phase 2: Process (Month 4-6)**
+- Train managers on experiment design basics (power, randomization, guardrails)
+- Establish experiment review board: 30-minute weekly meeting to approve/reject designs
+- Add experiment results to the weekly revenue review
+- Build a sample size calculator tool for the most common experiment types
+
+**Phase 3: Scale (Month 7-12)**
+- Embed experimentation into process change governance: "no process change without an experiment"
+- Deploy feature flag system for easy A/B testing on CRM workflows
+- Implement sequential testing to reduce time-to-decision for large-sample experiments
+- Create an experiment library: searchable repository organized by domain
+
+**Phase 4: Culture (Month 13+)**
+- Celebrate null results as much as significant ones
+- Quarterly "experiment lessons learned" presentation to exec team
+- Tie a portion of variable comp to experiment velocity (experiments run, not experiments that succeed)
+- Foster cross-functional experiments: Marketing-Sales, Sales-CS, CS-Product
+
+**Critical success factor:** Protect the integrity of the experiment. The biggest threat to experimental validity is premature stopping because someone "feels" the result. Pre-register your decisions: if the p-value crosses 0.05 at week 2 but you planned for week 6, you do not stop at week 2 unless you've pre-registered a sequential testing plan.
+
+---
+
+## 24.8 Assessment
+
+### 24.8.1 Knowledge Check
 
 1. An A/B test has a baseline conversion rate of 5%, MDE of 15% relative lift, α=0.05, and β=0.20 (80% power). The calculated sample size is 25,000 per variant. The test runs for 4 weeks and reaches 20,000 per variant before the marketing team asks for results because the test variant appears to be winning. What is the primary risk?
-   a) The test is too expensive
-   b) Peeking — stopping before the required sample size inflates the false positive rate
-   c) The MDE was too large
-   d) The baseline rate is too low
+   - a) The test is too expensive
+   - b) Peeking — stopping before the required sample size inflates the false positive rate
+   - c) The MDE was too large
+   - d) The baseline rate is too low
 
 2. An experiment tests a new sales process: the treatment group (3 regions) uses a new discovery framework, and the control group (3 regions) uses the current process. Six months of data show a 12% lift in win rate. What is the most important threat to validity?
-   a) Selection bias — regions may differ in ways that affect the outcome independent of the treatment
-   b) Low sample size
-   c) The test duration is too long
-   d) The lift is too small to matter
+   - a) Selection bias — regions may differ in ways that affect the outcome independent of the treatment
+   - b) Low sample size
+   - c) The test duration is too long
+   - d) The lift is too small to matter
 
 3. An experiment registry shows 48 experiments completed over 18 months. The ship rate (implemented as winner) is 27%. The average revenue lift per shipped experiment is 4.5%. Total experiment cost is $480K. Baseline revenue for the tested metrics is $40M. What is the experiment ROI?
-   a) 50%
-   b) 112%
-   c) 200%
-   d) 500%
+   - a) 50%
+   - b) 112%
+   - c) 200%
+   - d) 500%
 
 4. A product team runs a funnel experiment to test a redesigned pricing page. The treatment page shows 18% higher click-through to sign-up but 5% lower revenue per sign-up. The experiment is significant at p=0.03 for click-through but p=0.15 for revenue per sign-up. What should the decision be?
-   a) Ship it — the primary metric (click-through) is significant
-   b) Do not ship — the revenue per sign-up decline, while not significant, is concerning and needs further investigation as a guardrail metric
-   c) Run the experiment longer for both metrics
-   d) Ship the treatment for 50% of traffic and monitor
+   - a) Ship it — the primary metric (click-through) is significant
+   - b) Do not ship — the revenue per sign-up decline, while not significant, is concerning and needs further investigation as a guardrail metric
+   - c) Run the experiment longer for both metrics
+   - d) Ship the treatment for 50% of traffic and monitor
 
 5. A company tests a new onboarding sequence. The treatment group ships with p=0.04, but it is the 6th metric tested on the same experiment. What correction should be applied?
-   a) No correction needed — p < 0.05 is sufficient
-   b) Bonferroni correction — significance threshold should be 0.05 / 6 ≈ 0.008
-   c) Only test one metric per experiment
-   d) Ignore multiple comparisons — they are not relevant for business experiments
+   - a) No correction needed — p < 0.05 is sufficient
+   - b) Bonferroni correction — significance threshold should be 0.05 / 6 ≈ 0.008
+   - c) Only test one metric per experiment
+   - d) Ignore multiple comparisons — they are not relevant for business experiments
 
-### 24.6.2 Hands-On Exercises
+### 24.8.2 Hands-On Exercises
 
 ### Exercise 24.1: Design a Funnel Experiment
 
@@ -580,55 +634,3 @@ You're 3 weeks into a 6-week experiment and the treatment group shows a 28% lift
 3. Design a sequential testing approach that allows early stopping only if the effect exceeds a more stringent threshold
 
 ---
-
-## 24.7 Executive View
-
-**How a CEO/CRO thinks about Experimentation:**
-
-"The opposite of experimentation is opinion-based decision-making."
-
-Experimentation is not about being "data-driven" in the abstract sense. It's about building a decision-making culture where the team argues about hypotheses instead of arguing about opinions. This has three concrete benefits:
-
-1. **Speed of learning:** Every experiment produces knowledge, regardless of outcome. A null result ("the change didn't matter") is valuable — it prevents wasted rollout effort and focuses attention on higher-impact changes.
-
-2. **De-risking change:** The most expensive decision in revenue operations is rolling out a bad process change at scale. Experimentation lets you fail cheap and fast instead of failing expensive and slow.
-
-3. **Org alignment:** When Marketing argues for a new lead scoring model and Sales argues against it, the correct response is not to escalate to the CRO — it's to run a 4-week experiment.
-
-**The investment case:** A single RevOps experiment specialist costs ~$150K/year. If they run 12 experiments per year and 3 produce significant revenue lifts averaging 8% on $10M in pipeline, that's $2.4M in incremental pipeline — a 16x return.
-
-**Watch for:** Analysis paralysis. Experimentation is a tool for decision-making, not a replacement for it. If the cost of running the experiment exceeds the expected value of the decision improvement, just make the call.
-
----
-
-## 24.8 RevOps View
-
-**How an operator implements Experimentation:**
-
-Building an experimentation culture is harder than building an experimentation platform. The playbook:
-
-**Phase 1: Foundation (Month 1-3)**
-- Set up an experiment registry (see 24.3.3) — this is the single source of truth
-- Standardize one experiment template: hypothesis, design, metrics, results, decision
-- Run 2-3 "easy wins": A/B tests on email send times, landing page CTAs, or call scripts
-- Document and share every result, significant or not
-
-**Phase 2: Process (Month 4-6)**
-- Train managers on experiment design basics (power, randomization, guardrails)
-- Establish experiment review board: 30-minute weekly meeting to approve/reject designs
-- Add experiment results to the weekly revenue review
-- Build a sample size calculator tool for the most common experiment types
-
-**Phase 3: Scale (Month 7-12)**
-- Embed experimentation into process change governance: "no process change without an experiment"
-- Deploy feature flag system for easy A/B testing on CRM workflows
-- Implement sequential testing to reduce time-to-decision for large-sample experiments
-- Create an experiment library: searchable repository organized by domain
-
-**Phase 4: Culture (Month 13+)**
-- Celebrate null results as much as significant ones
-- Quarterly "experiment lessons learned" presentation to exec team
-- Tie a portion of variable comp to experiment velocity (experiments run, not experiments that succeed)
-- Foster cross-functional experiments: Marketing-Sales, Sales-CS, CS-Product
-
-**Critical success factor:** Protect the integrity of the experiment. The biggest threat to experimental validity is premature stopping because someone "feels" the result. Pre-register your decisions: if the p-value crosses 0.05 at week 2 but you planned for week 6, you do not stop at week 2 unless you've pre-registered a sequential testing plan.

@@ -529,41 +529,103 @@ Attribution is challenging, but common approaches include:
 
 ---
 
-## 26.6 Assessment
+## 26.6 Executive View
 
-### 26.6.1 Knowledge Check
+**How a CEO/CRO thinks about Building a RevOps Team:**
+
+"The first RevOps hire is not an expense. It is an investment in whether the next 50 sales hires will be productive."
+
+Executives often under-invest in RevOps early because the team doesn't generate revenue directly. This is a mistake. RevOps's job is to make every revenue-generating employee more productive. A 10% productivity lift across an 80-person GTM team is worth 8 incremental FTE-years without hiring cost.
+
+**When to invest in RevOps headcount:**
+
+| Trigger | What It Signals |
+|---|---|
+| CRM data is inconsistent | Your systems need administration |
+| Forecast misses are regular | You need analytics capability |
+| New hires take > 4 months to ramp | Process documentation and enablement are missing |
+| Cross-functional finger-pointing is routine | You need process governance |
+| Executives disagree on basic metrics | You need data standards and ownership |
+| Tool count is growing without coordination | You need systems architecture |
+
+**The executive's role in RevOps team building:**
+
+1. **Fund the headcount** — RevOps is not a profit center, but it's a force multiplier. Budget 0.3-0.8% of revenue for the team.
+2. **Defend the consolidation** — The CMO, VP Sales, and CFO will resist losing their ops people to a centralized RevOps function. The CEO/CRO must make the case for unified operations.
+3. **Set expectations** — RevOps does not "own" the revenue number. Sales does. RevOps enables Sales to hit the number. If the CEO expects RevOps to fix a broken sales motion, they will be disappointed.
+4. **Be the sponsor** — The RevOps leader needs executive sponsorship to drive cross-functional change. The CEO/CRO should be the visible sponsor of major RevOps initiatives.
+
+**Watch for:** The "Switzerland Trap." If RevOps is positioned as neutral arbiters between Sales, Marketing, and CS, it can lose its ability to drive change. RevOps is not neutral — it is aligned with the customer and the revenue process. That sometimes means telling Marketing their leads are low-quality or telling Sales they need to follow the process.
+
+---
+
+## 26.7 RevOps View
+
+**How an operator builds a RevOps career:**
+
+Building a RevOps team is also about building your own career. The field is young enough that the career paths are still being defined. Here is the practical advice:
+
+**For someone entering RevOps:**
+
+1. **Start in a generalist role at a growth-stage company.** You'll get exposure to everything: systems, process, analytics, strategy. The breadth of experience is invaluable.
+2. **Learn the fundamentals:** SQL, CRM administration, process mapping, and basic statistics. These four skills unlock 80% of RevOps capabilities.
+3. **Build domain depth in 2 areas** after 2-3 years. Common pairs: analytics + systems, process design + analytics, systems + tool architecture.
+4. **Develop executive communication early.** RevOps analysts often communicate through data. Directors communicate through narrative. Practice writing exec summaries, not just data dumps.
+
+**For someone building a RevOps team:**
+
+1. **Hire for attitude, train for skill.** RevOps tools and processes change every 2-3 years. The specific CRM you know today may not be the one you use tomorrow. But analytical thinking, intellectual curiosity, and stakeholder empathy are permanent.
+2. **Create a 90-day plan for every new hire.** The first 90 days should be: listen (week 1-2), shadow (week 3-4), contribute (week 5-8), own (week 9-12). Do not let new hires start changing things in week 1 — they don't understand the context.
+3. **Invest in team development.** The half-life of RevOps skills is 3-4 years. Budget 5-10% of total comp for certifications, conferences, and training.
+4. **Celebrate process wins, not just revenue wins.** RevOps' impact is indirect. If you only celebrate revenue growth, the team will feel invisible. Celebrate: "we reduced handoff time by 40%," "we improved data quality to 95%," "the team achieved 90% forecast accuracy."
+5. **Build your network.** RevOps is a small field. The relationships you build at one company will be your pipeline for future hires and your support system for tough problems. Join RevOps communities (RevOps COE, Pavilion, RevGenius, local meetups).
+
+**The future of RevOps careers:** As the field matures, expect to see:
+- More VP of RevOps roles reporting to the CEO (currently ~15% report to CEO)
+- RevOps as a feeder role to CRO (10-15% transition rate)
+- Greater specialization in Revenue Intelligence and Data Science
+- RevOps consulting firms growing as the function becomes more critical
+- Certification programs and university courses in Revenue Operations
+
+The best time to build a career in RevOps was 5 years ago. The second-best time is today.
+
+---
+
+## 26.8 Assessment
+
+### 26.8.1 Knowledge Check
 
 1. A company has 2 RevOps Analysts, 1 Systems Admin, and 1 RevOps Manager for 50 GTM staff. The team handles 15 tools and manages 30 data integrations. What is the GTM:RevOps ratio?
-   a) 10:1
-   b) 12.5:1
-   c) 25:1
-   d) 50:1
+   - a) 10:1
+   - b) 12.5:1
+   - c) 25:1
+   - d) 50:1
 
 2. A RevOps Director needs to hire for a role that requires SQL, CRM administration, and basic data visualization. The candidate pool with all three skills is small. Which hiring archetype best addresses this constraint?
-   a) Hire a specialist in SQL and train on CRM administration
-   b) Hire a generalist who can cover all three at 70% proficiency and layer in specialists as the team grows
-   c) Hire a contractor for each skill
-   d) Outsource all three functions
+   - a) Hire a specialist in SQL and train on CRM administration
+   - b) Hire a generalist who can cover all three at 70% proficiency and layer in specialists as the team grows
+   - c) Hire a contractor for each skill
+   - d) Outsource all three functions
 
 3. A skills assessment shows the RevOps team's average current_level across 12 domains is 2.8 out of 5, with the largest gaps in revenue intelligence (gap = 2.1) and experimentation (gap = 1.8). The company plans to expand into two new markets next year. What is the appropriate development strategy?
-   a) Train the entire team on revenue intelligence immediately
-   b) Prioritize closing the biggest gaps that directly support the expansion plan; hire for RI and upskill the team on experimentation
-   c) Ignore the gaps — the team has managed so far
-   d) Replace the lowest-performing team member
+   - a) Train the entire team on revenue intelligence immediately
+   - b) Prioritize closing the biggest gaps that directly support the expansion plan; hire for RI and upskill the team on experimentation
+   - c) Ignore the gaps — the team has managed so far
+   - d) Replace the lowest-performing team member
 
 4. A RevOps Manager has 8 direct reports covering analytics, systems, and revenue analysis. The span of control benchmark is 5-7. Project completion rates have dropped from 85% to 62% over 6 months. What is the likely cause?
-   a) The team is not working hard enough
-   b) The span of control exceeds the recommended range — the manager cannot effectively coach 8 direct reports
-   c) The projects are too difficult
-   d) The compensation is too low
+   - a) The team is not working hard enough
+   - b) The span of control exceeds the recommended range — the manager cannot effectively coach 8 direct reports
+   - c) The projects are too difficult
+   - d) The compensation is too low
 
 5. A $5M revenue company wants to hire its first RevOps person. The CEO is considering a Director-level hire with 10 years of experience at $180K OTE. What is the recommended approach?
-   a) Hire the Director — experience matters most
-   b) Hire a RevOps Manager or Analyst at $100-130K — a Director-level role is premature at this stage and the cost ratio is too high
-   c) Outsource RevOps entirely
-   d) Do not hire anyone — the CEO should do RevOps
+   - a) Hire the Director — experience matters most
+   - b) Hire a RevOps Manager or Analyst at $100-130K — a Director-level role is premature at this stage and the cost ratio is too high
+   - c) Outsource RevOps entirely
+   - d) Do not hire anyone — the CEO should do RevOps
 
-### 26.6.2 Hands-On Exercises
+### 26.8.2 Hands-On Exercises
 
 ### Exercise 26.1: RACI Matrix Design
 
@@ -620,63 +682,3 @@ Using the skills matrix from 26.1.5, assess your own RevOps team (or a hypotheti
 5. Present the plan to the team
 
 ---
-
-## 26.7 Executive View
-
-**How a CEO/CRO thinks about Building a RevOps Team:**
-
-"The first RevOps hire is not an expense. It is an investment in whether the next 50 sales hires will be productive."
-
-Executives often under-invest in RevOps early because the team doesn't generate revenue directly. This is a mistake. RevOps's job is to make every revenue-generating employee more productive. A 10% productivity lift across an 80-person GTM team is worth 8 incremental FTE-years without hiring cost.
-
-**When to invest in RevOps headcount:**
-
-| Trigger | What It Signals |
-|---|---|
-| CRM data is inconsistent | Your systems need administration |
-| Forecast misses are regular | You need analytics capability |
-| New hires take > 4 months to ramp | Process documentation and enablement are missing |
-| Cross-functional finger-pointing is routine | You need process governance |
-| Executives disagree on basic metrics | You need data standards and ownership |
-| Tool count is growing without coordination | You need systems architecture |
-
-**The executive's role in RevOps team building:**
-
-1. **Fund the headcount** — RevOps is not a profit center, but it's a force multiplier. Budget 0.3-0.8% of revenue for the team.
-2. **Defend the consolidation** — The CMO, VP Sales, and CFO will resist losing their ops people to a centralized RevOps function. The CEO/CRO must make the case for unified operations.
-3. **Set expectations** — RevOps does not "own" the revenue number. Sales does. RevOps enables Sales to hit the number. If the CEO expects RevOps to fix a broken sales motion, they will be disappointed.
-4. **Be the sponsor** — The RevOps leader needs executive sponsorship to drive cross-functional change. The CEO/CRO should be the visible sponsor of major RevOps initiatives.
-
-**Watch for:** The "Switzerland Trap." If RevOps is positioned as neutral arbiters between Sales, Marketing, and CS, it can lose its ability to drive change. RevOps is not neutral — it is aligned with the customer and the revenue process. That sometimes means telling Marketing their leads are low-quality or telling Sales they need to follow the process.
-
----
-
-## 26.8 RevOps View
-
-**How an operator builds a RevOps career:**
-
-Building a RevOps team is also about building your own career. The field is young enough that the career paths are still being defined. Here is the practical advice:
-
-**For someone entering RevOps:**
-
-1. **Start in a generalist role at a growth-stage company.** You'll get exposure to everything: systems, process, analytics, strategy. The breadth of experience is invaluable.
-2. **Learn the fundamentals:** SQL, CRM administration, process mapping, and basic statistics. These four skills unlock 80% of RevOps capabilities.
-3. **Build domain depth in 2 areas** after 2-3 years. Common pairs: analytics + systems, process design + analytics, systems + tool architecture.
-4. **Develop executive communication early.** RevOps analysts often communicate through data. Directors communicate through narrative. Practice writing exec summaries, not just data dumps.
-
-**For someone building a RevOps team:**
-
-1. **Hire for attitude, train for skill.** RevOps tools and processes change every 2-3 years. The specific CRM you know today may not be the one you use tomorrow. But analytical thinking, intellectual curiosity, and stakeholder empathy are permanent.
-2. **Create a 90-day plan for every new hire.** The first 90 days should be: listen (week 1-2), shadow (week 3-4), contribute (week 5-8), own (week 9-12). Do not let new hires start changing things in week 1 — they don't understand the context.
-3. **Invest in team development.** The half-life of RevOps skills is 3-4 years. Budget 5-10% of total comp for certifications, conferences, and training.
-4. **Celebrate process wins, not just revenue wins.** RevOps' impact is indirect. If you only celebrate revenue growth, the team will feel invisible. Celebrate: "we reduced handoff time by 40%," "we improved data quality to 95%," "the team achieved 90% forecast accuracy."
-5. **Build your network.** RevOps is a small field. The relationships you build at one company will be your pipeline for future hires and your support system for tough problems. Join RevOps communities (RevOps COE, Pavilion, RevGenius, local meetups).
-
-**The future of RevOps careers:** As the field matures, expect to see:
-- More VP of RevOps roles reporting to the CEO (currently ~15% report to CEO)
-- RevOps as a feeder role to CRO (10-15% transition rate)
-- Greater specialization in Revenue Intelligence and Data Science
-- RevOps consulting firms growing as the function becomes more critical
-- Certification programs and university courses in Revenue Operations
-
-The best time to build a career in RevOps was 5 years ago. The second-best time is today.

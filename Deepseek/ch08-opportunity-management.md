@@ -445,41 +445,118 @@ RevOps designed and implemented stage exit criteria:
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+Opportunity management is the operational core of the revenue engine. If lead management answers "are we fishing in the right pond?", opportunity management answers "are we catching the fish we hook?"
+
+For the CRO or CEO, the critical questions are:
+
+**Can we trust the pipeline?** Most pipeline metrics are aspirational. Deals are inflated, stages are overstated, and categories are optimistic. The executive question is not "what is our pipeline coverage?" but "what is our verified pipeline coverage?" Verified means deals that have been reviewed by a manager, have documented exit criteria, and have recent activity. Everything else is noise.
+
+**Where do deals go to die?** Every company has a stage where deals stall or are lost. It might be after demo, after proposal, or during legal review. The executive should know exactly which stage is the bottleneck and what the conversion rate is through each stage transition. The stage with the largest drop in conversion rate is where the most leverage exists.
+
+**Are we forecasting or hoping?** A forecast is a prediction based on data and methodology. Hope is a target with no path. If the forecast methodology cannot be explained — "we take the commit deals, adjust for historical accuracy, add a percentage of upside, and here is why we trust that number" — it is not a forecast. The executive should demand methodological transparency.
+
+**How much pipeline do we really need?** Pipeline coverage targets (3x, 4x, 5x) are meaningless without stage weighting. A deal in stage 1 is not equivalent to a deal in stage 5. The executive should measure coverage by stage and ensure that each stage has enough volume to generate the required output at the next stage.
+
+A healthy opportunity management system produces a reliable forecast. A reliable forecast enables the company to manage the business proactively. Without it, every quarter is a surprise and every board meeting includes a moment of tension around the number.
+
+---
+
+### 7. RevOps View
+
+For the RevOps operator, opportunity management is a system of stage definitions, data quality rules, process automation, and governance rhythms.
+
+**Stage Framework Design**
+
+The stage framework should reflect how customers buy, not how the company wants to sell. Map the buyer's decision process and align stages to it. Each stage should answer: what does the customer need to decide or do before the deal advances?
+
+When designing stages:
+- Start with the buyer's key decision points
+- Define 4-8 stages (too few lacks granularity, too many creates burden)
+- Assign probability percentages based on historical conversion from that stage
+- Document clear, objective exit criteria
+- Design for the highest-volume segment (customize for others as needed)
+
+**System Configuration**
+
+| Component | Configuration |
+|-----------|---------------|
+| Stage picklist | Ordered values with probability mapping |
+| Exit criteria | Custom checkbox fields per stage, validation rules |
+| Stage history | Enabled on opportunity object |
+| Forecast categories | Picklist with conditional visibility rules |
+| Pipeline views | Saved views for each stakeholder group |
+| Automated alerts | Stage inactivity, missing fields, stage timeouts |
+| Manager verification | Approval step on Commit classification |
+| Stage movement restrictions | Validation rules preventing skipped stages |
+
+**Operating Rhythms**
+
+| Frequency | Activity | RevOps Deliverable |
+|-----------|----------|--------------------|
+| Daily | Fresh pipeline report to managers | Pipeline snapshot with aging, coverage, stage distribution |
+| Weekly | Pipeline review data pack | Stage-level conversion, top deals by amount, stale deal alerts |
+| Monthly | Forecast revision | Updated forecast with accuracy tracking, gap analysis |
+| Monthly | Pipeline cleanup campaign | Stale deal report, cleanup tracking dashboard |
+| Quarterly | Stage framework audit | Conversion rate analysis, stage duration trends, win/loss analysis |
+| Quarterly | Probability calibration | Actual vs. predicted win rate by stage, model refresh |
+
+**Common Pitfalls**
+
+- **Stage inflation** — Too many stages create too much data entry burden. Reps spend more time updating CRM than selling. Keep stages minimal but sufficient.
+- **Exit criteria as checkbox compliance** — Reps check the boxes without doing the work. Mitigation: require evidence (uploaded documents, call notes, email thread) not just checkboxes.
+- **Over-rotation on hygiene** — Cleanup campaigns that consume too much selling time. Limit cleanup to 2 hours per month and automate what can be automated.
+- **Ignoring the competitive landscape** — Opportunity fields for competitor tracking are rarely used. Make competitor fields mandatory at stage 3+ to ensure data exists for win/loss analysis.
+- **Forecast as performance review** — When forecast accuracy is tied to compensation, reps game the system. Separate the operational forecast (what will close) from the performance conversation (what should close).
+
+**Win/Loss Analysis Foundation**
+
+The opportunity data model must support win/loss analysis. Every closed opportunity should capture:
+- Loss reason (structured picklist: Price, Product, Competitor, Relationship, Timing, No Decision)
+- Competitor (if lost to a specific competitor)
+- Deal quality score (retrospective: was this a good-fit opportunity?)
+- Deal value (at standard price vs. at negotiated price)
+
+Win/loss analysis is only as good as the data captured during the opportunity lifecycle. RevOps must design the data entry process so that it happens naturally, not as an afterthought on lost deals.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A deal has been in the "Negotiation" stage for 60 days with no change in amount, no new contacts added, and a close date that has slipped three times. What pipeline hygiene issue does this suggest?
-   a) Amount inflation
-   b) Ghost deal
-   c) Stage regression
-   d) Stale deal — needs verification
+   - a) Amount inflation
+   - b) Ghost deal
+   - c) Stage regression
+   - d) Stale deal — needs verification
 
 2. A sales rep forecasts a $500K deal as "Commit" for this quarter. The deal is in "Proposal" stage with a 50% probability. Historical data shows that only 40% of Proposal-stage deals close, and the manager knows this rep has a pattern of 15% over-optimism. What should the adjusted forecast value be?
-   a) $200K
-   b) $170K
-   c) $250K
-   d) $500K
+   - a) $200K
+   - b) $170K
+   - c) $250K
+   - d) $500K
 
 3. A company defines exit criteria for the "Demo" stage as "technical validation completed with champion sign-off." Who should verify this criterion before the deal progresses?
-   a) The AE alone
-   b) The sales engineer who ran the demo
-   c) The deal desk or RevOps (independent verification)
-   d) The customer's procurement team
+   - a) The AE alone
+   - b) The sales engineer who ran the demo
+   - c) The deal desk or RevOps (independent verification)
+   - d) The customer's procurement team
 
 4. A company runs a weekly pipeline call where each rep's top 3 deals are reviewed by the manager. Which level of deal review does this represent?
-   a) Executive review
-   b) Forecast call
-   c) Weekly 1:1
-   d) Quarterly business review
+   - a) Executive review
+   - b) Forecast call
+   - c) Weekly 1:1
+   - d) Quarterly business review
 
 5. An analysis of stage history shows that 22% of deals that reach "Negotiation" regress back to "Proposal." The cure rate (deals that eventually close after regression) is only 30%. What action should RevOps take?
-   a) Eliminate the Negotiation stage
-   b) Investigate whether exit criteria for Proposal stage are weak
-   c) Increase the probability for both stages
-   d) Require manager approval for all stage progression
+   - a) Eliminate the Negotiation stage
+   - b) Investigate whether exit criteria for Proposal stage are weak
+   - c) Increase the probability for both stages
+   - d) Require manager approval for all stage progression
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 8.1: Design Stage Definitions
 
@@ -543,78 +620,3 @@ A company has 400 active opportunities, but the RevOps team suspects that 25-30%
 5. Metrics to track cleanup effectiveness over time
 
 ---
-
-### 7. Executive View
-
-Opportunity management is the operational core of the revenue engine. If lead management answers "are we fishing in the right pond?", opportunity management answers "are we catching the fish we hook?"
-
-For the CRO or CEO, the critical questions are:
-
-**Can we trust the pipeline?** Most pipeline metrics are aspirational. Deals are inflated, stages are overstated, and categories are optimistic. The executive question is not "what is our pipeline coverage?" but "what is our verified pipeline coverage?" Verified means deals that have been reviewed by a manager, have documented exit criteria, and have recent activity. Everything else is noise.
-
-**Where do deals go to die?** Every company has a stage where deals stall or are lost. It might be after demo, after proposal, or during legal review. The executive should know exactly which stage is the bottleneck and what the conversion rate is through each stage transition. The stage with the largest drop in conversion rate is where the most leverage exists.
-
-**Are we forecasting or hoping?** A forecast is a prediction based on data and methodology. Hope is a target with no path. If the forecast methodology cannot be explained — "we take the commit deals, adjust for historical accuracy, add a percentage of upside, and here is why we trust that number" — it is not a forecast. The executive should demand methodological transparency.
-
-**How much pipeline do we really need?** Pipeline coverage targets (3x, 4x, 5x) are meaningless without stage weighting. A deal in stage 1 is not equivalent to a deal in stage 5. The executive should measure coverage by stage and ensure that each stage has enough volume to generate the required output at the next stage.
-
-A healthy opportunity management system produces a reliable forecast. A reliable forecast enables the company to manage the business proactively. Without it, every quarter is a surprise and every board meeting includes a moment of tension around the number.
-
----
-
-### 8. RevOps View
-
-For the RevOps operator, opportunity management is a system of stage definitions, data quality rules, process automation, and governance rhythms.
-
-**Stage Framework Design**
-
-The stage framework should reflect how customers buy, not how the company wants to sell. Map the buyer's decision process and align stages to it. Each stage should answer: what does the customer need to decide or do before the deal advances?
-
-When designing stages:
-- Start with the buyer's key decision points
-- Define 4-8 stages (too few lacks granularity, too many creates burden)
-- Assign probability percentages based on historical conversion from that stage
-- Document clear, objective exit criteria
-- Design for the highest-volume segment (customize for others as needed)
-
-**System Configuration**
-
-| Component | Configuration |
-|-----------|---------------|
-| Stage picklist | Ordered values with probability mapping |
-| Exit criteria | Custom checkbox fields per stage, validation rules |
-| Stage history | Enabled on opportunity object |
-| Forecast categories | Picklist with conditional visibility rules |
-| Pipeline views | Saved views for each stakeholder group |
-| Automated alerts | Stage inactivity, missing fields, stage timeouts |
-| Manager verification | Approval step on Commit classification |
-| Stage movement restrictions | Validation rules preventing skipped stages |
-
-**Operating Rhythms**
-
-| Frequency | Activity | RevOps Deliverable |
-|-----------|----------|--------------------|
-| Daily | Fresh pipeline report to managers | Pipeline snapshot with aging, coverage, stage distribution |
-| Weekly | Pipeline review data pack | Stage-level conversion, top deals by amount, stale deal alerts |
-| Monthly | Forecast revision | Updated forecast with accuracy tracking, gap analysis |
-| Monthly | Pipeline cleanup campaign | Stale deal report, cleanup tracking dashboard |
-| Quarterly | Stage framework audit | Conversion rate analysis, stage duration trends, win/loss analysis |
-| Quarterly | Probability calibration | Actual vs. predicted win rate by stage, model refresh |
-
-**Common Pitfalls**
-
-- **Stage inflation** — Too many stages create too much data entry burden. Reps spend more time updating CRM than selling. Keep stages minimal but sufficient.
-- **Exit criteria as checkbox compliance** — Reps check the boxes without doing the work. Mitigation: require evidence (uploaded documents, call notes, email thread) not just checkboxes.
-- **Over-rotation on hygiene** — Cleanup campaigns that consume too much selling time. Limit cleanup to 2 hours per month and automate what can be automated.
-- **Ignoring the competitive landscape** — Opportunity fields for competitor tracking are rarely used. Make competitor fields mandatory at stage 3+ to ensure data exists for win/loss analysis.
-- **Forecast as performance review** — When forecast accuracy is tied to compensation, reps game the system. Separate the operational forecast (what will close) from the performance conversation (what should close).
-
-**Win/Loss Analysis Foundation**
-
-The opportunity data model must support win/loss analysis. Every closed opportunity should capture:
-- Loss reason (structured picklist: Price, Product, Competitor, Relationship, Timing, No Decision)
-- Competitor (if lost to a specific competitor)
-- Deal quality score (retrospective: was this a good-fit opportunity?)
-- Deal value (at standard price vs. at negotiated price)
-
-Win/loss analysis is only as good as the data captured during the opportunity lifecycle. RevOps must design the data entry process so that it happens naturally, not as an afterthought on lost deals.

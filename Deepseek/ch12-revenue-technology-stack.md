@@ -412,85 +412,7 @@ Implemented a Technology Review Board with governance processes:
 
 ---
 
-### 6. Assessment
-
-#### 6.1 Knowledge Check
-
-1. A company has Salesforce as its CRM, HubSpot for marketing, Outreach for sales engagement, Gainsight for CS, Snowflake for analytics, and Tableau for BI. According to the three-system model, what role does Snowflake serve?
-   a) System of record
-   b) System of engagement
-   c) System of intelligence
-   d) System of automation
-
-2. A marketing team is using Salesforce to track campaign performance by creating Campaign objects with manual email uploads. The MAP (HubSpot) is only used for sending emails. What architecture problem does this create?
-   a) Too many systems
-   b) CRM is being used as an engagement system, risking data integrity
-   c) HubSpot is underlicensed
-   d) Campaigns should not be tracked at all
-
-3. A company scores a new RevTech investment across 6 criteria. The best-fit vendor scores 85/100 on functionality but 40/100 on integration capability. The second vendor scores 70 on functionality and 80 on integration. Which vendor should be selected?
-   a) The highest functionality score, always
-   b) The second vendor — integration capability is the second-most-weighted criterion at 20%
-   c) Neither — start the evaluation over
-   d) Both — run a parallel pilot
-
-4. A company needs customer health scores from Gainsight to appear in Salesforce opportunity records, and Salesforce closed-won data to trigger a Gainsight onboarding sequence. What integration pattern supports this bidirectional flow?
-   a) ETL only (Gainsight → Salesforce)
-   b) Reverse ETL only (Salesforce → Gainsight)
-   c) Both ETL and reverse ETL with a shared data warehouse as the integration layer
-   d) Manual CSV exports
-
-5. A company has 12 revenue tools with an average of 2 point-to-point integrations each. Total monthly RevTech spend is $45K across 50 revenue team members. What is the spend per employee?
-   a) $450
-   b) $900
-   c) $3,750
-   d) $22,500
-
-#### 6.2 Hands-On Exercises
-
-**Exercise 12.1 — Design a Target Stack**
-
-A Series B SaaS company with $10M ARR and 40 revenue team members is currently using:
-- Google Sheets for pipeline tracking
-- Mailchimp for email marketing
-- No formal CS tool (CSMs use Google Docs)
-- QuickBooks for invoicing
-- Mixpanel for product analytics
-
-Design a target RevTech stack for their growth to $50M ARR. Specify:
-1. The systems you would implement (and in what order)
-2. The system of record selection criteria
-3. The integration architecture
-4. The implementation sequence (what gets built first, second, third)
-
-**Exercise 12.2 — Architecture Audit**
-
-You are joining a company that has the following stack: Salesforce CRM, HubSpot Marketing Hub, Outreach, Gong, Gainsight, Snowflake, Tableau, Salesforce CPQ, and 4 custom internal tools.
-
-Audit this stack against the Three-System Model. For each system:
-1. Identify whether it is a system of record, engagement, or intelligence
-2. Identify whether there are any boundary violations (a system acting outside its role)
-3. Recommend one architecture improvement
-
-**Exercise 12.3 — TCO Calculation**
-
-You are evaluating two sales engagement platforms:
-- Platform A: $100/seat/month, 50 seats, implementation $20K, requires a dedicated integration engineer ($120K/year)
-- Platform B: $150/seat/month, 50 seats, implementation $5K, has native CRM integration
-
-Calculate the 3-year TCO for each. At what headcount does Platform A become cheaper? What non-financial factors should influence the decision?
-
-**Exercise 12.4 — Governance Policy Draft**
-
-Write a one-page Technology Review Board charter that defines:
-1. Who sits on the TRB
-2. What triggers a TRB review
-3. The evaluation criteria (at least 5 weighted criteria)
-4. The approval process (who has final say at each cost tier)
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 > "I don't care how many tools we have. I care that the data in every tool is the same data."
 
@@ -517,7 +439,7 @@ The CEO and CRO view the RevTech stack through a single lens: **data consistency
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 The RevOps team lives in the RevTech stack. Every day involves triaging integration failures, configuring new tools, training users, and managing vendor relationships. The operator's perspective is focused on reliability and efficiency.
 
@@ -568,3 +490,83 @@ Every system in the stack must have:
 
 **The two-pizza rule for RevTech:**
 If the stack requires more than two pizzas to feed the team that maintains it, the stack is too big. A 2-person RevOps team should manage at most 5-6 core systems. Every additional system requires dedicated maintenance capacity.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
+
+1. A company has Salesforce as its CRM, HubSpot for marketing, Outreach for sales engagement, Gainsight for CS, Snowflake for analytics, and Tableau for BI. According to the three-system model, what role does Snowflake serve?
+   - a) System of record
+   - b) System of engagement
+   - c) System of intelligence
+   - d) System of automation
+
+2. A marketing team is using Salesforce to track campaign performance by creating Campaign objects with manual email uploads. The MAP (HubSpot) is only used for sending emails. What architecture problem does this create?
+   - a) Too many systems
+   - b) CRM is being used as an engagement system, risking data integrity
+   - c) HubSpot is underlicensed
+   - d) Campaigns should not be tracked at all
+
+3. A company scores a new RevTech investment across 6 criteria. The best-fit vendor scores 85/100 on functionality but 40/100 on integration capability. The second vendor scores 70 on functionality and 80 on integration. Which vendor should be selected?
+   - a) The highest functionality score, always
+   - b) The second vendor — integration capability is the second-most-weighted criterion at 20%
+   - c) Neither — start the evaluation over
+   - d) Both — run a parallel pilot
+
+4. A company needs customer health scores from Gainsight to appear in Salesforce opportunity records, and Salesforce closed-won data to trigger a Gainsight onboarding sequence. What integration pattern supports this bidirectional flow?
+   - a) ETL only (Gainsight → Salesforce)
+   - b) Reverse ETL only (Salesforce → Gainsight)
+   - c) Both ETL and reverse ETL with a shared data warehouse as the integration layer
+   - d) Manual CSV exports
+
+5. A company has 12 revenue tools with an average of 2 point-to-point integrations each. Total monthly RevTech spend is $45K across 50 revenue team members. What is the spend per employee?
+   - a) $450
+   - b) $900
+   - c) $3,750
+   - d) $22,500
+
+#### 8.2 Hands-On Exercises
+
+**Exercise 12.1 — Design a Target Stack**
+
+A Series B SaaS company with $10M ARR and 40 revenue team members is currently using:
+- Google Sheets for pipeline tracking
+- Mailchimp for email marketing
+- No formal CS tool (CSMs use Google Docs)
+- QuickBooks for invoicing
+- Mixpanel for product analytics
+
+Design a target RevTech stack for their growth to $50M ARR. Specify:
+1. The systems you would implement (and in what order)
+2. The system of record selection criteria
+3. The integration architecture
+4. The implementation sequence (what gets built first, second, third)
+
+**Exercise 12.2 — Architecture Audit**
+
+You are joining a company that has the following stack: Salesforce CRM, HubSpot Marketing Hub, Outreach, Gong, Gainsight, Snowflake, Tableau, Salesforce CPQ, and 4 custom internal tools.
+
+Audit this stack against the Three-System Model. For each system:
+1. Identify whether it is a system of record, engagement, or intelligence
+2. Identify whether there are any boundary violations (a system acting outside its role)
+3. Recommend one architecture improvement
+
+**Exercise 12.3 — TCO Calculation**
+
+You are evaluating two sales engagement platforms:
+- Platform A: $100/seat/month, 50 seats, implementation $20K, requires a dedicated integration engineer ($120K/year)
+- Platform B: $150/seat/month, 50 seats, implementation $5K, has native CRM integration
+
+Calculate the 3-year TCO for each. At what headcount does Platform A become cheaper? What non-financial factors should influence the decision?
+
+**Exercise 12.4 — Governance Policy Draft**
+
+Write a one-page Technology Review Board charter that defines:
+1. Who sits on the TRB
+2. What triggers a TRB review
+3. The evaluation criteria (at least 5 weighted criteria)
+4. The approval process (who has final say at each cost tier)
+
+---

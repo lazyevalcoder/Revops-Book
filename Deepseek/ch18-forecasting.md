@@ -281,41 +281,115 @@ These deals stayed in commit until the final week, then either slipped or were l
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+#### The Forecast Call
+
+The forecast call is the highest-stakes recurring meeting in the revenue organization. It is where commitments are made and accountability is assigned. An effective forecast call follows a consistent structure:
+
+1. **Topline review (5 minutes).** Current forecast vs. target, with trend over the quarter. The CRO sees the headline number immediately.
+
+2. **Segment/territory deep-dive (5 minutes per territory).** Each manager presents their commit number, the top 3 deals supporting it, and the biggest risk. The CRO challenges: "What happens if deal X slips? What is the backup?"
+
+3. **Gap analysis (10 minutes).** If the total commit is below target, the discussion shifts to what can be done: acceleration plays, discount authority, executive involvement, or pipeline generation.
+
+4. **Resource decisions (10 minutes).** Based on the forecast, what resources need to be shifted? Should SDRs focus on pipeline generation for a specific territory? Should CS be pulled into late-stage expansion deals?
+
+The CRO's primary job in the forecast call is to separate hope from evidence. A deal should not be in commit because the rep "feels good about it." It should be in commit because there is evidence: a signed proposal, a verbal commitment, a procurement timeline.
+
+#### Forecast as a Board-Level Metric
+
+The board reviews revenue forecasts in the context of guidance. For public companies, a forecast miss that causes a guidance revision can move the stock by 10-20%. For private companies, it can trigger financing covenants or valuation adjustments.
+
+The CEO and CFO need to understand:
+- **Forecast confidence interval.** Not just the point forecast, but the range. "We are 80% confident revenue will be between $48M and $52M."
+- **Key assumptions.** What are the top 3 assumptions driving the forecast? A change in any one of them changes the number.
+- **Pipeline health.** Is the forecast supported by visible pipeline, or does it depend on deals being created and closed within the quarter? The latter is higher risk.
+- **Historical accuracy.** What has the forecast accuracy been for the last 4 quarters? If the process has been consistently over-optimistic, a discount factor should be applied.
+
+---
+
+### 7. RevOps View
+
+#### Building and Maintaining the Forecasting System
+
+The RevOps team owns the forecasting infrastructure. This includes:
+
+**Pipeline Data Quality.** The forecast is only as good as the pipeline data feeding it. Chapter 17's pipeline hygiene metrics directly determine forecast reliability. If 20% of pipeline is stale or duplicate, the forecast will be wrong.
+
+**Model Development and Maintenance.** For organizations using statistical or ML forecasting, the RevOps team (or the data team embedded within RevOps) maintains the models: feature engineering, training cadence, validation, and monitoring for drift.
+
+**Forecast Capture Process.** The weekly forecast snapshot must be automated. Every week, the CRM should capture the state of every opportunity's forecast category, probability, expected close date, and value. This creates the historical data needed for model training and accuracy analysis.
+
+**Forecast Call Enablement.** The RevOps team prepares the forecast call deck: territory summaries, deal lists, risk flags, and the comparison to the previous week's forecast. They also track action items from the call.
+
+**Post-Quarter Analysis.** After each quarter, RevOps produces a forecast accuracy analysis: accuracy by rep, by territory, by stage, by deal size. The analysis feeds into process improvements, model retraining, and coaching priorities.
+
+#### Common Forecasting Pitfalls
+
+**Anchoring on the First Forecast.** The initial forecast of the quarter carries disproportionate weight. Subsequent data should update it, but teams often anchor on the starting number and adjust too slowly. The solution is to track the forecast as a time series and flag when it is not changing in response to new information.
+
+**Confusing Commit with Target.** If the commit number is always the same as the target, the process is not working. A healthy commit process allows the number to be below target, which triggers appropriate management action. If commit always equals target, reps are committing to numbers they cannot deliver.
+
+**Over-Reliance on Late-Quarter Heroics.** If the forecast depends on 50% of the quarter's revenue closing in the last two weeks, the risk is extreme. RevOps should flag any forecast where the expected close concentration in the final weeks exceeds historical patterns.
+
+**Ignoring the Forecast of Pipeline Not Yet Created.** The most dangerous blind spot in forecasting is revenue from deals that have not yet been identified. A rep with $500K in commit but a $1M quota has a $500K gap. The forecast should explicitly estimate how much of that gap will be filled by new pipeline created and closed within the quarter. This is called the "birth-to-close" estimate and is typically the least accurate component of the forecast.
+
+**One-Size-Fits-All Accuracy Targets.** A 90% forecast accuracy target may be achievable for a transactional SaaS business with a 30-day sales cycle and may be impossible for an enterprise business with a 9-month cycle and $1M+ ACV. Accuracy targets must reflect the inherent predictability of the business model.
+
+#### The Maturity Progression of Forecasting
+
+Revenue forecasting capability typically evolves through stages:
+
+**Stage 1 — Gut Feel.** The CEO asks each VP for their number. There is no structured process, no historical data, and no accountability. Accuracy is poor and unpredictable.
+
+**Stage 2 — Rep Judgment.** Reps classify deals into categories weekly. The process exists but is manual. Accuracy depends entirely on the quality of rep judgment. Most companies are here.
+
+**Stage 3 — Stage-Weighted.** The CRM provides a stage-weighted pipeline forecast. Accuracy improves but the model does not learn. The organization discovers the limits of simple stage probabilities.
+
+**Stage 4 — Hybrid with Historical Data.** A statistical model provides baseline probabilities, rep judgment provides overrides. Accuracy improves significantly. The organization has a data warehouse and a BI team supporting the forecasting process.
+
+**Stage 5 — Machine Learning with Continuous Learning.** An ML model trains on deal-level data, incorporates external signals, and adapts to changing conditions. The forecasting process is largely automated. Few organizations reach this stage — it requires significant data infrastructure and data science investment.
+
+Each stage requires more data, more process discipline, and more analytical capability than the one before. Organizations should target the stage appropriate to their complexity and resources, not the highest possible stage.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A rep has a $2M commit number for the quarter. At quarterly close, the actual closed revenue is $1.6M, and $200K of commit deals slipped to next quarter. What is this rep's commit accuracy?
-   a) 70%
-   b) 80%
-   c) 90%
-   d) 100%
+   - a) 70%
+   - b) 80%
+   - c) 90%
+   - d) 100%
 
 2. A company's forecast consistently overestimates revenue by 8-12% quarter after quarter. Reps claim deals are "75% likely" but the historical close rate for deals at that stage is 40%. What is the likely root cause?
-   a) The company has good pipeline hygiene
-   b) Reps are systematically over-optimistic and the forecast lacks calibration
-   c) The sales cycle is too short
-   d) Marketing needs to generate more leads
+   - a) The company has good pipeline hygiene
+   - b) Reps are systematically over-optimistic and the forecast lacks calibration
+   - c) The sales cycle is too short
+   - d) Marketing needs to generate more leads
 
 3. A company uses a hybrid forecast: a statistical model predicts $4.2M, reps collectively commit $5.0M. The final result is $4.5M. The model's MAPE is 7% and reps' MAPE is 11%. What should the company do next quarter?
-   a) Trust only the model
-   b) Trust only the reps
-   c) Use a weighted blend that gives more weight to the model since it is more accurate
-   d) Abandon forecasting entirely
+   - a) Trust only the model
+   - b) Trust only the reps
+   - c) Use a weighted blend that gives more weight to the model since it is more accurate
+   - d) Abandon forecasting entirely
 
 4. A late-stage deal ($500K, Negotiation stage) has been in Negotiation for 90 days with no new activity for 3 weeks. The rep still lists it as Commit. What should the manager do in the commit call?
-   a) Accept it — the rep knows the deal best
-   b) Challenge the commit — require evidence of next steps and a firm timeline
-   c) Move it to Pipeline automatically
-   d) Remove it from the forecast
+   - a) Accept it — the rep knows the deal best
+   - b) Challenge the commit — require evidence of next steps and a firm timeline
+   - c) Move it to Pipeline automatically
+   - d) Remove it from the forecast
 
 5. A company with 18-month average sales cycles and $100M ARR is considering ML-based forecasting. The data team has 12 quarters of clean historical data with 8,000 closed deals. Should they proceed with ML?
-   a) No — 8K deals is below the typical threshold of 10K+ and the sales cycle is long
-   b) Yes — any amount of data is sufficient
-   c) No — ML cannot forecast revenue
-   d) Yes — 8K deals and 12 quarters is enough for a simple model
+   - a) No — 8K deals is below the typical threshold of 10K+ and the sales cycle is long
+   - b) Yes — any amount of data is sufficient
+   - c) No — ML cannot forecast revenue
+   - d) Yes — 8K deals and 12 quarters is enough for a simple model
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 1: Forecast Accuracy Calculation
 
@@ -427,75 +501,3 @@ Combines statistical or ML model output with rep judgment. The most common appro
 | Hybrid | Pipeline + model + rep input | Highest | Medium-High | Most B2B organizations |
 
 ---
-
-### 7. Executive View
-
-#### The Forecast Call
-
-The forecast call is the highest-stakes recurring meeting in the revenue organization. It is where commitments are made and accountability is assigned. An effective forecast call follows a consistent structure:
-
-1. **Topline review (5 minutes).** Current forecast vs. target, with trend over the quarter. The CRO sees the headline number immediately.
-
-2. **Segment/territory deep-dive (5 minutes per territory).** Each manager presents their commit number, the top 3 deals supporting it, and the biggest risk. The CRO challenges: "What happens if deal X slips? What is the backup?"
-
-3. **Gap analysis (10 minutes).** If the total commit is below target, the discussion shifts to what can be done: acceleration plays, discount authority, executive involvement, or pipeline generation.
-
-4. **Resource decisions (10 minutes).** Based on the forecast, what resources need to be shifted? Should SDRs focus on pipeline generation for a specific territory? Should CS be pulled into late-stage expansion deals?
-
-The CRO's primary job in the forecast call is to separate hope from evidence. A deal should not be in commit because the rep "feels good about it." It should be in commit because there is evidence: a signed proposal, a verbal commitment, a procurement timeline.
-
-#### Forecast as a Board-Level Metric
-
-The board reviews revenue forecasts in the context of guidance. For public companies, a forecast miss that causes a guidance revision can move the stock by 10-20%. For private companies, it can trigger financing covenants or valuation adjustments.
-
-The CEO and CFO need to understand:
-- **Forecast confidence interval.** Not just the point forecast, but the range. "We are 80% confident revenue will be between $48M and $52M."
-- **Key assumptions.** What are the top 3 assumptions driving the forecast? A change in any one of them changes the number.
-- **Pipeline health.** Is the forecast supported by visible pipeline, or does it depend on deals being created and closed within the quarter? The latter is higher risk.
-- **Historical accuracy.** What has the forecast accuracy been for the last 4 quarters? If the process has been consistently over-optimistic, a discount factor should be applied.
-
----
-
-### 8. RevOps View
-
-#### Building and Maintaining the Forecasting System
-
-The RevOps team owns the forecasting infrastructure. This includes:
-
-**Pipeline Data Quality.** The forecast is only as good as the pipeline data feeding it. Chapter 17's pipeline hygiene metrics directly determine forecast reliability. If 20% of pipeline is stale or duplicate, the forecast will be wrong.
-
-**Model Development and Maintenance.** For organizations using statistical or ML forecasting, the RevOps team (or the data team embedded within RevOps) maintains the models: feature engineering, training cadence, validation, and monitoring for drift.
-
-**Forecast Capture Process.** The weekly forecast snapshot must be automated. Every week, the CRM should capture the state of every opportunity's forecast category, probability, expected close date, and value. This creates the historical data needed for model training and accuracy analysis.
-
-**Forecast Call Enablement.** The RevOps team prepares the forecast call deck: territory summaries, deal lists, risk flags, and the comparison to the previous week's forecast. They also track action items from the call.
-
-**Post-Quarter Analysis.** After each quarter, RevOps produces a forecast accuracy analysis: accuracy by rep, by territory, by stage, by deal size. The analysis feeds into process improvements, model retraining, and coaching priorities.
-
-#### Common Forecasting Pitfalls
-
-**Anchoring on the First Forecast.** The initial forecast of the quarter carries disproportionate weight. Subsequent data should update it, but teams often anchor on the starting number and adjust too slowly. The solution is to track the forecast as a time series and flag when it is not changing in response to new information.
-
-**Confusing Commit with Target.** If the commit number is always the same as the target, the process is not working. A healthy commit process allows the number to be below target, which triggers appropriate management action. If commit always equals target, reps are committing to numbers they cannot deliver.
-
-**Over-Reliance on Late-Quarter Heroics.** If the forecast depends on 50% of the quarter's revenue closing in the last two weeks, the risk is extreme. RevOps should flag any forecast where the expected close concentration in the final weeks exceeds historical patterns.
-
-**Ignoring the Forecast of Pipeline Not Yet Created.** The most dangerous blind spot in forecasting is revenue from deals that have not yet been identified. A rep with $500K in commit but a $1M quota has a $500K gap. The forecast should explicitly estimate how much of that gap will be filled by new pipeline created and closed within the quarter. This is called the "birth-to-close" estimate and is typically the least accurate component of the forecast.
-
-**One-Size-Fits-All Accuracy Targets.** A 90% forecast accuracy target may be achievable for a transactional SaaS business with a 30-day sales cycle and may be impossible for an enterprise business with a 9-month cycle and $1M+ ACV. Accuracy targets must reflect the inherent predictability of the business model.
-
-#### The Maturity Progression of Forecasting
-
-Revenue forecasting capability typically evolves through stages:
-
-**Stage 1 — Gut Feel.** The CEO asks each VP for their number. There is no structured process, no historical data, and no accountability. Accuracy is poor and unpredictable.
-
-**Stage 2 — Rep Judgment.** Reps classify deals into categories weekly. The process exists but is manual. Accuracy depends entirely on the quality of rep judgment. Most companies are here.
-
-**Stage 3 — Stage-Weighted.** The CRM provides a stage-weighted pipeline forecast. Accuracy improves but the model does not learn. The organization discovers the limits of simple stage probabilities.
-
-**Stage 4 — Hybrid with Historical Data.** A statistical model provides baseline probabilities, rep judgment provides overrides. Accuracy improves significantly. The organization has a data warehouse and a BI team supporting the forecasting process.
-
-**Stage 5 — Machine Learning with Continuous Learning.** An ML model trains on deal-level data, incorporates external signals, and adapts to changing conditions. The forecasting process is largely automated. Few organizations reach this stage — it requires significant data infrastructure and data science investment.
-
-Each stage requires more data, more process discipline, and more analytical capability than the one before. Organizations should target the stage appropriate to their complexity and resources, not the highest possible stage.

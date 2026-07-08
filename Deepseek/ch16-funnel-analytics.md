@@ -231,41 +231,96 @@ Cohort analysis (Chapter 3) is essential for funnel analytics because it normali
 
 ---
 
-### 6. Assessment
+### 6. Executive View
 
-#### 6.1 Knowledge Check
+#### Funnel Health Summary
+
+An executive needs a single-page funnel health summary with three sections:
+
+**Top-Line Funnel.** A stacked bar showing volume at each stage this month versus last month versus last year, with conversion rates annotated. The executive should immediately see whether the funnel is growing, shrinking, or changing shape.
+
+**Bottleneck Warning.** A traffic-light indicator for each stage showing whether the bottleneck index is green (≤1.2), yellow (1.2-2.0), or red (>2.0). Any red stage should have a one-line explanation and a link to the detailed analysis.
+
+**Cohort Trend.** A sparkline for the trailing 12 cohorts showing the cumulative conversion rate at 30, 60, and 90 days. A downward-trending sparkline is the earliest warning that funnel performance is deteriorating.
+
+#### Funnel as a Strategic Lever
+
+The funnel reveals where to invest. If top-of-funnel volume is strong but middle-stage conversion is weak, the solution is not more marketing spend — it is better qualification, better demos, or better product positioning. If top-of-funnel is weak, no amount of sales optimization will fill the pipeline.
+
+Executives often default to "generate more leads" as the answer to revenue shortfalls. Funnel analytics provides the data to choose the right intervention: fix the bottleneck, accelerate the velocity, or increase the volume. The right answer depends on where the funnel is constrained.
+
+---
+
+### 7. RevOps View
+
+#### Funnel Infrastructure Requirements
+
+Funnel analytics is data-intensive. It requires:
+- **Timestamped stage transitions** for every entity. Without exit timestamps, velocity calculations are impossible.
+- **Unique entity identifiers** that persist across systems. A lead becomes a contact becomes an account — all must be traceable through a single ID. Chapter 11's CRM fundamentals and Chapter 13's data management processes directly enable this.
+- **Attribution mapping** to connect each entity to its original source. Without source attribution, funnel analysis by channel is impossible.
+- **Historical snapshots** of stage definitions. When the company redefines MQL, the funnel analytics system must apply the correct definition to each cohort.
+
+#### Common Funnel Analytics Pitfalls
+
+**Inconsistent Stage Definitions.** Each department defines stages differently. Marketing's "qualified lead" is not sales's "qualified lead." Without cross-functional stage definitions (Chapter 7 lead scoring, Chapter 8 opportunity stages), funnel analytics produces misleading results.
+
+**Lookback Window Bias.** Shorter lookback windows show higher conversion rates because slower-converting entities are excluded. Always specify the lookback window when reporting funnel conversion rates. A "90-day conversion rate" is different from a "180-day conversion rate."
+
+**Entity Merging Without History.** When two leads merge (Chapter 13 dedup), the merged entity's stage history should preserve both paths. A common mistake is keeping only one path, which erases conversion data.
+
+**Ignoring Time-Based Seasonality.** Funnel metrics vary by month, quarter, and year-end. December may have lower top-of-funnel volume (holidays) but higher conversion rates (year-end budget flush). Compare periods not just month-over-month but month-over-same-month-last-year.
+
+**Survivorship Bias in Velocity.** When calculating average time-in-stage, entities still in the stage are excluded, making the average appear shorter than reality. Use median time-in-stage instead of mean, and always note the censoring (entities still in the stage who have not yet converted or dropped).
+
+#### Automated Funnel Monitoring
+
+A mature RevOps team builds automated funnel monitoring. Key alerts:
+- Stage conversion rate drops more than 20% week-over-week
+- Stage volume drops below a threshold (indicates data pipeline failure, not a real funnel change)
+- Handoff delay exceeds SLA (Chapter 4)
+- Cohort conversion curve flattens below the expected asymptote after the typical conversion window
+- Anomalous surge in a single stage (indicates misclassification or bot traffic)
+
+These alerts should route to the responsible team's communication channel with a link to the relevant dashboard and a suggested initial investigation step.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
 
 1. A funnel has 10,000 visitors entering at the top, 3,000 becoming MQLs, 1,200 becoming SQLs, and 300 closing as won. What is the overall conversion rate from visitor to closed-won?
-   a) 1.5%
-   b) 3.0%
-   c) 10.0%
-   d) 30.0%
+   - a) 1.5%
+   - b) 3.0%
+   - c) 10.0%
+   - d) 30.0%
 
 2. A company's Qualification stage has a 40% conversion rate and 25 days average duration. The benchmark is 55% and 10 days. Which metric is the stronger indicator of a bottleneck?
-   a) Conversion rate alone — it is further from benchmark
-   b) Stage duration — 25 days vs. 10 days benchmark suggests deals are stuck
-   c) Both — low conversion and long duration together confirm a bottleneck
-   d) Neither — only overall funnel conversion matters
+   - a) Conversion rate alone — it is further from benchmark
+   - b) Stage duration — 25 days vs. 10 days benchmark suggests deals are stuck
+   - c) Both — low conversion and long duration together confirm a bottleneck
+   - d) Neither — only overall funnel conversion matters
 
 3. A cohort of leads from January converts at 4.5% to won by March, while a February cohort converts at 5.2% by April. What conclusion can be drawn?
-   a) The February cohort is higher quality
-   b) A definitive comparison requires equal observation windows for both cohorts
-   c) January is a slower month
-   d) Conversion rates should not be compared across cohorts
+   - a) The February cohort is higher quality
+   - b) A definitive comparison requires equal observation windows for both cohorts
+   - c) January is a slower month
+   - d) Conversion rates should not be compared across cohorts
 
 4. A company introduces a new lead qualification step and sees the MQL-to-SQL conversion rate drop from 35% to 22%. The SDR team claims the new step is hurting conversion. What should RevOps do?
-   a) Remove the new step immediately
-   b) Check whether the new step is filtering out genuinely unqualified leads (improving downstream conversion) or blocking good leads
-   c) Blame the SDR team for poor execution
-   d) Increase the MQL threshold to compensate
+   - a) Remove the new step immediately
+   - b) Check whether the new step is filtering out genuinely unqualified leads (improving downstream conversion) or blocking good leads
+   - c) Blame the SDR team for poor execution
+   - d) Increase the MQL threshold to compensate
 
 5. A funnel analysis shows that 60% of drop-off happens between Evaluation and Commitment, and the average time in Evaluation is 45 days vs. 20 days benchmark. What is the likely root cause?
-   a) Pricing is too high
-   b) The product is too complex
-   c) The evaluation process lacks clear exit criteria or a forcing mechanism
-   d) Marketing is generating the wrong type of leads
+   - a) Pricing is too high
+   - b) The product is too complex
+   - c) The evaluation process lacks clear exit criteria or a forcing mechanism
+   - d) Marketing is generating the wrong type of leads
 
-#### 6.2 Hands-On Exercises
+#### 8.2 Hands-On Exercises
 
 #### Exercise 16.1: Funnel Bottleneck Identification
 
@@ -312,56 +367,3 @@ Design a funnel model that:
 4. Prevents double-counting of entities that interact with both products.
 
 ---
-
-### 7. Executive View
-
-#### Funnel Health Summary
-
-An executive needs a single-page funnel health summary with three sections:
-
-**Top-Line Funnel.** A stacked bar showing volume at each stage this month versus last month versus last year, with conversion rates annotated. The executive should immediately see whether the funnel is growing, shrinking, or changing shape.
-
-**Bottleneck Warning.** A traffic-light indicator for each stage showing whether the bottleneck index is green (≤1.2), yellow (1.2-2.0), or red (>2.0). Any red stage should have a one-line explanation and a link to the detailed analysis.
-
-**Cohort Trend.** A sparkline for the trailing 12 cohorts showing the cumulative conversion rate at 30, 60, and 90 days. A downward-trending sparkline is the earliest warning that funnel performance is deteriorating.
-
-#### Funnel as a Strategic Lever
-
-The funnel reveals where to invest. If top-of-funnel volume is strong but middle-stage conversion is weak, the solution is not more marketing spend — it is better qualification, better demos, or better product positioning. If top-of-funnel is weak, no amount of sales optimization will fill the pipeline.
-
-Executives often default to "generate more leads" as the answer to revenue shortfalls. Funnel analytics provides the data to choose the right intervention: fix the bottleneck, accelerate the velocity, or increase the volume. The right answer depends on where the funnel is constrained.
-
----
-
-### 8. RevOps View
-
-#### Funnel Infrastructure Requirements
-
-Funnel analytics is data-intensive. It requires:
-- **Timestamped stage transitions** for every entity. Without exit timestamps, velocity calculations are impossible.
-- **Unique entity identifiers** that persist across systems. A lead becomes a contact becomes an account — all must be traceable through a single ID. Chapter 11's CRM fundamentals and Chapter 13's data management processes directly enable this.
-- **Attribution mapping** to connect each entity to its original source. Without source attribution, funnel analysis by channel is impossible.
-- **Historical snapshots** of stage definitions. When the company redefines MQL, the funnel analytics system must apply the correct definition to each cohort.
-
-#### Common Funnel Analytics Pitfalls
-
-**Inconsistent Stage Definitions.** Each department defines stages differently. Marketing's "qualified lead" is not sales's "qualified lead." Without cross-functional stage definitions (Chapter 7 lead scoring, Chapter 8 opportunity stages), funnel analytics produces misleading results.
-
-**Lookback Window Bias.** Shorter lookback windows show higher conversion rates because slower-converting entities are excluded. Always specify the lookback window when reporting funnel conversion rates. A "90-day conversion rate" is different from a "180-day conversion rate."
-
-**Entity Merging Without History.** When two leads merge (Chapter 13 dedup), the merged entity's stage history should preserve both paths. A common mistake is keeping only one path, which erases conversion data.
-
-**Ignoring Time-Based Seasonality.** Funnel metrics vary by month, quarter, and year-end. December may have lower top-of-funnel volume (holidays) but higher conversion rates (year-end budget flush). Compare periods not just month-over-month but month-over-same-month-last-year.
-
-**Survivorship Bias in Velocity.** When calculating average time-in-stage, entities still in the stage are excluded, making the average appear shorter than reality. Use median time-in-stage instead of mean, and always note the censoring (entities still in the stage who have not yet converted or dropped).
-
-#### Automated Funnel Monitoring
-
-A mature RevOps team builds automated funnel monitoring. Key alerts:
-- Stage conversion rate drops more than 20% week-over-week
-- Stage volume drops below a threshold (indicates data pipeline failure, not a real funnel change)
-- Handoff delay exceeds SLA (Chapter 4)
-- Cohort conversion curve flattens below the expected asymptote after the typical conversion window
-- Anomalous surge in a single stage (indicates misclassification or bot traffic)
-
-These alerts should route to the responsible team's communication channel with a link to the relevant dashboard and a suggested initial investigation step.

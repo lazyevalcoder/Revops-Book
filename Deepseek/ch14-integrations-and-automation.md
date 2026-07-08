@@ -543,102 +543,7 @@ Connected product usage events directly to Gainsight:
 
 ---
 
-### 6. Assessment
-
-#### 6.1 Knowledge Check
-
-1. A company connects Salesforce to Snowflake using a nightly batch job. The marketing team needs real-time lead assignment from a landing page form to SDRs. Which of the following describes the best architecture for this scenario?
-   a) Point-to-point for both connections
-   b) ETL for the analytical pipe (Salesforce → Snowflake) and API/webhook for the operational pipe (form → Salesforce)
-   c) Reverse ETL for both
-   d) Manual CSV upload for both
-
-2. An integration between Salesforce and the billing system fails at 2 AM due to a schema change on the billing side — a field was renamed from "Invoice_Amount" to "Amount." The integration log shows all records after the change were rejected. What integration pattern failure is this?
-   a) Transient error
-   b) Data error (schema mismatch)
-   c) Authentication error
-   d) Rate limit exceeded
-
-3. A company wants to automate the following: "When a support ticket is marked as 'Product Bug' and the customer is in 'Expansion' stage, notify the CSM and create a case in the product team's Jira." What automation pattern(s) are needed?
-   a) Notification only
-   b) Conditional field update and notification
-   c) Sequence orchestration with notification and record creation
-   d) Scheduled processing
-
-4. A company needs customer health scores from the CS platform to be available in Salesforce for the weekly pipeline review. The data changes daily but a 24-hour delay is acceptable. What integration type and frequency is appropriate?
-   a) Reverse ETL, daily batch
-   b) REST API, real-time
-   c) ETL, hourly
-   d) Webhook, event-driven
-
-5. A marketing automation integration has a 3.2% failure rate for lead creation events. Each failure means a lead from a paid ad campaign is lost. The system currently retries failed events once after 5 minutes. What should the next improvement be?
-   a) Increase retry to 10 attempts with exponential backoff
-   b) Stop retrying and alert immediately
-   c) Reduce the failure rate target to 5%
-   d) Switch from API to CSV import
-
-#### 6.2 Hands-On Exercises
-
-**Exercise 14.1 — Design an Integration Architecture**
-
-You have 7 systems: Salesforce CRM, HubSpot MAP, Outreach (sales engagement), Gainsight (CS), Snowflake (DW), Tableau (BI), and QuickBooks (billing).
-
-Design an integration architecture that:
-1. Minimizes point-to-point connections
-2. Enables real-time lead routing
-3. Provides daily revenue reporting to the executive team
-4. Supports weekly health score updates from product usage data
-
-Draw the architecture diagram (conceptual), specify the integration pattern for each connection, and justify your choices.
-
-**Exercise 14.2 — Write an Automation Specification**
-
-You need to automate the following process:
-"When a customer reaches 90% of their licensed user limit, the CSM should be notified. If the CSM does not respond within 48 hours, the account executive should be notified. If the AE does not respond within 72 hours, a renewal escalation alert should be sent to the VP of CS."
-
-Write the automation specification including:
-1. Trigger condition
-2. Decision logic (flowchart)
-3. Actions at each step
-4. Error handling
-5. Fallback if automation fails
-
-**Exercise 14.3 — Calculate Integration TCO**
-
-Your company currently has 12 point-to-point integrations maintained by a contractor ($80/hour, 20 hours/week). You are evaluating an iPaaS platform ($50K/year) that would require 10 hours/week of internal admin time ($60/hour blended cost).
-
-Calculate:
-1. Current annual integration maintenance cost
-2. iPaaS annual cost
-3. Breakeven point in months
-4. Non-financial factors that favor either approach
-
-**Exercise 14.4 — Design an Error Handling Framework**
-
-You are building an integration between Salesforce and a billing system. List:
-1. Three specific transient errors that could occur
-2. Three specific data errors that could occur
-3. Your retry strategy (count, interval, backoff)
-4. Alerting thresholds (when do you page someone vs. log and continue)
-5. Recovery procedure for each error type
-
-**Exercise 14.5 — Map an Event-Driven Flow**
-
-Choose one of these scenarios and design the event-driven flow:
-- A deal is marked Closed Lost → what happens?
-- A customer submits a support ticket with Priority = Critical → what happens?
-- A contract is 90 days from expiration → what happens?
-
-For your chosen scenario, specify:
-1. The event(s) published
-2. The subscribers to each event
-3. The action each subscriber takes
-4. The latency requirement
-5. The error handling at each step
-
----
-
-### 7. Executive View
+### 6. Executive View
 
 > "I don't care how the systems talk to each other. I care that when I ask for a number, it's the same number everyone else sees."
 
@@ -663,7 +568,7 @@ A CEO or CRO experiences integrations and automation only through their failures
 
 ---
 
-### 8. RevOps View
+### 7. RevOps View
 
 The RevOps team designs, builds, monitors, and maintains integrations and automation. This is the most technical domain within RevOps and requires understanding both business process and system architecture.
 
@@ -724,3 +629,100 @@ Not everything should be automated. The following criteria help decide:
 
 **The golden rule of integration:**
 An integration that is not monitored is not reliable. An integration that is not documented does not exist. An integration that cannot be tested in isolation will eventually fail in production.
+
+---
+
+### 8. Assessment
+
+#### 8.1 Knowledge Check
+
+1. A company connects Salesforce to Snowflake using a nightly batch job. The marketing team needs real-time lead assignment from a landing page form to SDRs. Which of the following describes the best architecture for this scenario?
+   - a) Point-to-point for both connections
+   - b) ETL for the analytical pipe (Salesforce → Snowflake) and API/webhook for the operational pipe (form → Salesforce)
+   - c) Reverse ETL for both
+   - d) Manual CSV upload for both
+
+2. An integration between Salesforce and the billing system fails at 2 AM due to a schema change on the billing side — a field was renamed from "Invoice_Amount" to "Amount." The integration log shows all records after the change were rejected. What integration pattern failure is this?
+   - a) Transient error
+   - b) Data error (schema mismatch)
+   - c) Authentication error
+   - d) Rate limit exceeded
+
+3. A company wants to automate the following: "When a support ticket is marked as 'Product Bug' and the customer is in 'Expansion' stage, notify the CSM and create a case in the product team's Jira." What automation pattern(s) are needed?
+   - a) Notification only
+   - b) Conditional field update and notification
+   - c) Sequence orchestration with notification and record creation
+   - d) Scheduled processing
+
+4. A company needs customer health scores from the CS platform to be available in Salesforce for the weekly pipeline review. The data changes daily but a 24-hour delay is acceptable. What integration type and frequency is appropriate?
+   - a) Reverse ETL, daily batch
+   - b) REST API, real-time
+   - c) ETL, hourly
+   - d) Webhook, event-driven
+
+5. A marketing automation integration has a 3.2% failure rate for lead creation events. Each failure means a lead from a paid ad campaign is lost. The system currently retries failed events once after 5 minutes. What should the next improvement be?
+   - a) Increase retry to 10 attempts with exponential backoff
+   - b) Stop retrying and alert immediately
+   - c) Reduce the failure rate target to 5%
+   - d) Switch from API to CSV import
+
+#### 8.2 Hands-On Exercises
+
+**Exercise 14.1 — Design an Integration Architecture**
+
+You have 7 systems: Salesforce CRM, HubSpot MAP, Outreach (sales engagement), Gainsight (CS), Snowflake (DW), Tableau (BI), and QuickBooks (billing).
+
+Design an integration architecture that:
+1. Minimizes point-to-point connections
+2. Enables real-time lead routing
+3. Provides daily revenue reporting to the executive team
+4. Supports weekly health score updates from product usage data
+
+Draw the architecture diagram (conceptual), specify the integration pattern for each connection, and justify your choices.
+
+**Exercise 14.2 — Write an Automation Specification**
+
+You need to automate the following process:
+"When a customer reaches 90% of their licensed user limit, the CSM should be notified. If the CSM does not respond within 48 hours, the account executive should be notified. If the AE does not respond within 72 hours, a renewal escalation alert should be sent to the VP of CS."
+
+Write the automation specification including:
+1. Trigger condition
+2. Decision logic (flowchart)
+3. Actions at each step
+4. Error handling
+5. Fallback if automation fails
+
+**Exercise 14.3 — Calculate Integration TCO**
+
+Your company currently has 12 point-to-point integrations maintained by a contractor ($80/hour, 20 hours/week). You are evaluating an iPaaS platform ($50K/year) that would require 10 hours/week of internal admin time ($60/hour blended cost).
+
+Calculate:
+1. Current annual integration maintenance cost
+2. iPaaS annual cost
+3. Breakeven point in months
+4. Non-financial factors that favor either approach
+
+**Exercise 14.4 — Design an Error Handling Framework**
+
+You are building an integration between Salesforce and a billing system. List:
+1. Three specific transient errors that could occur
+2. Three specific data errors that could occur
+3. Your retry strategy (count, interval, backoff)
+4. Alerting thresholds (when do you page someone vs. log and continue)
+5. Recovery procedure for each error type
+
+**Exercise 14.5 — Map an Event-Driven Flow**
+
+Choose one of these scenarios and design the event-driven flow:
+- A deal is marked Closed Lost → what happens?
+- A customer submits a support ticket with Priority = Critical → what happens?
+- A contract is 90 days from expiration → what happens?
+
+For your chosen scenario, specify:
+1. The event(s) published
+2. The subscribers to each event
+3. The action each subscriber takes
+4. The latency requirement
+5. The error handling at each step
+
+---
