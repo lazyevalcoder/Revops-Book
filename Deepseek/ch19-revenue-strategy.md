@@ -486,31 +486,41 @@ The ultimate measure of RevOps contribution to revenue strategy is not the quali
 
 #### 8.1 Knowledge Check
 
-1. A $50M ARR company has $5M to invest across growth levers. Historical data shows acquisition spend has a 2:1 ROI, retention investment has a 5:1 ROI, and expansion programs have a 3:1 ROI. Which allocation is most likely to maximize revenue impact?
+1. A $50M ARR company has $5M to invest across growth levers. 
+   Historical data shows acquisition spend has a 2:1 ROI, retention investment has a 5:1 ROI, and 
+   expansion programs have a 3:1 ROI. Which allocation is most likely to maximize revenue impact?
    - a) All $5M in acquisition
    - b) $2.5M acquisition, $2M retention, $500K expansion
    - c) $1M acquisition, $2.5M retention, $1.5M expansion
    - d) $5M equally split across all three
 
-2. A PLG company tracks users through signup → activation → PQL → conversion. The signup-to-activation rate is 40%, activation-to-PQL is 25%, and PQL-to-paid conversion is 30%. What is the overall free-to-paid conversion rate?
+2. A PLG company tracks users through signup → activation → PQL → conversion. 
+   The signup-to-activation rate is 40%, activation-to-PQL is 25%, and PQL-to-paid conversion is 30%. 
+   What is the overall free-to-paid conversion rate?
    - a) 1.5%
    - b) 3.0%
    - c) 10.0%
    - d) 24.0%
 
-3. A company acquired a competitor and needs to merge two CRMs, align overlapping territories, and harmonize compensation plans. Six months after close, sales productivity is down 25%. What was likely missed in the integration?
+3. A company acquired a competitor and needs to merge two CRMs, align overlapping territories, and 
+   harmonize compensation plans. Six months after close, sales productivity is down 25%. 
+   What was likely missed in the integration?
    - a) The brand name change
    - b) Pre-close assessment of system and process compatibility by RevOps
    - c) Marketing campaign alignment
    - d) Customer communication
 
-4. A company expanding from the US to Europe has signed 5 customers but each took 9 months to close (vs. 4 months in the US). Ramp time for new reps is 8 months (vs. 3 months at home). What does this suggest?
+4. A company expanding from the US to Europe has signed 5 customers but each took 9 months to close 
+   (vs. 4 months in the US). Ramp time for new reps is 8 months (vs. 3 months at home). 
+   What does this suggest?
    - a) European customers are harder to win — this is normal
-   - b) The market expansion lacked adequate capacity planning and readiness assessment before launch
+   - b) The market expansion lacked adequate capacity planning and readiness assessment before 
+        launch
    - c) European reps are less skilled
    - d) The product needs localization
 
-5. A mature company with $500M ARR uses all five growth levers. Which lever typically provides the highest ROI at this stage?
+5. A mature company with $500M ARR uses all five growth levers. 
+   Which lever typically provides the highest ROI at this stage?
    - a) Acquisition — there is always more market to capture
    - b) Velocity — small improvements in sales cycle have outsized impact at scale
    - c) Price — a 5% price increase flows entirely to margin
@@ -520,7 +530,8 @@ The ultimate measure of RevOps contribution to revenue strategy is not the quali
 
 #### Exercise 1: Growth Lever Allocation
 
-Your company has $5M in incremental budget for the next fiscal year. Current ARR is $50M. Model three allocation scenarios:
+Your company has $5M in incremental budget for the next fiscal year. Current ARR is $50M. 
+  Model three allocation scenarios:
 
 | Scenario | Acquisition Spend | Expansion Program | Retention Investment |
 |---|---|---|---|
@@ -537,7 +548,8 @@ Which scenario produces the highest year-2 ARR? What assumptions would change yo
 
 #### Exercise 2: Design a Hybrid PLG-SLG Motion
 
-For a hypothetical B2B SaaS product with $8K ACV, low implementation complexity, and a target market of mid-market companies (50-500 employees):
+For a hypothetical B2B SaaS product with $8K ACV, low implementation complexity, and a target market 
+  of mid-market companies (50-500 employees):
 
 1. Define the PQL criteria (minimum 5 behavioral signals)
 2. Design the handoff rules (when does self-serve become sales-assisted?)
@@ -546,7 +558,8 @@ For a hypothetical B2B SaaS product with $8K ACV, low implementation complexity,
 
 #### Exercise 3: Market Expansion Readiness Assessment
 
-Choose a real or hypothetical company and evaluate readiness for expansion into a new geographic market:
+Choose a real or hypothetical company and evaluate readiness for expansion into a new geographic 
+  market:
 
 1. Identify the top 3 operational requirements (tax, legal, employment, localization)
 2. Estimate the cost of entry (headcount, legal, systems, marketing)

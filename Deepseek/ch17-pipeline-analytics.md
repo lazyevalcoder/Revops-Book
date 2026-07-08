@@ -331,31 +331,39 @@ The metric registry from Chapter 15 should include every pipeline metric with it
 
 #### 8.1 Knowledge Check
 
-1. A team has a $5M quarterly target and $20M in total pipeline. The expected win rate is 25%. What is the weighted pipeline coverage?
+1. A team has a $5M quarterly target and $20M in total pipeline. The expected win rate is 25%. 
+   What is the weighted pipeline coverage?
    - a) 1.0x
    - b) 2.0x
    - c) 3.0x
    - d) 4.0x
 
-2. A rep's pipeline shows $3.2M in value, but 35% of deals are stale (no activity in 30+ days) and 18% appear to be duplicates. The rep's forecast accuracy is 55%. What is the effective pipeline value after removing stale and duplicate deals?
+2. A rep's pipeline shows $3.2M in value, but 35% of deals are stale (no activity in 30+ days) and 
+   18% appear to be duplicates. The rep's forecast accuracy is 55%. 
+   What is the effective pipeline value after removing stale and duplicate deals?
    - a) $1.50M
    - b) $1.66M
    - c) $2.08M
    - d) $2.62M
 
-3. A company has 3:1 unweighted pipeline coverage but only 1.2x late-stage coverage (Negotiation and Proposal stages). The CRO is concerned about future quarter commitments. What does this gap indicate?
+3. A company has 3:1 unweighted pipeline coverage but only 1.2x late-stage coverage (Negotiation and 
+   Proposal stages). The CRO is concerned about future quarter commitments. 
+   What does this gap indicate?
    - a) Pipeline is healthy overall
-   - b) The team is generating enough early-stage pipeline but may not have enough deals ready to close in the current quarter
+   - b) The team is generating enough early-stage pipeline but may not have enough deals ready to 
+        close in the current quarter
    - c) Coverage ratios are not useful
    - d) Late-stage coverage should not be measured separately
 
-4. A manager looks at a deal with a $100K value, 30% stage probability, and $30K weighted amount. The close date is 8 months out. How should this deal be categorized for forecasting?
+4. A manager looks at a deal with a $100K value, 30% stage probability, and $30K weighted amount. 
+   The close date is 8 months out. How should this deal be categorized for forecasting?
    - a) Commit — the weighted amount is positive
    - b) Upside — it is too far out and low-probability for commit
    - c) Pipeline — early-stage deal with a distant close date
    - d) Omitted — deals beyond 6 months should be excluded
 
-5. A pipeline review reveals that Rep A has 2.1x coverage but 92% forecast accuracy, while Rep B has 5.0x coverage but 55% accuracy. Which rep is the bigger forecast risk?
+5. A pipeline review reveals that Rep A has 2.1x coverage but 92% forecast accuracy, while Rep B has 
+   5.0x coverage but 55% accuracy. Which rep is the bigger forecast risk?
    - a) Rep A — low coverage is always a risk
    - b) Rep B — low accuracy despite high coverage suggests pipeline quality issues
    - c) Equal risk
@@ -373,10 +381,13 @@ A SaaS company has the following pipeline and targets for Q4:
 | Mid-Market | $3M | $9M | $2M | 35% |
 | SMB | $2M | $4M | $0.8M | 40% |
 
-1. Calculate unweighted, weighted (using expected win rate as probability), and late-stage coverage for each segment.
+1. Calculate unweighted, weighted (using expected win rate as probability), and late-stage coverage 
+   for each segment.
 2. Which segment is most at risk? Justify your answer.
-3. If the company has 60 days left in the quarter and the average sales cycle is 45 days, what additional data do you need to assess whether the pipeline can convert in time?
-4. Recommend pipeline generation targets by segment for the next quarter to ensure all segments start with 3:1 coverage.
+3. If the company has 60 days left in the quarter and the average sales cycle is 45 days, what 
+   additional data do you need to assess whether the pipeline can convert in time?
+4. Recommend pipeline generation targets by segment for the next quarter to ensure all segments 
+   start with 3:1 coverage.
 
 #### Exercise 17.2: Pipeline Quality Audit
 
@@ -393,7 +404,8 @@ Given the following pipeline data for a sales team of 10 reps:
 1. Calculate a "clean pipeline value" for each rep using appropriate discount factors.
 2. Which rep(s) need coaching on pipeline hygiene?
 3. Which rep has the most reliable pipeline?
-4. If you had to pick one rep to investigate further based on the combination of high pipeline and low accuracy, who would it be and what would you look for?
+4. If you had to pick one rep to investigate further based on the combination of high pipeline and 
+   low accuracy, who would it be and what would you look for?
 
 #### Exercise 17.3: Pipeline Performance Dashboard Design
 
@@ -405,6 +417,7 @@ Design a single-page pipeline dashboard for the VP of Sales that covers:
 4. Stale pipeline % — warning threshold at 15%, critical at 25%
 5. Forecast accuracy by rep — top and bottom 3
 
-For each component, specify: data source, update frequency, visualization type, and the decision the VP should make based on the data.
+For each component, specify: data source, update frequency, visualization type, and the decision the 
+  VP should make based on the data.
 
 ---

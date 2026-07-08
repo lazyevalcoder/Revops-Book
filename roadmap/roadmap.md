@@ -217,7 +217,7 @@ If using a LaTeX-based pipeline (Pandoc + xelatex), smart quotes and dashes are 
 
 | Chapters | Style | Structure |
 |----------|-------|-----------|
-| **ch01–ch22** | 8-section template | H3: "1. Concepts", "2. Process Maps", ..., "8. RevOps View" |
+| **ch01–ch22** | 8-section template | H3: "1. Concepts", "2. Process Maps", ..., "5. Case Studies", "6. Executive View", "7. RevOps View", "8. Assessment" |
 | **ch23–ch26** | Numbered sub-sections | H3: "23.1.1", "23.2.1", "23.3.1", etc. |
 | **ch27** | Free-form | Mixed H3 headings, standalone "Conclusion" with no number |
 | **Appendix** | Glossary | H2 only, no standard structure |
@@ -226,7 +226,7 @@ This produces an inconsistent table of contents in the PDF — chapters 1-22 wil
 
 ### Fix
 
-Choose one style and apply it to all chapters. Recommended: convert ch23–ch26 to the 8-section template used by ch01–ch22. Map the numbered sub-sections to the standard sections (e.g., "Concepts", "Process Maps", "Data Models", "Metrics", "Case Studies", "Exercises", "Executive View", "RevOps View").
+Choose one style and apply it to all chapters. Recommended: convert ch23–ch26 to the 8-section template used by ch01–ch22. Map the numbered sub-sections to the standard sections: Concepts, Process Maps, Data Models, Metrics, Case Studies, Executive View, RevOps View, Assessment (currently sections 5-8).
 
 ---
 

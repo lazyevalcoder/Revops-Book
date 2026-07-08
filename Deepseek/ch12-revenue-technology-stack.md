@@ -497,31 +497,42 @@ If the stack requires more than two pizzas to feed the team that maintains it, t
 
 #### 8.1 Knowledge Check
 
-1. A company has Salesforce as its CRM, HubSpot for marketing, Outreach for sales engagement, Gainsight for CS, Snowflake for analytics, and Tableau for BI. According to the three-system model, what role does Snowflake serve?
+1. A company has Salesforce as its CRM, HubSpot for marketing, Outreach for sales engagement, 
+   Gainsight for CS, Snowflake for analytics, and Tableau for BI. 
+   According to the three-system model, what role does Snowflake serve?
    - a) System of record
    - b) System of engagement
    - c) System of intelligence
    - d) System of automation
 
-2. A marketing team is using Salesforce to track campaign performance by creating Campaign objects with manual email uploads. The MAP (HubSpot) is only used for sending emails. What architecture problem does this create?
+2. A marketing team is using Salesforce to track campaign performance by creating Campaign objects 
+   with manual email uploads. The MAP (HubSpot) is only used for sending emails. 
+   What architecture problem does this create?
    - a) Too many systems
    - b) CRM is being used as an engagement system, risking data integrity
    - c) HubSpot is underlicensed
    - d) Campaigns should not be tracked at all
 
-3. A company scores a new RevTech investment across 6 criteria. The best-fit vendor scores 85/100 on functionality but 40/100 on integration capability. The second vendor scores 70 on functionality and 80 on integration. Which vendor should be selected?
+3. A company scores a new RevTech investment across 6 criteria. 
+   The best-fit vendor scores 85/100 on functionality but 40/100 on integration capability. 
+   The second vendor scores 70 on functionality and 80 on integration. 
+   Which vendor should be selected?
    - a) The highest functionality score, always
    - b) The second vendor — integration capability is the second-most-weighted criterion at 20%
    - c) Neither — start the evaluation over
    - d) Both — run a parallel pilot
 
-4. A company needs customer health scores from Gainsight to appear in Salesforce opportunity records, and Salesforce closed-won data to trigger a Gainsight onboarding sequence. What integration pattern supports this bidirectional flow?
+4. A company needs customer health scores from Gainsight to appear in Salesforce opportunity 
+   records, and Salesforce closed-won data to trigger a Gainsight onboarding sequence. 
+   What integration pattern supports this bidirectional flow?
    - a) ETL only (Gainsight → Salesforce)
    - b) Reverse ETL only (Salesforce → Gainsight)
    - c) Both ETL and reverse ETL with a shared data warehouse as the integration layer
    - d) Manual CSV exports
 
-5. A company has 12 revenue tools with an average of 2 point-to-point integrations each. Total monthly RevTech spend is $45K across 50 revenue team members. What is the spend per employee?
+5. A company has 12 revenue tools with an average of 2 point-to-point integrations each. 
+   Total monthly RevTech spend is $45K across 50 revenue team members. 
+   What is the spend per employee?
    - a) $450
    - b) $900
    - c) $3,750
@@ -546,7 +557,8 @@ Design a target RevTech stack for their growth to $50M ARR. Specify:
 
 **Exercise 12.2 — Architecture Audit**
 
-You are joining a company that has the following stack: Salesforce CRM, HubSpot Marketing Hub, Outreach, Gong, Gainsight, Snowflake, Tableau, Salesforce CPQ, and 4 custom internal tools.
+You are joining a company that has the following stack: Salesforce CRM, HubSpot Marketing Hub, 
+  Outreach, Gong, Gainsight, Snowflake, Tableau, Salesforce CPQ, and 4 custom internal tools.
 
 Audit this stack against the Three-System Model. For each system:
 1. Identify whether it is a system of record, engagement, or intelligence
@@ -556,10 +568,12 @@ Audit this stack against the Three-System Model. For each system:
 **Exercise 12.3 — TCO Calculation**
 
 You are evaluating two sales engagement platforms:
-- Platform A: $100/seat/month, 50 seats, implementation $20K, requires a dedicated integration engineer ($120K/year)
+- Platform A: $100/seat/month, 50 seats, implementation $20K, requires a dedicated integration 
+  engineer ($120K/year)
 - Platform B: $150/seat/month, 50 seats, implementation $5K, has native CRM integration
 
-Calculate the 3-year TCO for each. At what headcount does Platform A become cheaper? What non-financial factors should influence the decision?
+Calculate the 3-year TCO for each. At what headcount does Platform A become cheaper? 
+  What non-financial factors should influence the decision?
 
 **Exercise 12.4 — Governance Policy Draft**
 

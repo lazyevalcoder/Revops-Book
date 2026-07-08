@@ -595,33 +595,47 @@ The best time to build a career in RevOps was 5 years ago. The second-best time 
 
 ### 26.8.1 Knowledge Check
 
-1. A company has 2 RevOps Analysts, 1 Systems Admin, and 1 RevOps Manager for 50 GTM staff. The team handles 15 tools and manages 30 data integrations. What is the GTM:RevOps ratio?
+1. A company has 2 RevOps Analysts, 1 Systems Admin, and 1 RevOps Manager for 50 GTM staff. 
+   The team handles 15 tools and manages 30 data integrations. What is the GTM:RevOps ratio?
    - a) 10:1
    - b) 12.5:1
    - c) 25:1
    - d) 50:1
 
-2. A RevOps Director needs to hire for a role that requires SQL, CRM administration, and basic data visualization. The candidate pool with all three skills is small. Which hiring archetype best addresses this constraint?
+2. A RevOps Director needs to hire for a role that requires SQL, CRM administration, and basic data 
+   visualization. The candidate pool with all three skills is small. 
+   Which hiring archetype best addresses this constraint?
    - a) Hire a specialist in SQL and train on CRM administration
-   - b) Hire a generalist who can cover all three at 70% proficiency and layer in specialists as the team grows
+   - b) Hire a generalist who can cover all three at 70% proficiency and layer in specialists as the 
+        team grows
    - c) Hire a contractor for each skill
    - d) Outsource all three functions
 
-3. A skills assessment shows the RevOps team's average current_level across 12 domains is 2.8 out of 5, with the largest gaps in revenue intelligence (gap = 2.1) and experimentation (gap = 1.8). The company plans to expand into two new markets next year. What is the appropriate development strategy?
+3. A skills assessment shows the RevOps team's average current_level across 12 domains is 2.8 out of 
+   5, with the largest gaps in revenue intelligence (gap = 2.1) and experimentation (gap = 1.8). 
+   The company plans to expand into two new markets next year. 
+   What is the appropriate development strategy?
    - a) Train the entire team on revenue intelligence immediately
-   - b) Prioritize closing the biggest gaps that directly support the expansion plan; hire for RI and upskill the team on experimentation
+   - b) Prioritize closing the biggest gaps that directly support the expansion plan; hire for RI 
+        and upskill the team on experimentation
    - c) Ignore the gaps — the team has managed so far
    - d) Replace the lowest-performing team member
 
-4. A RevOps Manager has 8 direct reports covering analytics, systems, and revenue analysis. The span of control benchmark is 5-7. Project completion rates have dropped from 85% to 62% over 6 months. What is the likely cause?
+4. A RevOps Manager has 8 direct reports covering analytics, systems, and revenue analysis. 
+   The span of control benchmark is 5-7. Project completion rates have dropped from 85% to 62% over 
+   6 months. What is the likely cause?
    - a) The team is not working hard enough
-   - b) The span of control exceeds the recommended range — the manager cannot effectively coach 8 direct reports
+   - b) The span of control exceeds the recommended range — the manager cannot effectively coach 8 
+        direct reports
    - c) The projects are too difficult
    - d) The compensation is too low
 
-5. A $5M revenue company wants to hire its first RevOps person. The CEO is considering a Director-level hire with 10 years of experience at $180K OTE. What is the recommended approach?
+5. A $5M revenue company wants to hire its first RevOps person. 
+   The CEO is considering a Director-level hire with 10 years of experience at $180K OTE. 
+   What is the recommended approach?
    - a) Hire the Director — experience matters most
-   - b) Hire a RevOps Manager or Analyst at $100-130K — a Director-level role is premature at this stage and the cost ratio is too high
+   - b) Hire a RevOps Manager or Analyst at $100-130K — a Director-level role is premature at this 
+        stage and the cost ratio is too high
    - c) Outsource RevOps entirely
    - d) Do not hire anyone — the CEO should do RevOps
 
@@ -664,7 +678,8 @@ Requirements:
 
 ### Exercise 26.3: Job Description Writing
 
-Write a complete job description for a RevOps Manager at a $75M ARR growth-stage B2B SaaS company. Include:
+Write a complete job description for a RevOps Manager at a $75M ARR growth-stage B2B SaaS company. 
+  Include:
 1. Role title and level
 2. Responsibilities (bullet points, not paragraphs)
 3. Required qualifications (must-have vs. nice-to-have)

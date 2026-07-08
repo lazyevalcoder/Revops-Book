@@ -643,33 +643,44 @@ The ultimate goal: RevOps becomes a competitive advantage rather than a support 
 
 ### 25.8.1 Knowledge Check
 
-1. A company has $8M ARR, 30 employees, uses spreadsheets for pipeline tracking, and has no dedicated RevOps head. According to the four-stage framework, what stage is it in?
+1. A company has $8M ARR, 30 employees, uses spreadsheets for pipeline tracking, and has no 
+   dedicated RevOps head. According to the four-stage framework, what stage is it in?
    - a) Startup ($0-10M)
    - b) Growth ($10-50M)
    - c) Scale ($50-200M)
    - d) Enterprise ($200M+)
 
-2. A $75M ARR company has 8 RevOps people, 45 tools, and a forecast accuracy MAPE of 14%. The CEO wants to reduce forecast error to under 10%. What is the most likely next step?
+2. A $75M ARR company has 8 RevOps people, 45 tools, and a forecast accuracy MAPE of 14%. 
+   The CEO wants to reduce forecast error to under 10%. What is the most likely next step?
    - a) Hire more RevOps people
    - b) Implement revenue intelligence and ML-based forecasting tools
    - c) Reduce the number of tools
    - d) Replace the CRM
 
-3. A company is deciding whether to transition from Growth to Scale stage. The RevOps lead calculates a transition readiness score of 62 out of 100. Current stage pain includes manual reporting and inconsistent data definitions. What is the appropriate recommendation?
+3. A company is deciding whether to transition from Growth to Scale stage. 
+   The RevOps lead calculates a transition readiness score of 62 out of 100. 
+   Current stage pain includes manual reporting and inconsistent data definitions. 
+   What is the appropriate recommendation?
    - a) Transition immediately — the score is above 50
-   - b) Do not transition yet — address data governance and reporting automation first to raise readiness above 70
+   - b) Do not transition yet — address data governance and reporting automation first to raise 
+        readiness above 70
    - c) Transition but hire a Director of RevOps
    - d) Ignore the score — stage transitions are arbitrary
 
-4. A $200M+ enterprise company has 50 RevOps staff organized into centers of excellence. The CFO asks whether each RevOps function should continue as a COE or realign into the business units. What framework should RevOps use to answer?
+4. A $200M+ enterprise company has 50 RevOps staff organized into centers of excellence. 
+   The CFO asks whether each RevOps function should continue as a COE or realign into the business 
+   units. What framework should RevOps use to answer?
    - a) Hire a consultant
-   - b) Assess spans of control and determine whether the COE structure creates bottlenecks or enables specialization
+   - b) Assess spans of control and determine whether the COE structure creates bottlenecks or 
+        enables specialization
    - c) Keep the current structure — COEs are always best
    - d) Realign to business units immediately
 
-5. A growing company's RevOps cost is 0.4% of revenue. The CRO argues this is too low and wants to invest more. The CFO argues it is sufficient. What benchmark data supports the CRO's position?
+5. A growing company's RevOps cost is 0.4% of revenue. The CRO argues this is too low and wants to 
+   invest more. The CFO argues it is sufficient. What benchmark data supports the CRO's position?
    - a) 0.4% is at the top of the range — it is already high
-   - b) At the Growth stage, the benchmark range is 0.3-0.6%, so 0.4% is within range but additional investment may be justified if pain points exist
+   - b) At the Growth stage, the benchmark range is 0.3-0.6%, so 0.4% is within range but additional 
+        investment may be justified if pain points exist
    - c) All companies spend 1% on RevOps
    - d) RevOps investment does not correlate with revenue
 
@@ -677,16 +688,19 @@ The ultimate goal: RevOps becomes a competitive advantage rather than a support 
 
 ### Exercise 25.1: Stage Assessment
 
-Assess your organization (or a company you know well) against the Startup/Growth/Scale/Enterprise framework:
+Assess your organization (or a company you know well) against the Startup/Growth/Scale/Enterprise 
+  framework:
 
 1. What stage is it in?
-2. Score it across 5 dimensions: process maturity, data quality, system integration, team capability, reporting sophistication (1-5 each)
+2. Score it across 5 dimensions: process maturity, data quality, system integration, team 
+   capability, reporting sophistication (1-5 each)
 3. What is the single biggest RevOps risk at this stage?
 4. What should be the top priority for the next 12 months?
 
 ### Exercise 25.2: RevOps Build-Out Plan
 
-A company at $35M ARR with 80 GTM headcount has 2 RevOps people. The CEO wants to reach $100M in 24 months.
+A company at $35M ARR with 80 GTM headcount has 2 RevOps people. 
+  The CEO wants to reach $100M in 24 months.
 
 1. Design a RevOps team build-out plan over 24 months (headcount, roles, hiring timeline)
 2. Recommend a system stack (must-haves vs. nice-to-haves)

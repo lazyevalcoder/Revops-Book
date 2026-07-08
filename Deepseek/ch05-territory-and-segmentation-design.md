@@ -375,31 +375,37 @@ Most CRM platforms have built-in territory management, but complex territory des
 
 #### 8.1 Knowledge Check
 
-1. A company calculates TAM at $2B but has only captured $20M in revenue with 500 customers at $40K ACV. Which approach was most likely used for the TAM estimate?
+1. A company calculates TAM at $2B but has only captured $20M in revenue with 500 customers at $40K 
+   ACV. Which approach was most likely used for the TAM estimate?
    - a) Bottom-up from CRM data
    - b) Top-down from industry analyst reports
    - c) Value-theory based on customer savings
    - d) Historical growth extrapolation
 
-2. A company segments customers by revenue band ($0-1M, $1-10M, $10-100M, $100M+) and assigns different sales motions to each. What segmentation framework is this?
+2. A company segments customers by revenue band ($0-1M, $1-10M, $10-100M, $100M+) and assigns 
+   different sales motions to each. What segmentation framework is this?
    - a) Behavioral segmentation
    - b) Needs-based segmentation
    - c) Revenue-based segmentation
    - d) Technographic segmentation
 
-3. A VP of Sales wants all reps to have equal revenue potential. After territory design, one rep has $8M in TAM while another has $12M. What is the TAM variance?
+3. A VP of Sales wants all reps to have equal revenue potential. 
+   After territory design, one rep has $8M in TAM while another has $12M. What is the TAM variance?
    - a) 20%
    - b) 33%
    - c) 40%
    - d) 50%
 
-4. An AE has 200 accounts in their territory but only 15 are actively engaged. The CRM shows 140 accounts have no contact owner, no activity in 6 months, and no open opportunities. What is the most likely root cause?
+4. An AE has 200 accounts in their territory but only 15 are actively engaged. 
+   The CRM shows 140 accounts have no contact owner, no activity in 6 months, and no open 
+   opportunities. What is the most likely root cause?
    - a) The AE is not working hard enough
    - b) The territory was designed by capacity but not by coverage
    - c) The product-market fit is weak
    - d) The compensation plan does not pay enough
 
-5. A company's best-fit accounts are concentrated in the enterprise segment, but its enterprise reps have lower quota attainment than mid-market reps. What should RevOps investigate first?
+5. A company's best-fit accounts are concentrated in the enterprise segment, but its enterprise reps 
+   have lower quota attainment than mid-market reps. What should RevOps investigate first?
    - a) Rep hiring criteria
    - b) Territory assignment fairness and account distribution
    - c) Product pricing
@@ -425,7 +431,9 @@ The company has 20 field sales reps. Design a territory plan that:
 
 #### Exercise 5.2: Define ICP
 
-A company sells an AI-powered customer support automation platform. It is priced at $2,000/month for a base plan. Using public information and reasonable assumptions, define:
+A company sells an AI-powered customer support automation platform. 
+  It is priced at $2,000/month for a base plan. Using public information and reasonable assumptions, 
+  define:
 
 1. The ideal company size (employees and revenue ranges)
 2. The most promising industries
@@ -435,8 +443,11 @@ A company sells an AI-powered customer support automation platform. It is priced
 
 #### Exercise 5.3: Segment Migration
 
-A company has 1,000 customers acquired through a self-serve model. Average ACV is $5K. Churn rate is 8% monthly. The company wants to identify which customers could be upgraded to a managed segment with a $25K ACV.
+A company has 1,000 customers acquired through a self-serve model. Average ACV is $5K. 
+  Churn rate is 8% monthly. The company wants to identify which customers could be upgraded to a 
+  managed segment with a $25K ACV.
 
-Design a scoring model that identifies upgrade candidates. What data points would you use? What threshold would trigger a sales outreach?
+Design a scoring model that identifies upgrade candidates. What data points would you use? 
+  What threshold would trigger a sales outreach?
 
 ---

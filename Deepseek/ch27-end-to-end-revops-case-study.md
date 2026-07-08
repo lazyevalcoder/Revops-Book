@@ -956,7 +956,8 @@ This sequence prioritizes foundation before measurement, infrastructure before i
 
 #### Exercise 1: ICP Profile Card
 
-Given the following customer segments for a fictional B2B SaaS company (not Nexus), create an ICP profile card:
+Given the following customer segments for a fictional B2B SaaS company (not Nexus), create an ICP 
+  profile card:
 
 - Segment A: 120 customers, $15K avg ACV, 55% GRR, mostly funded startups
 - Segment B: 45 customers, $85K avg ACV, 92% GRR, mostly public companies
@@ -966,7 +967,8 @@ Which segment is the ICP? What additional data would you need to confirm?
 
 #### Exercise 2: Territory Fairness Calculation
 
-Two territories have the following account distribution. Calculate the Gini coefficient and determine whether the territories need rebalancing.
+Two territories have the following account distribution. Calculate the Gini coefficient and 
+  determine whether the territories need rebalancing.
 
 | Territory | Account 1 ACV | Account 2 ACV | Account 3 ACV | Account 4 ACV | Account 5 ACV |
 |-----------|--------------|--------------|--------------|--------------|--------------|
@@ -975,32 +977,46 @@ Two territories have the following account distribution. Calculate the Gini coef
 
 #### Exercise 3: Lead Scoring Model Design
 
-Design a 100-point lead scoring model for a B2B professional services company. Define three scoring dimensions, assign point values, and set thresholds for MQL, SAL, and SQL. Consider that the company sells to HR departments and the buying cycle involves 3-5 stakeholders.
+Design a 100-point lead scoring model for a B2B professional services company. 
+  Define three scoring dimensions, assign point values, and set thresholds for MQL, SAL, and SQL. 
+  Consider that the company sells to HR departments and the buying cycle involves 3-5 stakeholders.
 
 #### Exercise 4: CRM Object Model
 
-Draw an entity-relationship diagram for a B2B marketplace that connects buyers and sellers. The marketplace charges a commission on each transaction. Include objects for: Account (both buyer and seller types), Listing, Order, Commission, Payout, and Dispute.
+Draw an entity-relationship diagram for a B2B marketplace that connects buyers and sellers. 
+  The marketplace charges a commission on each transaction. Include objects for: Account (both buyer 
+  and seller types), Listing, Order, Commission, Payout, and Dispute.
 
 #### Exercise 5: Funnel Bottleneck Diagnosis
 
-The following funnel data shows a 3-month trend. Identify the primary bottleneck, calculate the bottleneck index, and recommend three possible root causes.
+The following funnel data shows a 3-month trend. Identify the primary bottleneck, calculate the 
+  bottleneck index, and recommend three possible root causes.
 
-| Month | Visit | Trial | MQL | SAL | Demo | Proposal | Won |
-|-------|-------|-------|-----|-----|------|----------|-----|
-| Jan | 5,000 | 450 | 90 | 65 | 48 | 22 | 10 |
-| Feb | 5,200 | 420 | 72 | 50 | 36 | 16 | 7 |
-| Mar | 4,800 | 380 | 58 | 40 | 28 | 12 | 5 |
+| Month | Jan | Feb | Mar |
+|-------|-----|-----|-----|
+| Visit | 5,000 | 5,200 | 4,800 |
+| Trial | 450 | 420 | 380 |
+| MQL | 90 | 72 | 58 |
+| SAL | 65 | 50 | 40 |
+| Demo | 48 | 36 | 28 |
+| Proposal | 22 | 16 | 12 |
+| Won | 10 | 7 | 5 |
 
 #### Exercise 6: Forecast Accuracy Analysis
 
-A sales team forecast $1.2M in Q1. Actual was $780K. Using the four forecast methods from Chapter 18, calculate MAPE and forecast bias. If the stage-weighted model predicted $850K and the ML model predicted $810K, which single method would have been most accurate? What hybrid weighting would you recommend for Q2?
+A sales team forecast $1.2M in Q1. Actual was $780K. Using the four forecast methods from Chapter 
+  18, calculate MAPE and forecast bias. If the stage-weighted model predicted $850K and the ML model 
+  predicted $810K, which single method would have been most accurate? 
+  What hybrid weighting would you recommend for Q2?
 
 #### Exercise 7: Compensation Plan Calculation
 
-An AE has a $500K annual quota, $120K OTE (50/50 split), and a threshold of 80%. She closes $420K in the first half and $280K in the second half. Calculate:
+An AE has a $500K annual quota, $120K OTE (50/50 split), and a threshold of 80%. 
+  She closes $420K in the first half and $280K in the second half. Calculate:
 a) Is she above the 80% threshold for the full year?
 b) What is her total commission at 1.0x rate (12%)?
-c) If the first half closes at 25% above plan rate and second half at 15% below plan rate, what are the implications?
+c) If the first half closes at 25% above plan rate and second half at 15% below plan rate, what are 
+  the implications?
 
 #### Exercise 8: Health Score Composition
 
@@ -1009,32 +1025,60 @@ A customer has the following data:
 - Support: 4 tickets in the last month (2 medium, 2 low severity), average resolution time 48 hours
 - NPS: 42 (industry average: 35)
 
-Calculate the composite health score using the framework from Deliverable 8. Is this account Green, Yellow, Orange, or Red? What action would you recommend?
+Calculate the composite health score using the framework from Deliverable 8. 
+  Is this account Green, Yellow, Orange, or Red? What action would you recommend?
 
 #### Exercise 9: Executive Dashboard Design
 
-You are the RevOps lead for a $25M ARR B2B SaaS company. Your CEO asks for a one-page dashboard that tells the board whether the company is healthy. Select 8-12 metrics from the Tier-1, Tier-2, and Tier-3 hierarchy. For each metric, define the target, the data source, and the owner. Draw the dashboard layout showing how you would visually arrange the metrics.
+You are the RevOps lead for a $25M ARR B2B SaaS company. Your CEO asks for a one-page dashboard that 
+  tells the board whether the company is healthy. Select 8-12 metrics from the Tier-1, Tier-2, and 
+  Tier-3 hierarchy. For each metric, define the target, the data source, and the owner. 
+  Draw the dashboard layout showing how you would visually arrange the metrics.
 
 ---
 
 ### Conclusion
 
-The RevOps operating model is not a project with a finish date. It is a system that must be designed, built, operated, and continuously improved. The nine deliverables in this case study represent the minimum viable operating model for a growth-stage B2B SaaS company — but every company will adapt them to its specific context, stage, and challenges.
+The RevOps operating model is not a project with a finish date. 
+  It is a system that must be designed, built, operated, and continuously improved. 
+  The nine deliverables in this case study represent the minimum viable operating model for a 
+  growth-stage B2B SaaS company — but every company will adapt them to its specific context, 
+  stage, and challenges.
 
-What the operating model enables is the transition from reactive to proactive revenue management. A company without RevOps reacts to missed forecasts, customer churn, and pipeline shortfalls. A company with a complete operating model anticipates them, diagnoses root causes before symptoms become crises, and improves systematically rather than frantically.
+What the operating model enables is the transition from reactive to proactive revenue management. 
+  A company without RevOps reacts to missed forecasts, customer churn, and pipeline shortfalls. 
+  A company with a complete operating model anticipates them, diagnoses root causes before symptoms 
+  become crises, and improves systematically rather than frantically.
 
 The Principles That Endure:
 
-1. **Revenue is a system.** It must be designed, measured, and improved holistically. No single department owns revenue.
-2. **Data is the foundation.** Every decision in the operating model depends on data quality. Invest in data as if the entire business depends on it — because it does.
-3. **Process connects everything.** The nine deliverables are not independent workstreams. They are connected by processes — handoffs, data flows, decision points — that must be explicitly designed.
-4. **People come first.** The best CRM architecture, forecast model, and compensation plan fail if the team is misaligned, untrained, or unmotivated. The operating model exists to enable people, not replace them.
-5. **Start where you are.** The capstone sequence is an ideal. In practice, every company starts from a different place. Begin with the deliverable that will have the greatest impact on your most pressing problem, and build from there.
+1. **Revenue is a system.** It must be designed, measured, and improved holistically. 
+   No single department owns revenue.
+2. **Data is the foundation.** Every decision in the operating model depends on data quality. 
+   Invest in data as if the entire business depends on it — because it does.
+3. **Process connects everything.** The nine deliverables are not independent workstreams. 
+   They are connected by processes — handoffs, data flows, decision points — that must be 
+   explicitly designed.
+4. **People come first.** The best CRM architecture, forecast model, and compensation plan fail if 
+   the team is misaligned, untrained, or unmotivated. The operating model exists to enable people, 
+   not replace them.
+5. **Start where you are.** The capstone sequence is an ideal. 
+   In practice, every company starts from a different place. Begin with the deliverable that will 
+   have the greatest impact on your most pressing problem, and build from there.
 
-Sarah Chen's operating model is now documented, measurable, and board-ready. The next chapter of Nexus Analytics's story belongs to the CEO, the CRO, and the team — operating the system, refining it, and proving that a well-designed Revenue Engine produces predictable, efficient, and scalable growth.
+Sarah Chen's operating model is now documented, measurable, and board-ready. 
+  The next chapter of Nexus Analytics's story belongs to the CEO, the CRO, and the team — 
+  operating the system, refining it, and proving that a well-designed Revenue Engine produces 
+  predictable, efficient, and scalable growth.
 
-That is what Revenue Operations is designed to do. And that is what this book has prepared you to build.
+That is what Revenue Operations is designed to do. And that is what this book has prepared you to 
+  build.
 
 ---
 
-*This concludes Chapter 27 and the complete Revenue Operations textbook. The twenty-seven chapters across eight parts have covered the full breadth of RevOps: from the foundations of the Revenue Engine concept to the detail of a CRM field definition, from the strategy of pricing to the mechanics of a commit call, from the analytics of a funnel dashboard to the team dynamics of a career ladder. The operating model is the integration of all of it — and now it is yours to build.*
+*This concludes Chapter 27 and the complete Revenue Operations textbook. 
+  The twenty-seven chapters across eight parts have covered the full breadth of RevOps: from the 
+  foundations of the Revenue Engine concept to the detail of a CRM field definition, from the 
+  strategy of pricing to the mechanics of a commit call, from the analytics of a funnel dashboard to 
+  the team dynamics of a career ladder. The operating model is the integration of all of it — and 
+  now it is yours to build.*

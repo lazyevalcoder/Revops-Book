@@ -296,7 +296,9 @@ The most common mistake new RevOps operators make is trying to fix everything at
 
 #### 8.1 Knowledge Check
 
-1. A company's sales team blames marketing for low-quality leads, marketing says sales never follows up, and CS says neither tells them what was promised at close. Which stage of the RevOps maturity model does this describe?
+1. A company's sales team blames marketing for low-quality leads, marketing says sales never follows 
+   up, and CS says neither tells them what was promised at close. 
+   Which stage of the RevOps maturity model does this describe?
    - a) Siloed
    - b) Aware
    - c) Integrated
@@ -308,19 +310,22 @@ The most common mistake new RevOps operators make is trying to fix everything at
    - c) Onboard
    - d) Advocate
 
-3. A company reports 3.2x pipeline coverage, 82% forecast accuracy, and 95% data completeness. These metrics measure which dimension of RevOps health?
+3. A company reports 3.2x pipeline coverage, 82% forecast accuracy, and 95% data completeness. 
+   These metrics measure which dimension of RevOps health?
    - a) Financial performance
    - b) Customer satisfaction
    - c) Process health
    - d) Product quality
 
-4. A CFO asks why revenue fell despite marketing generating more leads than ever. Which "revenue as a system" property best explains this?
+4. A CFO asks why revenue fell despite marketing generating more leads than ever. 
+   Which "revenue as a system" property best explains this?
    - a) Linearity — more inputs always produce more outputs
    - b) Independence — departments operate without affecting each other
    - c) Interdependence — a breakdown in one stage can cancel gains in another
    - d) Predictability — revenue follows a fixed formula
 
-5. A RevOps analyst finds that 40% of closed-won deals experience a delay in handoff to customer success. What is this called?
+5. A RevOps analyst finds that 40% of closed-won deals experience a delay in handoff to customer 
+   success. What is this called?
    - a) Pipeline inflation
    - b) Forecast bias
    - c) Handoff friction
@@ -330,7 +335,9 @@ The most common mistake new RevOps operators make is trying to fix everything at
 
 #### Exercise 1.1: Assess RevOps Maturity
 
-Choose a company you know well (current employer, past employer, or a publicly traded company you follow). Using the maturity model from the Concepts section, determine which stage best describes the company. Write a one-page assessment that includes:
+Choose a company you know well (current employer, past employer, or a publicly traded company you 
+  follow). Using the maturity model from the Concepts section, determine which stage best describes 
+  the company. Write a one-page assessment that includes:
 
 1. Evidence for each stage characteristic
 2. The single biggest friction point in the revenue process
@@ -338,7 +345,8 @@ Choose a company you know well (current employer, past employer, or a publicly t
 
 #### Exercise 1.2: Map the Revenue Lifecycle
 
-Draw the revenue lifecycle for a subscription-based business (use mermaid or draw on paper). For each stage (Attract through Advocate), identify:
+Draw the revenue lifecycle for a subscription-based business (use mermaid or draw on paper). 
+  For each stage (Attract through Advocate), identify:
 
 1. Which department owns the stage
 2. One key metric for that stage
@@ -347,7 +355,8 @@ Draw the revenue lifecycle for a subscription-based business (use mermaid or dra
 
 #### Exercise 1.3: Identify System Problems
 
-List three problems in your current organization's revenue process that look like system problems rather than people problems. For each, identify:
+List three problems in your current organization's revenue process that look like system problems 
+  rather than people problems. For each, identify:
 
 1. Where the feedback loop breaks
 2. Which data silo prevents visibility

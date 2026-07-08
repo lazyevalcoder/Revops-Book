@@ -406,31 +406,40 @@ The workbook should be version-controlled and have a clear audit trail. When som
 
 #### 8.1 Knowledge Check
 
-1. A $100M ARR company targeting 25% growth calculates it needs 40 fully-ramped reps. With 18% attrition and 6-month ramp time, approximately how many total hires are needed in year 1?
+1. A $100M ARR company targeting 25% growth calculates it needs 40 fully-ramped reps. 
+   With 18% attrition and 6-month ramp time, approximately how many total hires are needed in year 
+   1?
    - a) 40
    - b) 47
    - c) 55
    - d) 64
 
-2. A company sets quotas at $1.2M per rep. Historical data shows 65% of reps hit at least 80% of quota, 30% hit 100%, and 5% exceed 120%. What does this distribution suggest about quota fairness?
+2. A company sets quotas at $1.2M per rep. Historical data shows 65% of reps hit at least 80% of 
+   quota, 30% hit 100%, and 5% exceed 120%. What does this distribution suggest about quota 
+   fairness?
    - a) Quotas are too low
    - b) Quotas are reasonable — 60-70% achieving near-target is healthy
    - c) Quotas are too high
    - d) The sales team is underperforming
 
-3. A company overassigns quotas by 15% (total quotas = 115% of target). If the target is $50M, what is the total quota pool?
+3. A company overassigns quotas by 15% (total quotas = 115% of target). 
+   If the target is $50M, what is the total quota pool?
    - a) $50.0M
    - b) $55.0M
    - c) $57.5M
    - d) $65.0M
 
-4. A plan allocates $500K to hire 5 new AEs starting in Q1. Each AE is expected to ramp to full productivity by Q3. The finance team questions the delay between hire and revenue. Which planning concept explains this?
+4. A plan allocates $500K to hire 5 new AEs starting in Q1. Each AE is expected to ramp to full 
+   productivity by Q3. The finance team questions the delay between hire and revenue. 
+   Which planning concept explains this?
    - a) Attrition buffer
    - b) Ramp curve impact
    - c) Coverage ratio
    - d) Quota attainability
 
-5. A company's planning process allocates budget in Q3 for the next fiscal year, finalizes quotas in late Q4, and conducts quarterly reviews. When should headcount planning occur relative to quota setting?
+5. A company's planning process allocates budget in Q3 for the next fiscal year, finalizes quotas in 
+   late Q4, and conducts quarterly reviews. When should headcount planning occur relative to quota 
+   setting?
    - a) After quota setting
    - b) Before quota setting
    - c) Simultaneously — capacity drives quota
@@ -480,6 +489,7 @@ A $50M ARR company plans to spend $20M on revenue generation next year. Industry
 Current spend is:
 - 40% marketing, 45% sales, 8% CS, 7% RevOps
 
-The company's primary challenge is retention (NRR is 92%). Recommend a budget reallocation with justification.
+The company's primary challenge is retention (NRR is 92%). Recommend a budget reallocation with 
+  justification.
 
 ---

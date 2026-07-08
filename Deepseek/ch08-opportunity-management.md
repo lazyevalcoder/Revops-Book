@@ -526,31 +526,40 @@ Win/loss analysis is only as good as the data captured during the opportunity li
 
 #### 8.1 Knowledge Check
 
-1. A deal has been in the "Negotiation" stage for 60 days with no change in amount, no new contacts added, and a close date that has slipped three times. What pipeline hygiene issue does this suggest?
+1. A deal has been in the "Negotiation" stage for 60 days with no change in amount, no new contacts 
+   added, and a close date that has slipped three times. What pipeline hygiene issue does this 
+   suggest?
    - a) Amount inflation
    - b) Ghost deal
    - c) Stage regression
    - d) Stale deal — needs verification
 
-2. A sales rep forecasts a $500K deal as "Commit" for this quarter. The deal is in "Proposal" stage with a 50% probability. Historical data shows that only 40% of Proposal-stage deals close, and the manager knows this rep has a pattern of 15% over-optimism. What should the adjusted forecast value be?
+2. A sales rep forecasts a $500K deal as "Commit" for this quarter. 
+   The deal is in "Proposal" stage with a 50% probability. Historical data shows that only 40% of 
+   Proposal-stage deals close, and the manager knows this rep has a pattern of 15% over-optimism. 
+   What should the adjusted forecast value be?
    - a) $200K
    - b) $170K
    - c) $250K
    - d) $500K
 
-3. A company defines exit criteria for the "Demo" stage as "technical validation completed with champion sign-off." Who should verify this criterion before the deal progresses?
+3. A company defines exit criteria for the "Demo" stage as "technical validation completed with 
+   champion sign-off." Who should verify this criterion before the deal progresses?
    - a) The AE alone
    - b) The sales engineer who ran the demo
    - c) The deal desk or RevOps (independent verification)
    - d) The customer's procurement team
 
-4. A company runs a weekly pipeline call where each rep's top 3 deals are reviewed by the manager. Which level of deal review does this represent?
+4. A company runs a weekly pipeline call where each rep's top 3 deals are reviewed by the manager. 
+   Which level of deal review does this represent?
    - a) Executive review
    - b) Forecast call
    - c) Weekly 1:1
    - d) Quarterly business review
 
-5. An analysis of stage history shows that 22% of deals that reach "Negotiation" regress back to "Proposal." The cure rate (deals that eventually close after regression) is only 30%. What action should RevOps take?
+5. An analysis of stage history shows that 22% of deals that reach "Negotiation" regress back to 
+   "Proposal." The cure rate (deals that eventually close after regression) is only 30%. 
+   What action should RevOps take?
    - a) Eliminate the Negotiation stage
    - b) Investigate whether exit criteria for Proposal stage are weak
    - c) Increase the probability for both stages
@@ -560,7 +569,9 @@ Win/loss analysis is only as good as the data captured during the opportunity li
 
 #### Exercise 8.1: Design Stage Definitions
 
-A B2B SaaS company with $25K ACV sells to mid-market companies. The sales cycle averages 60 days. The current process has 3 stages (Qualify, Demo, Close) with no exit criteria. The win rate is 20% and the company believes it is leaving revenue on the table.
+A B2B SaaS company with $25K ACV sells to mid-market companies. The sales cycle averages 60 days. 
+  The current process has 3 stages (Qualify, Demo, Close) with no exit criteria. 
+  The win rate is 20% and the company believes it is leaving revenue on the table.
 
 Design a 5-stage opportunity framework including:
 1. Stage names and descriptions
@@ -605,14 +616,16 @@ A company has the following historical data for its sales team:
 
 The quarterly quota is $2M. Build a forecast that:
 1. Applies historical accuracy adjustments to each rep's Commit
-2. Adds a conservative contribution from Upside (assume 35% conversion for high-accuracy reps, 20% for low-accuracy reps)
+2. Adds a conservative contribution from Upside (assume 35% conversion for high-accuracy reps, 20% 
+   for low-accuracy reps)
 3. Calculates the adjusted forecast total
 4. Identifies the gap to quota
 5. Recommends actions to close the gap
 
 #### Exercise 8.4: Design a Pipeline Cleanup Process
 
-A company has 400 active opportunities, but the RevOps team suspects that 25-30% are stale or inaccurate. Design a pipeline cleanup campaign including:
+A company has 400 active opportunities, but the RevOps team suspects that 25-30% are stale or 
+  inaccurate. Design a pipeline cleanup campaign including:
 1. Criteria for identifying stale/inaccurate deals
 2. A workflow for rep review and validation
 3. Escalation process for disputed deals

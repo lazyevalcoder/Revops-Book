@@ -528,25 +528,31 @@ flowchart LR
 
 #### 8.1 Knowledge Check
 
-1. A company needs to track which products are sold on each opportunity, including quantity, list price, and discount per line item. Which relationship pattern should be used?
+1. A company needs to track which products are sold on each opportunity, including quantity, list 
+   price, and discount per line item. Which relationship pattern should be used?
    - a) Opportunity → custom field with product names
    - b) Opportunity → OpportunityLineItem → PricebookEntry → Product2
    - c) Product2 → PricebookEntry directly
    - d) Contact → OpportunityLineItem → Product2
 
-2. A VP of Sales should see all opportunities in their region but should not be able to edit opportunities owned by other reps unless they are in their reporting hierarchy. Which CRM security layer addresses this?
+2. A VP of Sales should see all opportunities in their region but should not be able to edit 
+   opportunities owned by other reps unless they are in their reporting hierarchy. 
+   Which CRM security layer addresses this?
    - a) Field-level security
    - b) Object-level permissions
    - c) Record-level access (sharing rules and role hierarchy)
    - d) Login IP restrictions
 
-3. A company needs to create a custom object for "Partner Deal Registration." What naming convention should the custom object API name follow?
+3. A company needs to create a custom object for "Partner Deal Registration." What naming convention 
+   should the custom object API name follow?
    - a) PartnerDealRegistration
    - b) partner_deal_registration__c
    - c) Partner_Deal_Registration__c
    - d) PartnerDealRegistration_custom
 
-4. A company currently uses roles, manual data entry, and approval processes but no declarative automation (flows) or code. According to the automation maturity principle, what should they implement next?
+4. A company currently uses roles, manual data entry, and approval processes but no declarative 
+   automation (flows) or code. According to the automation maturity principle, what should they 
+   implement next?
    - a) Custom Apex triggers
    - b) Declarative automation (Flow/Workflow) before custom code
    - c) Third-party iPaaS
@@ -562,7 +568,9 @@ flowchart LR
 
 **Exercise 11.1 — Design a CRM Data Model**
 
-You are building a CRM for a B2B SaaS company that sells a collaborative project management tool. Your customer base ranges from 10-person startups to 500-person enterprises. The company also has a free tier, a self-serve paid tier, and an enterprise sales tier.
+You are building a CRM for a B2B SaaS company that sells a collaborative project management tool. 
+  Your customer base ranges from 10-person startups to 500-person enterprises. 
+  The company also has a free tier, a self-serve paid tier, and an enterprise sales tier.
 
 Design:
 1. The core objects (standard and custom) you would need
@@ -572,7 +580,8 @@ Design:
 
 **Exercise 11.2 — Write Permission Rules**
 
-You have the following roles in your revenue org: Marketing Manager, SDR, AE, CS Manager, Sales Engineer, RevOps Analyst, VP of Sales.
+You have the following roles in your revenue org: Marketing Manager, SDR, AE, CS Manager, Sales 
+  Engineer, RevOps Analyst, VP of Sales.
 
 For each role, specify:
 - Read/create/edit/delete permissions on Account, Contact, Lead, Opportunity, Contract
@@ -588,6 +597,9 @@ Write three validation rules (in English, not code) for an Opportunity object:
 
 **Exercise 11.4 — Map Fields Across Systems**
 
-You need to merge a HubSpot CRM with Salesforce. The following fields exist in HubSpot but not in Salesforce: `hs_lifecyclestage_lead_date`, `hs_analytics_source`, `hs_email_click`. Map each to its closest Salesforce equivalent or create a custom field. Document your reasoning for each mapping.
+You need to merge a HubSpot CRM with Salesforce. The following fields exist in HubSpot but not in 
+  Salesforce: `hs_lifecyclestage_lead_date`, `hs_analytics_source`, `hs_email_click`. 
+  Map each to its closest Salesforce equivalent or create a custom field. 
+  Document your reasoning for each mapping.
 
 ---

@@ -559,31 +559,45 @@ Building an experimentation culture is harder than building an experimentation p
 
 ### 24.8.1 Knowledge Check
 
-1. An A/B test has a baseline conversion rate of 5%, MDE of 15% relative lift, α=0.05, and β=0.20 (80% power). The calculated sample size is 25,000 per variant. The test runs for 4 weeks and reaches 20,000 per variant before the marketing team asks for results because the test variant appears to be winning. What is the primary risk?
+1. An A/B test has a baseline conversion rate of 5%, MDE of 15% relative lift, α=0.05, and β=0.20 
+   (80% power). The calculated sample size is 25,000 per variant. 
+   The test runs for 4 weeks and reaches 20,000 per variant before the marketing team asks for 
+   results because the test variant appears to be winning. What is the primary risk?
    - a) The test is too expensive
    - b) Peeking — stopping before the required sample size inflates the false positive rate
    - c) The MDE was too large
    - d) The baseline rate is too low
 
-2. An experiment tests a new sales process: the treatment group (3 regions) uses a new discovery framework, and the control group (3 regions) uses the current process. Six months of data show a 12% lift in win rate. What is the most important threat to validity?
-   - a) Selection bias — regions may differ in ways that affect the outcome independent of the treatment
+2. An experiment tests a new sales process: the treatment group (3 regions) uses a new discovery 
+   framework, and the control group (3 regions) uses the current process. 
+   Six months of data show a 12% lift in win rate. What is the most important threat to validity?
+   - a) Selection bias — regions may differ in ways that affect the outcome independent of the 
+        treatment
    - b) Low sample size
    - c) The test duration is too long
    - d) The lift is too small to matter
 
-3. An experiment registry shows 48 experiments completed over 18 months. The ship rate (implemented as winner) is 27%. The average revenue lift per shipped experiment is 4.5%. Total experiment cost is $480K. Baseline revenue for the tested metrics is $40M. What is the experiment ROI?
+3. An experiment registry shows 48 experiments completed over 18 months. 
+   The ship rate (implemented as winner) is 27%. The average revenue lift per shipped experiment is 
+   4.5%. Total experiment cost is $480K. Baseline revenue for the tested metrics is $40M. 
+   What is the experiment ROI?
    - a) 50%
    - b) 112%
    - c) 200%
    - d) 500%
 
-4. A product team runs a funnel experiment to test a redesigned pricing page. The treatment page shows 18% higher click-through to sign-up but 5% lower revenue per sign-up. The experiment is significant at p=0.03 for click-through but p=0.15 for revenue per sign-up. What should the decision be?
+4. A product team runs a funnel experiment to test a redesigned pricing page. 
+   The treatment page shows 18% higher click-through to sign-up but 5% lower revenue per sign-up. 
+   The experiment is significant at p=0.03 for click-through but p=0.15 for revenue per sign-up. 
+   What should the decision be?
    - a) Ship it — the primary metric (click-through) is significant
-   - b) Do not ship — the revenue per sign-up decline, while not significant, is concerning and needs further investigation as a guardrail metric
+   - b) Do not ship — the revenue per sign-up decline, while not significant, is concerning and 
+        needs further investigation as a guardrail metric
    - c) Run the experiment longer for both metrics
    - d) Ship the treatment for 50% of traffic and monitor
 
-5. A company tests a new onboarding sequence. The treatment group ships with p=0.04, but it is the 6th metric tested on the same experiment. What correction should be applied?
+5. A company tests a new onboarding sequence. The treatment group ships with p=0.04, but it is the 
+   6th metric tested on the same experiment. What correction should be applied?
    - a) No correction needed — p < 0.05 is sufficient
    - b) Bonferroni correction — significance threshold should be 0.05 / 6 ≈ 0.008
    - c) Only test one metric per experiment
@@ -593,18 +607,21 @@ Building an experimentation culture is harder than building an experimentation p
 
 ### Exercise 24.1: Design a Funnel Experiment
 
-Velocity SaaS wants to test whether adding a "talk to sales" option on the self-serve pricing page increases conversion to paid. Currently, all sign-ups go through self-serve.
+Velocity SaaS wants to test whether adding a "talk to sales" option on the self-serve pricing page 
+  increases conversion to paid. Currently, all sign-ups go through self-serve.
 
 **Requirements:**
 1. State the null and alternative hypotheses
-2. Identify the randomization unit and sample size requirement (baseline 5%, MDE 15% relative lift, 80% power, α=0.05)
+2. Identify the randomization unit and sample size requirement (baseline 5%, MDE 15% relative lift, 
+   80% power, α=0.05)
 3. List the primary, secondary, and guardrail metrics
 4. Determine the minimum experiment duration
 5. Describe what would constitute a "stop early" risk and how to prevent it
 
 ### Exercise 24.2: Analysis of a Failed Experiment
 
-An experiment at EnterpriseCo tested a change to opportunity stage exit criteria (see Ch 8). Results showed:
+An experiment at EnterpriseCo tested a change to opportunity stage exit criteria (see Ch 8). 
+  Results showed:
 - Control group win rate: 22%
 - Treatment group win rate: 21%
 - p-value: 0.35
@@ -623,14 +640,17 @@ Answer:
 Using the schema in 24.3.3, build a registry for your own organization. Populate it with:
 1. 3 completed experiments (real or hypothetical) with outcomes
 2. 3 experiments in the pipeline with planned designs
-3. A quarterly review query that shows: experiments per domain, ship rate by domain, and cumulative revenue impact
+3. A quarterly review query that shows: experiments per domain, ship rate by domain, and cumulative 
+   revenue impact
 
 ### Exercise 24.4: Novelty Effect Detection
 
-You're 3 weeks into a 6-week experiment and the treatment group shows a 28% lift with p=0.01. Your power analysis said 4,000 per arm; you have 1,800 so far.
+You're 3 weeks into a 6-week experiment and the treatment group shows a 28% lift with p=0.01. 
+  Your power analysis said 4,000 per arm; you have 1,800 so far.
 
 1. What would you do? Stop or continue?
 2. How would you detect a novelty effect?
-3. Design a sequential testing approach that allows early stopping only if the effect exceeds a more stringent threshold
+3. Design a sequential testing approach that allows early stopping only if the effect exceeds a more 
+   stringent threshold
 
 ---

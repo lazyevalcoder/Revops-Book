@@ -416,33 +416,42 @@ The ultimate test of your compensation system is not whether commissions are cal
 
 #### 8.1 Knowledge Check
 
-1. A company has 20 enterprise AEs at $150K OTE (50/50 split) and a $60M revenue target. Expected attainment is 85%. What is the overassignment ratio if total quotas equal $68M?
+1. A company has 20 enterprise AEs at $150K OTE (50/50 split) and a $60M revenue target. 
+   Expected attainment is 85%. What is the overassignment ratio if total quotas equal $68M?
    - a) 85%
    - b) 100%
    - c) 113%
    - d) 125%
 
-2. A rep has a $1.2M quota and a tiered commission: 10% up to 80% attainment, 15% from 80-100%, and 20% above 100%. The rep closes $1.1M. What is the total commission?
+2. A rep has a $1.2M quota and a tiered commission: 10% up to 80% attainment, 15% from 80-100%, and 
+   20% above 100%. The rep closes $1.1M. What is the total commission?
    - a) $82,000
    - b) $96,000
    - c) $110,000
    - d) $138,000
 
-3. A company launches a SPIFF offering $500 for every new qualified meeting set by SDRs this month. After 4 weeks, SDRs set 3x the normal meetings but only 10% meet the quality bar (vs. usual 60%). What went wrong?
+3. A company launches a SPIFF offering $500 for every new qualified meeting set by SDRs this month. 
+   After 4 weeks, SDRs set 3x the normal meetings but only 10% meet the quality bar (vs. usual 60%). 
+   What went wrong?
    - a) The SPIFF amount was too low
    - b) The SPIFF was not tied to quality — it rewarded volume without quality criteria
    - c) SDRs are not capable
    - d) The SPIFF period was too short
 
-4. A company's commission cost as a percentage of revenue has risen from 7% to 12% over two years. Revenue grew 40% but the number of reps grew 80%. What is the most likely explanation?
+4. A company's commission cost as a percentage of revenue has risen from 7% to 12% over two years. 
+   Revenue grew 40% but the number of reps grew 80%. What is the most likely explanation?
    - a) Reps are getting better at selling
-   - b) The cost structure is shifting because headcount grew faster than revenue without proportional quota increases
+   - b) The cost structure is shifting because headcount grew faster than revenue without 
+        proportional quota increases
    - c) Commissions are too low
    - d) The product is too expensive
 
-5. A territory fairness analysis shows the highest-potential territory has an attainment rate of 95% (quota achieved) while the lowest has 42%. Adjusted for territory quality scores, the gap narrows to 95% vs. 78%. What is the appropriate next step?
+5. A territory fairness analysis shows the highest-potential territory has an attainment rate of 95% 
+   (quota achieved) while the lowest has 42%. Adjusted for territory quality scores, the gap narrows 
+   to 95% vs. 78%. What is the appropriate next step?
    - a) Fire the rep in the low-performing territory
-   - b) Use the territory quality adjustment to set differentiated quotas and rebalance account assignments
+   - b) Use the territory quality adjustment to set differentiated quotas and rebalance account 
+        assignments
    - c) Ignore the gap — sales is inherently uneven
    - d) Give the low-territory rep more SPIFFs
 
@@ -476,18 +485,21 @@ The following data represents four territories in your Western region:
 | West-4 | $50M | 120 | $8M | 45% | $60K |
 
 **Tasks:**
-1. Calculate a territory quality score for each territory (weight TAM 40%, accounts 20%, installed base 20%, win rate 20%)
+1. Calculate a territory quality score for each territory (weight TAM 40%, accounts 20%, installed 
+   base 20%, win rate 20%)
 2. Determine fair quota adjustments if total regional quota is $20M
 3. Recommend whether commission rates should be adjusted for lower-quality territories
 4. Propose a territory rebalancing plan
 
 #### Exercise 3: SPIFF Design
 
-Your company launches a new competitive displacement program targeting a specific competitor ("MarketRival"). You want to win 20 deals away from MarketRival in Q3.
+Your company launches a new competitive displacement program targeting a specific competitor 
+  ("MarketRival"). You want to win 20 deals away from MarketRival in Q3.
 
 **Tasks:**
 1. Design a SPIFF that targets competitive displacement (reward structure, duration, budget)
-2. Define the qualification criteria (what evidence is needed to prove it was a competitive displacement?)
+2. Define the qualification criteria (what evidence is needed to prove it was a competitive 
+   displacement?)
 3. Create a leaderboard template for tracking
 4. Model the expected ROI at 10, 20, and 30 displaced deals
 5. Design the post-SPIFF analysis to determine whether the behavior will persist

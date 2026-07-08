@@ -380,31 +380,39 @@ The most effective tool for journey monitoring is a cohort-based stage progressi
 
 #### 8.1 Knowledge Check
 
-1. A SaaS company improves its onboarding process and sees time-to-first-value drop from 30 days to 10 days. This improvement primarily affects which part of the customer journey?
+1. A SaaS company improves its onboarding process and sees time-to-first-value drop from 30 days to 
+   10 days. This improvement primarily affects which part of the customer journey?
    - a) Awareness
    - b) Evaluation
    - c) Purchase
    - d) Adoption
 
-2. A company finds that 25% of marketing leads never get contacted by sales, and 40% of closed-won customers experience a 2-week gap before their first CS call. What is the root cause?
+2. A company finds that 25% of marketing leads never get contacted by sales, and 40% of closed-won 
+   customers experience a 2-week gap before their first CS call. What is the root cause?
    - a) Poor product quality
    - b) Weak handoff protocols
    - c) Insufficient marketing spend
    - d) Overpriced subscription tiers
 
-3. A customer health score combines product usage (40%), support tickets (25%), relationship strength (20%), and financial health (15%). A customer has strong usage and financials but has opened 8 support tickets this month. What color should the health band likely be?
+3. A customer health score combines product usage (40%), support tickets (25%), relationship 
+   strength (20%), and financial health (15%). A customer has strong usage and financials but has 
+   opened 8 support tickets this month. What color should the health band likely be?
    - a) Green
    - b) Yellow
    - c) Orange
    - d) Red
 
-4. A manufacturer evaluating an IoT platform sends the VP of Engineering to technical evaluations while the CFO separately leads procurement negotiations. These happen on different timelines with different success criteria. What concept does this illustrate?
+4. A manufacturer evaluating an IoT platform sends the VP of Engineering to technical evaluations 
+   while the CFO separately leads procurement negotiations. These happen on different timelines with 
+   different success criteria. What concept does this illustrate?
    - a) Funnel acceleration
    - b) Divergent buying and user journeys
    - c) Handoff optimization
    - d) Account-based marketing
 
-5. A company benchmarks a 35% awareness-to-consideration rate and a 45% consideration-to-evaluation rate. The product team launches a new trial experience. Which metric would you watch first as a leading indicator of adoption improvement?
+5. A company benchmarks a 35% awareness-to-consideration rate and a 45% consideration-to-evaluation 
+   rate. The product team launches a new trial experience. Which metric would you watch first as a 
+   leading indicator of adoption improvement?
    - a) NPS score
    - b) Time-to-first-value
    - c) Annual churn rate
@@ -414,7 +422,8 @@ The most effective tool for journey monitoring is a cohort-based stage progressi
 
 #### Exercise 3.1: Map a Customer Journey
 
-Select a B2B SaaS product you have used. Map the complete customer journey from awareness through ongoing use. For each stage:
+Select a B2B SaaS product you have used. Map the complete customer journey from awareness through 
+  ongoing use. For each stage:
 
 1. Describe what the customer is trying to accomplish
 2. Identify the company touchpoint (website, email, sales call, support, etc.)
@@ -423,7 +432,8 @@ Select a B2B SaaS product you have used. Map the complete customer journey from 
 
 #### Exercise 3.2: Identify Handoff Risks
 
-For each of the following handoffs, identify two things that can go wrong and one process control that could prevent the problem:
+For each of the following handoffs, identify two things that can go wrong and one process control 
+  that could prevent the problem:
 
 1. Marketing qualified lead → Sales acceptance
 2. Closed-won opportunity → Customer onboarding
@@ -432,7 +442,9 @@ For each of the following handoffs, identify two things that can go wrong and on
 
 #### Exercise 3.3: Design a Journey Dashboard
 
-A B2B SaaS company with 500 customers wants to monitor customer journey health. Define a dashboard with exactly 7 metrics that would tell the RevOps team everything they need to know about journey performance. For each metric, specify:
+A B2B SaaS company with 500 customers wants to monitor customer journey health. 
+  Define a dashboard with exactly 7 metrics that would tell the RevOps team everything they need to 
+  know about journey performance. For each metric, specify:
 
 1. The formula
 2. The data source
@@ -448,6 +460,8 @@ A company's onboarding data shows:
 - Customer C: 28 days to first value, 55% retention
 - Customer D: 45 days to first value (did not reach value), 10% retention
 
-Plot time-to-value vs. retention. What is the inflection point? If the company acquires 100 customers per month at $10K ACV each, what is the annual revenue impact of reducing average onboarding time from 22 days to 10 days?
+Plot time-to-value vs. retention. What is the inflection point? 
+  If the company acquires 100 customers per month at $10K ACV each, what is the annual revenue 
+  impact of reducing average onboarding time from 22 days to 10 days?
 
 ---

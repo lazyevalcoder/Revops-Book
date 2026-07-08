@@ -499,31 +499,42 @@ The ultimate measure of operational excellence is boring: the absence of surpris
 
 #### 8.1 Knowledge Check
 
-1. A process map shows a step that takes 3 minutes of actual work but the cycle time from start to finish is 2 weeks because the step requires a manager's signature and the manager only reviews requests on Friday. Which lean concept does this illustrate?
+1. A process map shows a step that takes 3 minutes of actual work but the cycle time from start to 
+   finish is 2 weeks because the step requires a manager's signature and the manager only reviews 
+   requests on Friday. Which lean concept does this illustrate?
    - a) Defect — the step creates errors
    - b) Waiting — the process is delayed by a bottleneck (approval cadence)
    - c) Overprocessing — too much checking
    - d) Motion — the manager is walking too much
 
-2. A team applies the 5 Whys to a problem of "30% of invoices are sent with incorrect amounts." After five iterations, they identify the root cause as "the price book is not updated when a new pricing tier is launched." What category does this root cause fall into?
+2. A team applies the 5 Whys to a problem of "30% of invoices are sent with incorrect amounts." 
+   After five iterations, they identify the root cause as "the price book is not updated when a new 
+   pricing tier is launched." What category does this root cause fall into?
    - a) People — the pricing team is not competent
    - b) Process — no process exists to trigger price book updates when tiers change
    - c) Technology — the CRM is broken
    - d) Measurement — no one tracks invoice errors
 
-3. In a RACI matrix for the lead-to-cash process, the RevOps Analyst is marked as R for "Build pipeline report" and A for "Approve data quality rules." The RevOps Manager is A for the pipeline report and R for "Review forecast accuracy." What is one key issue with this matrix?
+3. In a RACI matrix for the lead-to-cash process, the RevOps Analyst is marked as R for "Build 
+   pipeline report" and A for "Approve data quality rules." The RevOps Manager is A for the pipeline 
+   report and R for "Review forecast accuracy." What is one key issue with this matrix?
    - a) Too many people involved
-   - b) The RevOps Analyst is Responsible for building the report but someone else (the Manager) is Accountable — this is correct design since R and A should differ
+   - b) The RevOps Analyst is Responsible for building the report but someone else (the Manager) is 
+        Accountable — this is correct design since R and A should differ
    - c) The RevOps Manager should be Responsible for everything
    - d) RACI matrices are not useful for RevOps
 
-4. A company identifies that its quote-to-cash process has 14 handoffs between systems and departments. The industry benchmark is 8. The average touch time is 45 minutes but the cycle time is 10 days. What is the process efficiency?
+4. A company identifies that its quote-to-cash process has 14 handoffs between systems and 
+   departments. The industry benchmark is 8. The average touch time is 45 minutes but the cycle time 
+   is 10 days. What is the process efficiency?
    - a) 0.3%
    - b) 0.5%
    - c) 0.7%
    - d) 3.1%
 
-5. A process improvement changes the lead routing step from manual assignment to automated rules. After implementation, the lead-to-contact time drops from 4 hours to 12 minutes. The improvement is sustained for 6 weeks. What is the next phase in the PDCA cycle?
+5. A process improvement changes the lead routing step from manual assignment to automated rules. 
+   After implementation, the lead-to-contact time drops from 4 hours to 12 minutes. 
+   The improvement is sustained for 6 weeks. What is the next phase in the PDCA cycle?
    - a) Plan — the cycle restarts for the next improvement
    - b) Do — implement the next change immediately
    - c) Check — verify the improvement is sustained and standardize the new process
@@ -533,7 +544,8 @@ The ultimate measure of operational excellence is boring: the absence of surpris
 
 #### Exercise 1: Map and Improve a Revenue Process
 
-Choose a revenue process from an earlier chapter (lead management Ch7, opportunity management Ch8, quote-to-cash Ch9, or forecasting Ch18).
+Choose a revenue process from an earlier chapter (lead management Ch7, opportunity management Ch8, 
+  quote-to-cash Ch9, or forecasting Ch18).
 
 **Tasks:**
 1. Create a Level 2 swimlane process map with at least 10 steps and 3 swimlanes

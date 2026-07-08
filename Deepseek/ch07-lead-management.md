@@ -557,31 +557,40 @@ For the RevOps operator, lead management is a system of rules, data, and automat
 
 #### 8.1 Knowledge Check
 
-1. A company uses BANT for qualification. A lead matches the ICP on company size and industry (fit score 85/100) and has visited the pricing page 4 times this week (intent score 70/100). Total score with 30% decay for intent activity older than 7 days is 145. The MQL threshold is 120, SQL is 160. What should the lead status be?
+1. A company uses BANT for qualification. A lead matches the ICP on company size and industry (fit 
+   score 85/100) and has visited the pricing page 4 times this week (intent score 70/100). 
+   Total score with 30% decay for intent activity older than 7 days is 145. 
+   The MQL threshold is 120, SQL is 160. What should the lead status be?
    - a) Raw Lead
    - b) MQL
    - c) SAL
    - d) SQL
 
-2. An SDR receives a lead that was previously disqualified 90 days ago because the prospect had no budget. The prospect is now at a new company. How should the system handle this?
+2. An SDR receives a lead that was previously disqualified 90 days ago because the prospect had no 
+   budget. The prospect is now at a new company. How should the system handle this?
    - a) Auto-disqualify — once rejected, always rejected
    - b) Recycle — the lead re-enters scoring with fresh data
    - c) Route to the oldest SDR on the team
    - d) Convert to a contact and ignore the lead
 
-3. A company has 6 lead sources: organic search, paid ads, partner referral, outbound prospecting, trade show, and webinar. Each generates a different conversion rate to opportunity. What taxonomy structure best supports analysis?
+3. A company has 6 lead sources: organic search, paid ads, partner referral, outbound prospecting, 
+   trade show, and webinar. Each generates a different conversion rate to opportunity. 
+   What taxonomy structure best supports analysis?
    - a) Flat list of 6 sources
    - b) Two-level hierarchy: Category (Inbound/Outbound) → Source Detail
    - c) Alphabetical sorting by source name
    - d) Assignment by SDR preference
 
-4. The MQL-to-SQL conversion rate dropped from 30% to 18% after the SDR team was restructured. Which is the most appropriate diagnostic step?
+4. The MQL-to-SQL conversion rate dropped from 30% to 18% after the SDR team was restructured. 
+   Which is the most appropriate diagnostic step?
    - a) Fire the SDR manager
    - b) Check whether the MQL threshold was changed or scoring criteria drifted
    - c) Reduce the number of MQLs generated
    - d) Increase the SQL threshold to compensate
 
-5. A lead scoring model has fit (explicit) weighted at 60% and intent (implicit) at 40%. A prospect from a target industry with a C-level title (fit = 90) has downloaded one white paper 45 days ago (intent score after decay = 15). What is the total score?
+5. A lead scoring model has fit (explicit) weighted at 60% and intent (implicit) at 40%. 
+   A prospect from a target industry with a C-level title (fit = 90) has downloaded one white paper 
+   45 days ago (intent score after decay = 15). What is the total score?
    - a) 54
    - b) 60
    - c) 69
@@ -591,7 +600,9 @@ For the RevOps operator, lead management is a system of rules, data, and automat
 
 #### Exercise 7.1: Build a Lead Scoring Model
 
-A B2B SaaS company sells project management software to mid-market companies ($50M-500M revenue). Target customers are in professional services, technology, and construction industries. The typical buyer is a Director of Operations or VP of Project Management.
+A B2B SaaS company sells project management software to mid-market companies ($50M-500M revenue). 
+  Target customers are in professional services, technology, and construction industries. 
+  The typical buyer is a Director of Operations or VP of Project Management.
 
 Design a lead scoring model with:
 1. Five explicit (fit) scoring criteria with weights and point values
@@ -641,7 +652,9 @@ Calculate:
 
 #### Exercise 7.4: Design a Lead Recycle Program
 
-A company nurtures leads that are not ready to buy. Currently, 60% of MQLs are recycled rather than disqualified. However, only 5% of recycled leads ever re-enter the active queue. The company has 50,000 leads in the nurture database.
+A company nurtures leads that are not ready to buy. Currently, 60% of MQLs are recycled rather than 
+  disqualified. However, only 5% of recycled leads ever re-enter the active queue. 
+  The company has 50,000 leads in the nurture database.
 
 Design a program to improve the recycle-to-revenue conversion including:
 1. Re-scoring frequency and criteria

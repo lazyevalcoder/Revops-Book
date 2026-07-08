@@ -421,19 +421,23 @@ A business model change is not a one-time project — it is a permanent shift in
 
 #### 8.1 Knowledge Check
 
-1. A SaaS company has $50M starting ARR, closed $12M in new business, lost $4M to churn, expanded $3M from existing customers, and lost $2M to contraction. What is the ending ARR?
+1. A SaaS company has $50M starting ARR, closed $12M in new business, lost $4M to churn, expanded 
+   $3M from existing customers, and lost $2M to contraction. What is the ending ARR?
    - a) $55M
    - b) $57M
    - c) $59M
    - d) $61M
 
-2. A salesperson negotiates a $200K, 3-year deal paid annually. Sales management reports it as $200K TCV, while finance records $200K in deferred revenue. What accounting principle explains this difference?
+2. A salesperson negotiates a $200K, 3-year deal paid annually. 
+   Sales management reports it as $200K TCV, while finance records $200K in deferred revenue. 
+   What accounting principle explains this difference?
    - a) Accrual accounting
    - b) ASC 606 — revenue recognized when control transfers
    - c) The matching principle
    - d) GAAP depreciation rules
 
-3. An e-commerce company with a 2.5% conversion rate, $120 AOV, and 35% gross margin has a customer who makes 6 purchases per year for 4 years. What is the approximate LTV?
+3. An e-commerce company with a 2.5% conversion rate, $120 AOV, and 35% gross margin has a customer 
+   who makes 6 purchases per year for 4 years. What is the approximate LTV?
    - a) $288
    - b) $720
    - c) $1,008
@@ -445,7 +449,8 @@ A business model change is not a one-time project — it is a permanent shift in
    - c) $1.5M
    - d) $8.5M
 
-5. A VC asks whether a company's growth is efficient. Which pair of metrics best answers this question?
+5. A VC asks whether a company's growth is efficient. Which pair of metrics best answers this 
+   question?
    - a) Total revenue and net income
    - b) CAC ratio and Magic Number
    - c) Website traffic and conversion rate
@@ -455,7 +460,8 @@ A business model change is not a one-time project — it is a permanent shift in
 
 #### Exercise 2.1: Classify Business Models
 
-For each of the following companies, identify the primary business model type and list three RevOps implications:
+For each of the following companies, identify the primary business model type and list three RevOps 
+  implications:
 
 1. Zoom
 2. Upwork
@@ -477,7 +483,9 @@ Then, calculate NRR and GRR. What does each tell you about the business?
 
 #### Exercise 2.3: Choose the Right Model
 
-A startup has built an AI-powered recruitment tool. Candidates create profiles (free). Employers pay to search and contact candidates. The founders are debating: should they charge employers a subscription fee, a per-contact fee, or a placement fee (percentage of salary)?
+A startup has built an AI-powered recruitment tool. Candidates create profiles (free). 
+  Employers pay to search and contact candidates. The founders are debating: should they charge 
+  employers a subscription fee, a per-contact fee, or a placement fee (percentage of salary)?
 
 Write a one-page analysis for each option covering:
 1. How each model affects sales process design

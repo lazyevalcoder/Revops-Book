@@ -635,33 +635,47 @@ Revenue intelligence is a spiral, not a straight line. The implementation path i
 
 ### 23.8.1 Knowledge Check
 
-1. A company's conversation intelligence platform flags that reps talk 65% of the time during discovery calls (benchmark: <50%), and competitors are mentioned in 40% of deals that later become lost. What action should RevOps take?
+1. A company's conversation intelligence platform flags that reps talk 65% of the time during 
+   discovery calls (benchmark: <50%), and competitors are mentioned in 40% of deals that later 
+   become lost. What action should RevOps take?
    - a) Tell reps to talk less
-   - b) Use the data to build objection-handling playbooks and coach reps on discovery questioning technique
+   - b) Use the data to build objection-handling playbooks and coach reps on discovery questioning 
+        technique
    - c) Block competitor mentions from the report
    - d) Reduce the number of discovery calls
 
-2. A predictive lead scoring model achieves AUC-ROC of 0.82, lift of 2.1x at 20% threshold, and calibration of 0.72. The business wants to use it to prioritize outbound prospecting. Which metric is most concerning?
+2. A predictive lead scoring model achieves AUC-ROC of 0.82, lift of 2.1x at 20% threshold, and 
+   calibration of 0.72. The business wants to use it to prioritize outbound prospecting. 
+   Which metric is most concerning?
    - a) AUC-ROC 0.82 — this is too low
-   - b) Calibration 0.72 — the model's probability estimates do not match actual outcomes, meaning a "70% score" actually converts at ~50%
+   - b) Calibration 0.72 — the model's probability estimates do not match actual outcomes, meaning 
+        a "70% score" actually converts at ~50%
    - c) Lift 2.1x — not enough improvement over random
    - d) None — all metrics are acceptable
 
-3. A company deploys a next-best-action (NBA) engine. The NBA-001 rule fires when `decision_criteria IS NULL AND opp_age_days > 14`. Acceptance rate is 38% and completion rate is 72%. What do these rates indicate?
+3. A company deploys a next-best-action (NBA) engine. The NBA-001 rule fires when `decision_criteria 
+   IS NULL AND opp_age_days > 14`. Acceptance rate is 38% and completion rate is 72%. 
+   What do these rates indicate?
    - a) The rule is not useful — 38% acceptance is too low
-   - b) The rule is reasonably effective — nearly 4 in 10 reps take the recommendation and 3 in 4 of those complete it
+   - b) The rule is reasonably effective — nearly 4 in 10 reps take the recommendation and 3 in 4 
+        of those complete it
    - c) The model version needs to be updated
    - d) The confidence threshold is too high
 
-4. An AI-assisted selling tool costs $50/rep/month and saves each rep 1 hour per week on data entry. 20 reps use the tool. The average hourly cost per rep (fully loaded) is $25. What is the monthly ROI?
+4. An AI-assisted selling tool costs $50/rep/month and saves each rep 1 hour per week on data entry. 
+   20 reps use the tool. The average hourly cost per rep (fully loaded) is $25. 
+   What is the monthly ROI?
    - a) 10%
    - b) 25%
    - c) 40%
    - d) 100%
 
-5. A company builds a churn prediction model using usage, support, and financial data. The model's feature importance shifts significantly from month to month: login frequency goes from rank 1 to rank 8 in one quarter. What does this suggest?
+5. A company builds a churn prediction model using usage, support, and financial data. 
+   The model's feature importance shifts significantly from month to month: login frequency goes 
+   from rank 1 to rank 8 in one quarter. What does this suggest?
    - a) The model is learning fast
-   - b) Feature instability — the model may lack robust signal or the data pipeline has quality issues
+   - b) Feature instability — the model may lack robust signal or the data pipeline has quality 
+        issues
    - c) Login frequency was incorrectly selected as a feature
    - d) The business is changing too quickly for any model
 
@@ -669,7 +683,8 @@ Revenue intelligence is a spiral, not a straight line. The implementation path i
 
 ### Exercise 23.1: Build a Feature Matrix
 
-Given the following business problem — *predict which existing customers are likely to expand their contract value in the next 90 days* — design a feature matrix.
+Given the following business problem — *predict which existing customers are likely to expand 
+  their contract value in the next 90 days* — design a feature matrix.
 
 **Requirements:**
 - Identify 10-15 features across 4 categories: usage, engagement, firmographic, relationship
@@ -678,7 +693,8 @@ Given the following business problem — *predict which existing customers are l
 
 ### Exercise 23.2: Conversation Scorecard Design
 
-A RevOps team wants to create a call scorecard that predicts deal outcome. Based on Chapter 23.1.3, design:
+A RevOps team wants to create a call scorecard that predicts deal outcome. 
+  Based on Chapter 23.1.3, design:
 
 1. 5 conversation metrics that correlate with win rate
 2. A weighted scoring formula (weights sum to 100)
@@ -687,7 +703,8 @@ A RevOps team wants to create a call scorecard that predicts deal outcome. Based
 
 ### Exercise 23.3: Model Governance Playbook
 
-Your company has 4 predictive models in production (lead scoring, opportunity scoring, churn prediction, expansion prediction). Write a governance playbook covering:
+Your company has 4 predictive models in production (lead scoring, opportunity scoring, churn 
+  prediction, expansion prediction). Write a governance playbook covering:
 
 1. Monitoring cadence (what is checked daily, weekly, monthly)
 2. Retraining triggers and frequency
@@ -697,7 +714,8 @@ Your company has 4 predictive models in production (lead scoring, opportunity sc
 
 ### Exercise 23.4: RI Stack Assessment
 
-Assess your organization's current revenue intelligence maturity against the Stage 1-5 model. Identify:
+Assess your organization's current revenue intelligence maturity against the Stage 1-5 model. 
+  Identify:
 
 1. Current stage
 2. Three capability gaps to reach the next stage

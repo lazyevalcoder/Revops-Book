@@ -290,31 +290,37 @@ These alerts should route to the responsible team's communication channel with a
 
 #### 8.1 Knowledge Check
 
-1. A funnel has 10,000 visitors entering at the top, 3,000 becoming MQLs, 1,200 becoming SQLs, and 300 closing as won. What is the overall conversion rate from visitor to closed-won?
+1. A funnel has 10,000 visitors entering at the top, 3,000 becoming MQLs, 1,200 becoming SQLs, and 
+   300 closing as won. What is the overall conversion rate from visitor to closed-won?
    - a) 1.5%
    - b) 3.0%
    - c) 10.0%
    - d) 30.0%
 
-2. A company's Qualification stage has a 40% conversion rate and 25 days average duration. The benchmark is 55% and 10 days. Which metric is the stronger indicator of a bottleneck?
+2. A company's Qualification stage has a 40% conversion rate and 25 days average duration. 
+   The benchmark is 55% and 10 days. Which metric is the stronger indicator of a bottleneck?
    - a) Conversion rate alone — it is further from benchmark
    - b) Stage duration — 25 days vs. 10 days benchmark suggests deals are stuck
    - c) Both — low conversion and long duration together confirm a bottleneck
    - d) Neither — only overall funnel conversion matters
 
-3. A cohort of leads from January converts at 4.5% to won by March, while a February cohort converts at 5.2% by April. What conclusion can be drawn?
+3. A cohort of leads from January converts at 4.5% to won by March, while a February cohort converts 
+   at 5.2% by April. What conclusion can be drawn?
    - a) The February cohort is higher quality
    - b) A definitive comparison requires equal observation windows for both cohorts
    - c) January is a slower month
    - d) Conversion rates should not be compared across cohorts
 
-4. A company introduces a new lead qualification step and sees the MQL-to-SQL conversion rate drop from 35% to 22%. The SDR team claims the new step is hurting conversion. What should RevOps do?
+4. A company introduces a new lead qualification step and sees the MQL-to-SQL conversion rate drop 
+   from 35% to 22%. The SDR team claims the new step is hurting conversion. What should RevOps do?
    - a) Remove the new step immediately
-   - b) Check whether the new step is filtering out genuinely unqualified leads (improving downstream conversion) or blocking good leads
+   - b) Check whether the new step is filtering out genuinely unqualified leads (improving 
+        downstream conversion) or blocking good leads
    - c) Blame the SDR team for poor execution
    - d) Increase the MQL threshold to compensate
 
-5. A funnel analysis shows that 60% of drop-off happens between Evaluation and Commitment, and the average time in Evaluation is 45 days vs. 20 days benchmark. What is the likely root cause?
+5. A funnel analysis shows that 60% of drop-off happens between Evaluation and Commitment, and the 
+   average time in Evaluation is 45 days vs. 20 days benchmark. What is the likely root cause?
    - a) Pricing is too high
    - b) The product is too complex
    - c) The evaluation process lacks clear exit criteria or a forcing mechanism
@@ -337,7 +343,8 @@ You have the following monthly funnel data for a B2B SaaS company:
 
 1. Identify the bottleneck stage(s). Justify your answer with both conversion rate and time data.
 2. Calculate the overall conversion rate from Awareness to Closed-Won.
-3. If the company wants to increase closed-won volume by 30%, which stage improvement would have the greatest impact? Show the math.
+3. If the company wants to increase closed-won volume by 30%, which stage improvement would have the 
+   greatest impact? Show the math.
 4. What additional data would you want about the bottleneck stage to diagnose root cause?
 
 #### Exercise 16.2: Cohort Funnel Analysis
@@ -358,7 +365,9 @@ Using the following cohort data:
 
 #### Exercise 16.3: Funnel Design for a Multi-Product Company
 
-A company sells two products: a low-cost self-serve product ($100/month, no sales involvement) and an enterprise product ($50K ACV, full sales cycle). They share the same marketing funnel but split at the point of interest.
+A company sells two products: a low-cost self-serve product ($100/month, no sales involvement) and 
+  an enterprise product ($50K ACV, full sales cycle). They share the same marketing funnel but split 
+  at the point of interest.
 
 Design a funnel model that:
 1. Tracks both products through shared and separate stages.

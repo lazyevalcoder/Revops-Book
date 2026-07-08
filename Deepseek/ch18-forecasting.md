@@ -359,31 +359,40 @@ Each stage requires more data, more process discipline, and more analytical capa
 
 #### 8.1 Knowledge Check
 
-1. A rep has a $2M commit number for the quarter. At quarterly close, the actual closed revenue is $1.6M, and $200K of commit deals slipped to next quarter. What is this rep's commit accuracy?
+1. A rep has a $2M commit number for the quarter. At quarterly close, the actual closed revenue is 
+   $1.6M, and $200K of commit deals slipped to next quarter. What is this rep's commit accuracy?
    - a) 70%
    - b) 80%
    - c) 90%
    - d) 100%
 
-2. A company's forecast consistently overestimates revenue by 8-12% quarter after quarter. Reps claim deals are "75% likely" but the historical close rate for deals at that stage is 40%. What is the likely root cause?
+2. A company's forecast consistently overestimates revenue by 8-12% quarter after quarter. 
+   Reps claim deals are "75% likely" but the historical close rate for deals at that stage is 40%. 
+   What is the likely root cause?
    - a) The company has good pipeline hygiene
    - b) Reps are systematically over-optimistic and the forecast lacks calibration
    - c) The sales cycle is too short
    - d) Marketing needs to generate more leads
 
-3. A company uses a hybrid forecast: a statistical model predicts $4.2M, reps collectively commit $5.0M. The final result is $4.5M. The model's MAPE is 7% and reps' MAPE is 11%. What should the company do next quarter?
+3. A company uses a hybrid forecast: a statistical model predicts $4.2M, reps collectively commit 
+   $5.0M. The final result is $4.5M. The model's MAPE is 7% and reps' MAPE is 11%. 
+   What should the company do next quarter?
    - a) Trust only the model
    - b) Trust only the reps
    - c) Use a weighted blend that gives more weight to the model since it is more accurate
    - d) Abandon forecasting entirely
 
-4. A late-stage deal ($500K, Negotiation stage) has been in Negotiation for 90 days with no new activity for 3 weeks. The rep still lists it as Commit. What should the manager do in the commit call?
+4. A late-stage deal ($500K, Negotiation stage) has been in Negotiation for 90 days with no new 
+   activity for 3 weeks. The rep still lists it as Commit. What should the manager do in the commit 
+   call?
    - a) Accept it — the rep knows the deal best
    - b) Challenge the commit — require evidence of next steps and a firm timeline
    - c) Move it to Pipeline automatically
    - d) Remove it from the forecast
 
-5. A company with 18-month average sales cycles and $100M ARR is considering ML-based forecasting. The data team has 12 quarters of clean historical data with 8,000 closed deals. Should they proceed with ML?
+5. A company with 18-month average sales cycles and $100M ARR is considering ML-based forecasting. 
+   The data team has 12 quarters of clean historical data with 8,000 closed deals. 
+   Should they proceed with ML?
    - a) No — 8K deals is below the typical threshold of 10K+ and the sales cycle is long
    - b) Yes — any amount of data is sufficient
    - c) No — ML cannot forecast revenue
@@ -393,7 +402,8 @@ Each stage requires more data, more process discipline, and more analytical capa
 
 #### Exercise 1: Forecast Accuracy Calculation
 
-Using the following data, calculate commit accuracy, upside conversion, and overall forecast bias for Q3:
+Using the following data, calculate commit accuracy, upside conversion, and overall forecast bias 
+  for Q3:
 
 | Rep | Commit | Upside | Actual Closed |
 |-----|--------|--------|---------------|
@@ -404,7 +414,8 @@ Using the following data, calculate commit accuracy, upside conversion, and over
 1. Calculate commit accuracy for each rep and as a team.
 2. What percentage of upside converted to closed revenue?
 3. Is there a systematic bias? Which rep needs coaching?
-4. If the team had used a stage-weighted pipeline of $2.8M instead of the commit total of $2.4M, would the forecast have been more accurate?
+4. If the team had used a stage-weighted pipeline of $2.8M instead of the commit total of $2.4M, 
+   would the forecast have been more accurate?
 
 #### Exercise 2: Forecast Method Selection
 
@@ -415,9 +426,11 @@ A company has the following characteristics:
 - Stable market with predictable seasonality
 - No ML infrastructure
 
-Recommend a forecasting method. Justify your choice by comparing against the other four methods discussed in this chapter.
+Recommend a forecasting method. Justify your choice by comparing against the other four methods 
+  discussed in this chapter.
 
-The simplest quantitative forecast. Sum (deal value × stage probability) for all open opportunities. This is the default forecast in most CRMs.
+The simplest quantitative forecast. Sum (deal value × stage probability) for all open opportunities. 
+  This is the default forecast in most CRMs.
 
 **Formula:**
 ```
@@ -425,41 +438,55 @@ Forecast = Σ(deal_value_i × stage_probability_i)
 ```
 
 **Strengths:** Simple, transparent, easy to automate.
-**Weaknesses:** Assumes all deals at a given stage have equal probability; does not account for timing (a deal at 50% probability closing in six months is counted the same as one closing this month); does not learn from historical accuracy.
+**Weaknesses:** Assumes all deals at a given stage have equal probability; does not account for 
+  timing (a deal at 50% probability closing in six months is counted the same as one closing this 
+  month); does not learn from historical accuracy.
 
-**Best for:** Early-stage forecasting, pipeline health assessment, companies with consistent conversion patterns across deals.
+**Best for:** Early-stage forecasting, pipeline health assessment, companies with consistent 
+  conversion patterns across deals.
 
 #### Method 2: Historical Conversion
 
-Uses historical win rates by segment, source, stage, and rep tenure to calculate expected conversion.
+Uses historical win rates by segment, source, stage, and rep tenure to calculate expected 
+  conversion.
 
 **Formula:**
 ```
 Forecast = Σ(deal_value_i × historical_win_rate(segment_i, source_i, stage_i))
 ```
 
-**Strengths:** More accurate than stage-weighted because it accounts for differences across segments and sources; adapts to actual performance.
-**Weaknesses:** Requires clean historical data; assumes the past predicts the future; may not capture recent changes in market conditions.
+**Strengths:** More accurate than stage-weighted because it accounts for differences across segments 
+  and sources; adapts to actual performance.
+**Weaknesses:** Requires clean historical data; assumes the past predicts the future; may not 
+  capture recent changes in market conditions.
 
-**Best for:** Companies with 2+ years of stable sales data; organizations where pipeline composition changes slowly.
+**Best for:** Companies with 2+ years of stable sales data; organizations where pipeline composition 
+  changes slowly.
 
 #### Method 3: Time-Series Forecasting
 
-Uses historical revenue patterns to predict future revenue, independent of pipeline data. Common techniques include ARIMA, exponential smoothing, and linear regression on historical trends.
+Uses historical revenue patterns to predict future revenue, independent of pipeline data. 
+  Common techniques include ARIMA, exponential smoothing, and linear regression on historical 
+  trends.
 
 **Formula (simple linear trend):**
 ```
 Forecast(t+1) = β₀ + β₁ × t + Seasonal_Factor(t+1)
 ```
 
-**Strengths:** Does not depend on pipeline data quality; captures seasonality and trends; provides a benchmark independent of rep judgment.
-**Weaknesses:** Does not use available pipeline information; assumes historical patterns will repeat; provides no deal-level insight; unreliable during periods of significant change (new product launch, market shift).
+**Strengths:** Does not depend on pipeline data quality; captures seasonality and trends; provides a 
+  benchmark independent of rep judgment.
+**Weaknesses:** Does not use available pipeline information; assumes historical patterns will 
+  repeat; provides no deal-level insight; unreliable during periods of significant change (new 
+  product launch, market shift).
 
-**Best for:** Short-term forecasting (next 1-2 months) in stable businesses; as a cross-check against pipeline-based forecasts.
+**Best for:** Short-term forecasting (next 1-2 months) in stable businesses; as a cross-check 
+  against pipeline-based forecasts.
 
 #### Method 4: Machine Learning Forecast
 
-Uses a model (gradient boosting, random forest, or neural network) trained on historical deal and forecast data to predict close probability and expected close date for each deal.
+Uses a model (gradient boosting, random forest, or neural network) trained on historical deal and 
+  forecast data to predict close probability and expected close date for each deal.
 
 **Features typically include:**
 - Deal attributes: value, product line, segment, source
@@ -470,25 +497,38 @@ Uses a model (gradient boosting, random forest, or neural network) trained on hi
 - Rep attributes: tenure, historical win rate, quota attainment
 - Environmental: competitive presence, discount depth, deal age
 
-**Strengths:** Can capture complex non-linear relationships; continuously improves with more data; provides deal-level probability estimates.
-**Weaknesses:** Requires significant data infrastructure and data science capability; model interpretability is low ("black box"); requires retraining as conditions change; can produce absurd results if training data has biases.
+**Strengths:** Can capture complex non-linear relationships; continuously improves with more data; 
+  provides deal-level probability estimates.
+**Weaknesses:** Requires significant data infrastructure and data science capability; model 
+  interpretability is low ("black box"); requires retraining as conditions change; can produce 
+  absurd results if training data has biases.
 
-**Best for:** Companies with large deal volumes (10,000+ opportunities per year) and mature data infrastructure; organizations that can invest in data science talent.
+**Best for:** Companies with large deal volumes (10,000+ opportunities per year) and mature data 
+  infrastructure; organizations that can invest in data science talent.
 
 #### Method 5: Hybrid (Rep + Model)
 
-Combines statistical or ML model output with rep judgment. The most common approach in sophisticated revenue organizations.
+Combines statistical or ML model output with rep judgment. The most common approach in sophisticated 
+  revenue organizations.
 
 **Approach:**
-1. **Model generates baseline.** For each deal, the model produces a probability of closing in the period.
-2. **Rep provides override.** The rep classifies each deal into a forecast category with a stated probability, knowing the model's assessment.
-3. **Blend.** The final forecast is a weighted combination. The weight can be fixed (e.g., 60% model, 40% rep) or adaptive (the weight shifts toward whichever source has been more accurate for that rep historically).
-4. **Flag discrepancies.** Deals where rep and model disagree by more than a threshold (e.g., model says 30%, rep says 80%) trigger a review conversation.
+1. **Model generates baseline.** For each deal, the model produces a probability of closing in the 
+   period.
+2. **Rep provides override.** The rep classifies each deal into a forecast category with a stated 
+   probability, knowing the model's assessment.
+3. **Blend.** The final forecast is a weighted combination. The weight can be fixed (e.g., 60% 
+   model, 40% rep) or adaptive (the weight shifts toward whichever source has been more accurate for 
+   that rep historically).
+4. **Flag discrepancies.** Deals where rep and model disagree by more than a threshold (e.g., model 
+   says 30%, rep says 80%) trigger a review conversation.
 
-**Strengths:** Combines data-driven consistency with human contextual knowledge; flags overconfidence; improves over time as the model learns from rep corrections.
-**Weaknesses:** More complex to implement; requires discipline to avoid the rep simply overriding the model on every deal.
+**Strengths:** Combines data-driven consistency with human contextual knowledge; flags 
+  overconfidence; improves over time as the model learns from rep corrections.
+**Weaknesses:** More complex to implement; requires discipline to avoid the rep simply overriding 
+  the model on every deal.
 
-**Best for:** Most B2B organizations with moderate to large deal volumes and an established data practice.
+**Best for:** Most B2B organizations with moderate to large deal volumes and an established data 
+  practice.
 
 #### Comparison of Methods
 
