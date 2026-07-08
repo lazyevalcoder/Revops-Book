@@ -1,0 +1,6 @@
+node_modules/
+.vscode/
+*.log
+test-*.js
+inspect-*.js
+screenshot.js
