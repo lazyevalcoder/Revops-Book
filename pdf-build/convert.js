@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { pathToFileURL, fileURLToPath } from 'url';
 import { execSync } from 'child_process';
@@ -8,10 +8,24 @@ import puppeteer from 'puppeteer-core';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { d2ToMermaid, autoconfigure, analyzeBlock } from './mermaidify.js';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const D2_PATH = resolve(__dirname, 'bin', 'd2.exe');
+
+let _config = null;
+function getDiagramConfig() {
+  if (!_config) {
+    const configPath = resolve(__dirname, 'diagram-config.json');
+    if (existsSync(configPath)) {
+      _config = JSON.parse(readFileSync(configPath, 'utf-8'));
+    } else {
+      _config = {};
+    }
+  }
+  return _config;
+}
 
 const CSS = `
 @page {
@@ -106,6 +120,7 @@ pre {
   word-wrap: break-word;
   margin: 8pt 0;
   border-radius: 0;
+  page-break-inside: avoid;
 }
 pre code {
   background: none;
@@ -165,10 +180,20 @@ img { max-width: 100%; height: auto; }
 .d2-diagram {
   text-align: center;
   margin: 12pt 0;
+  page-break-inside: avoid;
 }
 .d2-diagram svg {
   max-width: 5.5in;
   height: auto;
+}
+
+.mermaid {
+  text-align: center;
+  margin: 12pt 0;
+  page-break-inside: avoid;
+}
+.mermaid svg {
+  max-width: 5.5in !important;
 }
 
 .page-break {
@@ -199,49 +224,49 @@ const renderer = {
   }
 };
 
-function compileD2(source) {
+function compileD2(source, sourceFilename, blockIndex) {
+  const config = getDiagramConfig();
+  const filename = sourceFilename ? sourceFilename.replace(/^.*[\\/]/, '') : null;
+  let blockConfig = filename && config[filename]
+    ? config[filename].find(bc => bc.blockIndex === blockIndex)
+    : null;
+
+  if (!blockConfig) {
+    blockConfig = autoconfigure(source);
+  }
+
+  const result = d2ToMermaid(source, blockConfig);
+  if (result) {
+    const analysis = blockConfig._analysis || analyzeBlock(source);
+    const cols = blockConfig.columns || 1;
+    const layout = cols > 1 ? `snake[${cols}]` : (blockConfig.orientation || 'td');
+    console.log(`  ↳ block ${blockIndex}: mermaid ${layout} (${analysis.nodeCount}n ${analysis.edgeCount}e)`);
+    if (blockConfig.warning) console.warn(`  ⚠ block ${blockIndex}: ${blockConfig.warning}`);
+    return result;
+  }
+
+  console.log(`  ↳ block ${blockIndex}: mermaid failed, trying d2 fallback...`);
+
   const tmpDir = resolve(tmpdir(), `d2-${randomBytes(4).toString('hex')}`);
   mkdirSync(tmpDir, { recursive: true });
   const d2File = resolve(tmpDir, 'diagram.d2');
   const svgFile = resolve(tmpDir, 'diagram.svg');
 
-  const layoutMatch = source.match(/^\/\/\s*layout:\s*(\S+)/m);
-  const requestedLayout = layoutMatch ? layoutMatch[1] : 'elk';
-
   writeFileSync(d2File, source, 'utf-8');
 
-  function tryLayout(layout) {
-    const flag = layout === 'elk' ? '--layout elk' : `--layout elk --elk-algorithm=${layout}`;
-    try {
-      execSync(
-        `"${D2_PATH}" "${d2File}" "${svgFile}" --theme 0 --pad 5 ${flag} --no-xml-tag`,
-        { timeout: 30000, stdio: 'pipe' }
-      );
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, err: e.stderr ? e.stderr.toString() : e.message };
-    }
-  }
-
-  if (requestedLayout !== 'elk') {
-    const result = tryLayout(requestedLayout);
-    if (result.ok) {
-      const svg = readFileSync(svgFile, 'utf-8');
-      return `<div class="d2-diagram">${svg}</div>\n`;
-    }
-    console.warn(`layout "${requestedLayout}" failed, retrying with elk...`);
-  }
-
-  const elk = tryLayout('elk');
-  if (elk.ok) {
+  try {
+    execSync(
+      `"${D2_PATH}" "${d2File}" "${svgFile}" --theme 0 --pad 5 --layout elk --no-xml-tag`,
+      { timeout: 30000, stdio: 'pipe' }
+    );
     const svg = readFileSync(svgFile, 'utf-8');
     return `<div class="d2-diagram">${svg}</div>\n`;
+  } catch (e) {
+    const errMsg = e.stderr ? e.stderr.toString() : e.message;
+    console.error('d2 fallback error:', errMsg);
+    const esc = source.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `<pre><code class="language-d2">${esc}</code></pre>\n`;
   }
-
-  const errMsg = elk.err;
-  console.error('d2 compile error:', errMsg);
-  const esc = source.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return `<pre><code class="language-d2">${esc}</code></pre>\n`;
 }
 
 async function addPageNumbers(pdfPath, startNumber) {
@@ -315,7 +340,8 @@ async function main() {
 
   // Step 2: Compile d2 blocks to SVGs
   console.log(`Compiling ${d2Blocks.length} d2 diagrams...`);
-  const compiledSvgs = d2Blocks.map(source => compileD2(source));
+  const basename = absInput.split(/[\\/]/).pop();
+  const compiledSvgs = d2Blocks.map((source, idx) => compileD2(source, basename, idx));
 
   marked.use({ renderer });
 
@@ -334,6 +360,25 @@ async function main() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>${CSS}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  themeVariables: {
+    fontSize: '11px',
+    primaryColor: '#ffffff',
+    primaryTextColor: '#1B2A4A',
+    primaryBorderColor: '#1B2A4A',
+    lineColor: '#1B2A4A',
+    secondaryColor: '#ffffff',
+    tertiaryColor: '#f5f5f5'
+  },
+  flowchart: {
+    useMaxWidth: false,
+    htmlLabels: true,
+    padding: 8
+  }
+});</script>
 </head>
 <body>
 ${bodyHtml}
@@ -359,6 +404,15 @@ ${bodyHtml}
     waitUntil: 'networkidle0',
     timeout: 60000
   });
+
+  // Wait for any mermaid diagrams to render
+  const hasMermaid = await page.evaluate(() => document.querySelectorAll('.mermaid').length > 0);
+  if (hasMermaid) {
+    console.log('Waiting for mermaid diagrams to render...');
+    await page.waitForSelector('.mermaid svg', { timeout: 15000 });
+    // Extra settle time for mermaid layout
+    await new Promise(r => setTimeout(r, 500));
+  }
 
   const headerHtml = chapterTitle
     ? `<div style="width:100%; padding:0 0.6in 0 0.75in; font-size:9pt; font-family:Georgia,'Times New Roman',serif; color:#999; vertical-align:top; text-align:right; font-style:italic;">${chapterTitle}</div>`

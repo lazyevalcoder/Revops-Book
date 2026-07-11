@@ -1,0 +1,5 @@
+{
+  "_note": "Per-block overrides for the auto-decision matrix. Only include blocks where the matrix picks wrong.",
+  "ch01-introduction-to-revenue-operations.md": [],
+  "ch02-business-models-and-revenue-models.md": []
+}
