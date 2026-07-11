@@ -94,14 +94,14 @@ These two journeys often involve different people, different timelines, and diff
 
 RevOps must support both journeys and recognize when they diverge. A deal can close (buying journey success) while adoption stalls (user journey failure), leading to churn at renewal time.
 
----
+
 
 ### 2. Process Maps
 
 #### End-to-End Customer Journey Flow
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Awareness] --> B[Consideration]
     B --> C[Evaluation]
     C --> D[Purchase]
@@ -109,29 +109,35 @@ flowchart LR
     E --> F[Adoption]
     F --> G[Expansion]
     G --> H[Renewal & Advocacy]
-    H -.-> F
-    H -.-> A
+    H -.->|loop| F
+    H -.->|loop| A
 ```
 
 #### B2B Buying Group Dynamics
 
 ```mermaid
-flowchart TD
-    subgraph Buyer Personas
-        P1[Economic Buyer - CFO]
-        P2[Technical Evaluator - CTO/IT]
-        P3[End User Champion - Department Lead]
-        P4[Procurement - Legal/Finance]
+flowchart LR
+
+    subgraph Journey["Buyer Journey"]
+        A[Awareness]
+        B[Consideration]
+        C[Evaluation]
+        D[Purchase]
+
+        A --> B --> C --> D
     end
-    subgraph Journey Stages
-        A[Awareness] --> B[Consideration]
-        B --> C[Evaluation]
-        C --> D[Purchase]
+
+    subgraph Personas["Buyer Personas"]
+        P1[CFO<br/>Economic Buyer]
+        P2[CTO / IT<br/>Technical Evaluator]
+        P3[Department Lead<br/>Champion]
+        P4[Legal / Finance<br/>Procurement]
     end
-    P1 -.->|Approves budget| D
-    P2 -.->|Validates tech| C
-    P3 -.->|Initiates need| A
-    P4 -.->|Negotiates terms| D
+
+    P3 -.-> A
+    P2 -.-> C
+    P1 -.-> D
+    P4 -.-> D
 ```
 
 #### Handoff Points Requiring RevOps Coordination
@@ -167,7 +173,6 @@ flowchart TD
     CLASS -->|0-59| RED[Critical - Save]
 ```
 
----
 
 ### 3. Data Models
 
@@ -176,17 +181,17 @@ flowchart TD
 The customer journey is represented in CRM systems through a set of connected objects that trace the relationship from first contact through ongoing engagement.
 
 ```mermaid
-erDiagram
-    Lead ||--o| Contact : converts-to
-    Contact ||--o| Account : belongs-to
-    Account ||--o| Opportunity : has
-    Opportunity ||--o| Contract : creates
-    Contract ||--o| Subscription : generates
-    Subscription ||--o| UsageEvent : tracks
-    Account ||--o| Case : opens
-    Case ||--o| SurveyResponse : receives
-    Opportunity ||--o| Campaign : influenced-by
-    Campaign ||--o| Lead : generates
+flowchart TD
+    Lead["Lead"] -->|"converts"| Contact["Contact"]
+    Contact -->|"belongs"| Account["Account"]
+    Account -->|"has"| Opportunity["Opportunity"]
+    Opportunity -->|"creates"| Contract["Contract"]
+    Contract -->|"generates"| Subscription["Subscription"]
+    Subscription -->|"tracks"| UsageEvent["UsageEvent"]
+    Account -->|"opens"| Case["Case"]
+    Case -->|"receives"| SurveyResponse["SurveyResponse"]
+    Campaign["Campaign"] -->|"generates"| Lead
+    Campaign -->|"influences"| Opportunity
 ```
 
 #### Key Junction Points

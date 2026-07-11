@@ -194,6 +194,7 @@ img { max-width: 100%; height: auto; }
 }
 .mermaid svg {
   max-width: 5.5in !important;
+  height: auto;
 }
 
 .page-break {
@@ -204,6 +205,9 @@ img { max-width: 100%; height: auto; }
 const renderer = {
   code({ text, lang, escaped }) {
     const langId = lang || '';
+    if (langId === 'mermaid') {
+      return `<div class="mermaid">\n${text}\n</div>\n`;
+    }
     if ((langId === 'text' || !langId) && textTreeToMermaid) {
       const treeResult = textTreeToMermaid(text);
       if (treeResult) return treeResult;
@@ -328,6 +332,9 @@ async function main() {
   console.log(`Reading: ${absInput}`);
   let md = readFileSync(absInput, 'utf-8');
 
+  // Replace --- before ### section headings with placeholder (marked-safe, then swapped after parse)
+  md = md.replace(/^---\r?\n(?: *\r?\n)*(?=### )/gm, '<!--PAGE_BREAK-->\n');
+
   // Extract chapter title for running header
   const chapterMatch = md.match(/^## (Chapter \d+: .+)$/m);
   const chapterTitle = chapterMatch ? chapterMatch[1] : '';
@@ -353,6 +360,15 @@ async function main() {
   // Step 3: Parse markdown (placeholders are invisible HTML comments)
   console.log('Converting markdown to HTML...');
   let bodyHtml = await marked.parse(md);
+
+  // Replace page-break placeholders with actual divs (after parse so marked stays clean)
+  bodyHtml = bodyHtml.replace(/<!--PAGE_BREAK-->\n*/g, '<div class="page-break"></div>');
+
+  // Wrap h4 + optional paragraph(s) + mermaid div in avoid-break container
+  bodyHtml = bodyHtml.replace(
+    /<h4[^>]*>.*?<\/h4>(?:\s*<p[^>]*>.*?<\/p>)*\s*<div class="mermaid">[\s\S]*?<\/div>/g,
+    '<div style="page-break-inside: avoid;">$&</div>'
+  );
 
   // Step 4: Replace placeholders with compiled SVGs
   compiledSvgs.forEach((svg, idx) => {
@@ -381,7 +397,9 @@ async function main() {
   flowchart: {
     useMaxWidth: false,
     htmlLabels: true,
-    padding: 8
+    padding: 4,
+    nodeSpacing: 25,
+    rankSpacing: 25
   }
 });</script>
 </head>

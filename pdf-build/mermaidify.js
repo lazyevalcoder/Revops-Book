@@ -208,8 +208,13 @@ export function makeDecision(analysis) {
     columns = 1;
     if (nodeCount > 12) warning = `Large labeled diagram (${nodeCount}n) — consider rewriting`;
   } else if (isPureChain && labelCount > 0) {
-    columns = Math.min(4, Math.max(2, Math.ceil(nodeCount / 2)));
-    layout = 'flowchart';
+    if (hasFeedback) {
+      columns = 1;
+      layout = 'flowchart';
+    } else {
+      columns = Math.min(4, Math.max(2, Math.ceil(nodeCount / 2)));
+      layout = 'flowchart';
+    }
     if (nodeCount >= 8 && hasFeedback) warning = `Long chain with feedback — consider simplifying`;
   } else if (isPureChain && labelCount === 0) {
     layout = 'block-beta';

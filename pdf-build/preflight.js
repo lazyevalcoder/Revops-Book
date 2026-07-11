@@ -24,9 +24,9 @@ for (const file of files) {
   const content = readFileSync(path, 'utf-8');
   const lines = content.split(/\r?\n/);
 
-  // 1. No leftover ```mermaid blocks
-  const mermaidBlocks = content.match(/```mermaid/g);
-  check(!mermaidBlocks, `${file}: ${mermaidBlocks ? mermaidBlocks.length : 0} leftover \`\`\`mermaid blocks (expected 0)`);
+  // 1. No leftover ```d2 blocks (should all be ```mermaid now)
+  const d2Blocks = content.match(/```d2/g);
+  check(!d2Blocks, `${file}: ${d2Blocks ? d2Blocks.length : 0} leftover \`\`\`d2 blocks (expected 0)`);
 
   // 2. Setext heading check: non-empty, non-heading line followed by ---
   for (let i = 0; i < lines.length - 1; i++) {
@@ -66,8 +66,8 @@ for (const file of files) {
   }
 
   // 5. Long d2 chains (>5 nodes in direction: right)
-  const d2Blocks = content.match(/```d2[\s\S]*?```/g) || [];
-  for (const block of d2Blocks) {
+  const fullD2Blocks = content.match(/```d2[\s\S]*?```/g) || [];
+  for (const block of fullD2Blocks) {
     const blockStart = content.indexOf(block);
     const lineNum = content.substring(0, blockStart).split('\n').length;
     if (block.includes('direction: right')) {
@@ -83,7 +83,7 @@ for (const file of files) {
   }
 
   // 6. ER diagrams with too many entities
-  for (const block of d2Blocks) {
+  for (const block of fullD2Blocks) {
     const blockStart = content.indexOf(block);
     const lineNum = content.substring(0, blockStart).split('\n').length;
     // d2 ER diagrams typically have multiple entity definitions

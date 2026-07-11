@@ -76,37 +76,40 @@ Most companies that claim to have RevOps are at the Integrated stage. Achieving 
 
 #### High-Level Revenue Lifecycle Flow
 
-```d2
-direction: right
-Attract -> Engage -> Convert -> Onboard -> Expand -> Renew -> Advocate
-Renew -> Attract: loop
+```mermaid
+flowchart TD
+  Attract["Attract"] --> Engage["Engage"] --> Convert["Convert"] --> Onboard["Onboard"] --> Expand["Expand"] --> Renew["Renew"] --> Advocate["Advocate"]
+  Renew -->|"loop"| Attract
 ```
 
 #### Departmental Coverage by Lifecycle Stage
 
-```d2
-direction: right
-Marketing: {
-  Campaigns
-  Content
-  SDR
-}
-Sales: {
-  Outbound
-  Demo
-  Proposal
-  Close
-}
-CS: {
-  Onboarding
-  "Health Monitoring"
-  Renewal
-}
-Marketing.Campaigns -> Sales.Outbound
-Marketing.Content -> Sales.Demo
-Marketing.SDR -> Sales.Outbound
-Sales.Close -> CS.Onboarding
-CS."Health Monitoring" -> CS.Renewal
+```mermaid
+flowchart 
+  subgraph Marketing
+    direction TD
+    Campaigns["Campaigns"]
+    Content["Content"]
+    SDR["SDR"]
+  end
+  subgraph Sales
+    direction TD
+    Outbound["Outbound"]
+    Demo["Demo"]
+    Proposal["Proposal"]
+    Close["Close"]
+  end
+  subgraph CS
+    direction TD
+    Onboarding["Onboarding"]
+    Health["Health Monitoring"]
+    Renewal["Renewal"]
+  end
+  Campaigns --> Outbound
+  Content --> Demo
+  SDR --> Outbound
+  Close --> Onboarding
+  Health --> Renewal
 ```
 
 #### Maturity Transition Path
@@ -126,24 +129,24 @@ At its core, the data model of revenue operations centers on a few fundamental o
 
 #### Core Objects and Relationships
 
-```d2
-direction: right
-Account -> Contact: "has"
-Account -> Opportunity: "generates"
-Contact -> Opportunity: "influences"
-Account -> Case: "opens"
-Contact -> Case: "submits"
+```mermaid
+flowchart TD
+  Account["Account"] -->|"has"| Contact["Contact"]
+  Account -->|"generates"| Opportunity["Opportunity"]
+  Contact -->|"influences"| Opportunity
+  Account -->|"opens"| Case["Case"]
+  Contact -->|"submits"| Case
 ```
 
 **Order-to-Cash Entity Relationships**
 
-```d2
-direction: right
-Opportunity -> Quote: "produces"
-Quote -> Order: "converts-to"
-Order -> Subscription: "creates"
-Account -> Subscription: "holds"
-Subscription -> Invoice: "generates"
+```mermaid
+flowchart TD
+  Opportunity["Opportunity"] -->|"produces"| Quote["Quote"]
+  Quote -->|"converts-to"| Order["Order"]
+  Order -->|"creates"| Subscription["Subscription"]
+  Account["Account"] -->|"holds"| Subscription
+  Subscription -->|"generates"| Invoice["Invoice"]
 ```
 
 | Object | Description | Key Fields |
@@ -162,14 +165,28 @@ These objects are not owned by any single department. The Lead is created by Mar
 
 #### Lead-to-Cash Data Flow
 
-```d2
-direction: right
-Lead -> MQL -> SAL -> SQL -> Opportunity
+```mermaid
+block-beta
+  columns 5
+  Lead["Lead"] space MQL["MQL"] space SAL["SAL"]
+  space space space space space
+  Opportunity["Opportunity"] space SQL["SQL"]
+  Lead --> MQL
+  MQL --> SAL
+  SAL --> SQL
+  SQL --> Opportunity
 ```
 
-```d2
-direction: right
-Opportunity -> Quote -> Order -> Subscription -> Invoice
+```mermaid
+block-beta
+  columns 5
+  Opportunity["Opportunity"] space Quote["Quote"] space Order["Order"]
+  space space space space space
+  Invoice["Invoice"] space Subscription["Subscription"]
+  Opportunity --> Quote
+  Quote --> Order
+  Order --> Subscription
+  Subscription --> Invoice
 ```
 
 ---

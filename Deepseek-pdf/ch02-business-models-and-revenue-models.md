@@ -143,79 +143,85 @@ Revenue recognition creates complexity in forecasting. The sales team may close 
 
 #### Business Model Decision Tree
 
-```text
-What do you sell?
-├── Product
-│   ├── Digital
-│   │   ├── Recurring ─────── SaaS ─────── Only direct sales?
-│   │   │   ├── Yes ────────────────────────── SaaS Direct
-│   │   │   └── Marketplace model ──────────── Marketplace
-│   │   ├── Per-use ──────────────────────── Usage-Based
-│   │   └── Free + Premium ───────────────── Freemium
-│   └── Physical ─────────────────────────── E-Commerce
-└── Service ──────────────────────────────── Services Business
+```mermaid
+flowchart TD
+  Sell["What do you sell?"]
+  Product["Product"]
+  Service["Service"]
+  Digital["Digital"]
+  Physical["Physical"]
+  Recurring["Recurring"]
+  PerUse["Per-use"]
+  Free["Free + Premium"]
+  SaaS["SaaS"]
+  DirectQ["Only direct sales?"]
+  Yes["Yes"]
+  No["No"]
+  SaaS_Direct["SaaS Direct"]
+  Marketplace_M["Marketplace"]
+  Usage_["Usage-Based"]
+  Freemium["Freemium"]
+  EComm["E-Commerce"]
+  Services_B["Services Business"]
+  Sell --> Product
+  Sell --> Service
+  Product --> Digital
+  Product --> Physical
+  Digital --> Recurring
+  Digital --> PerUse
+  Digital --> Free
+  Recurring --> SaaS
+  SaaS --> DirectQ
+  DirectQ --> Yes
+  DirectQ --> No
+  Yes --> SaaS_Direct
+  No --> Marketplace_M
+  PerUse --> Usage_
+  Free --> Freemium
+  Physical --> EComm
+  Service --> Services_B
 ```
 
 #### Quote-to-Cash by Business Model
 
-```d2
-direction: right
-SaaS: {
-  direction: right
-  S1: Lead
-  S2: Demo
-  S3: "Subscription Quote"
-  S4: "Sign Contract"
-  S5: "Meter/Bill Monthly"
-  S1 -> S2 -> S3 -> S4 -> S5
-}
-E-Commerce: {
-  direction: right
-  E1: Visit
-  E2: "Add to Cart"
-  E3: Checkout
-  E4: Payment
-  E5: Fulfillment
-  E1 -> E2 -> E3 -> E4 -> E5
-}
-Marketplace: {
-  direction: right
-  M1: "Buyer Browse"
-  M2: "Seller Offer"
-  M3: Transaction
-  M4: "Fee Calculation"
-  M5: Payout
-  M1 -> M2 -> M3 -> M4 -> M5
-}
-Services: {
-  direction: right
-  V1: Proposal
-  V2: SOW
-  V3: Deliver
-  V4: "Time Entry"
-  V5: Invoice
-  V1 -> V2 -> V3 -> V4 -> V5
-}
+```mermaid
+flowchart TD
+  subgraph SaaS["SaaS"]
+    direction TD
+    S1["Lead"] --> S2["Demo"] --> S3["Subscription Quote"] --> S4["Sign Contract"] --> S5["Meter/Bill Monthly"]
+  end
+  subgraph ECommerce["E-Commerce"]
+    direction TD
+    E1["Visit"] --> E2["Add to Cart"] --> E3["Checkout"] --> E4["Payment"] --> E5["Fulfillment"]
+  end
+  subgraph Marketplace["Marketplace"]
+    direction TD
+    M1["Buyer Browse"] --> M2["Seller Offer"] --> M3["Transaction"] --> M4["Fee Calculation"] --> M5["Payout"]
+  end
+  subgraph Services["Services"]
+    direction TD
+    V1["Proposal"] --> V2["SOW"] --> V3["Deliver"] --> V4["Time Entry"] --> V5["Invoice"]
+  end
 ```
 
 #### ARR Change Drivers
 
-```d2
-A: "Starting ARR"
-B: "New ARR"
-C: "Expansion ARR"
-D: "Contraction ARR"
-E: "Churned ARR"
-F: "Ending ARR"
-
-A -> B
-A -> C
-A -> D
-A -> E
-B -> F
-C -> F
-D -> F
-E -> F
+```mermaid
+flowchart TD
+  A["Starting ARR"]
+  B["New ARR"]
+  C["Expansion ARR"]
+  D["Contraction ARR"]
+  E["Churned ARR"]
+  F["Ending ARR"]
+  A --> B
+  A --> C
+  A --> D
+  A --> E
+  B --> F
+  C --> F
+  D --> F
+  E --> F
 ```
 
 ---
@@ -226,16 +232,16 @@ Different business models require different core objects and relationships. The 
 
 #### SaaS Subscription Data Model
 
-```d2
-direction: right
-Account -> Contact: "has"
-Account -> Opportunity: "generates"
-Opportunity -> Quote: "includes"
-Quote -> Subscription: "becomes"
-Subscription -> Invoice: "billed-to"
-Subscription -> Product: "for"
-Product -> PriceTier: "has"
-Subscription -> UsageRecord: "tracks"
+```mermaid
+flowchart TD
+  Account["Account"] -->|"has"| Contact["Contact"]
+  Account -->|"generates"| Opportunity["Opportunity"]
+  Opportunity -->|"includes"| Quote["Quote"]
+  Quote -->|"becomes"| Subscription["Subscription"]
+  Subscription -->|"billed-to"| Invoice["Invoice"]
+  Subscription -->|"for"| Product["Product"]
+  Product -->|"has"| PriceTier["PriceTier"]
+  Subscription -->|"tracks"| UsageRecord["UsageRecord"]
 ```
 
 | Object | Key Fields | Business Significance |
@@ -248,14 +254,14 @@ Subscription -> UsageRecord: "tracks"
 
 #### Marketplace Two-Sided Data Model
 
-```d2
-direction: right
-Buyer -> Transaction: "initiates"
-Seller -> Listing: "owns"
-Listing -> Transaction: "generates"
-Transaction -> Fee: "incurs"
-Fee -> Payout: "creates"
-Transaction -> Review: "receives"
+```mermaid
+flowchart TD
+  Buyer["Buyer"] -->|"initiates"| Transaction["Transaction"]
+  Seller["Seller"] -->|"owns"| Listing["Listing"]
+  Listing -->|"generates"| Transaction
+  Transaction -->|"incurs"| Fee["Fee"]
+  Fee -->|"creates"| Payout["Payout"]
+  Transaction -->|"receives"| Review["Review"]
 ```
 
 | Object | Key Fields |
@@ -269,14 +275,14 @@ Transaction -> Review: "receives"
 
 #### Services Business Data Model
 
-```d2
-direction: right
-Client -> Engagement: "has"
-Engagement -> TimeEntry: "contains"
-Engagement -> Deliverable: "includes"
-Consultant -> TimeEntry: "submits"
-Engagement -> Invoice: "generates"
-Engagement -> Expense: "tracks"
+```mermaid
+flowchart TD
+  Client["Client"] -->|"has"| Engagement["Engagement"]
+  Engagement -->|"contains"| TimeEntry["TimeEntry"]
+  Engagement -->|"includes"| Deliverable["Deliverable"]
+  Consultant["Consultant"] -->|"submits"| TimeEntry
+  Engagement -->|"generates"| Invoice["Invoice"]
+  Engagement -->|"tracks"| Expense["Expense"]
 ```
 
 | Object | Key Fields |

@@ -298,16 +298,18 @@ The 8-column funnel table in ch27 and the 7-column Skills Matrix in ch26 are the
 
 ### Mermaid Diagrams
 
-All mermaid diagrams are rendered to SVG before PDF embedding. The rendering pipeline should:
+Mermaid diagrams render natively in the browser during PDF generation. The pipeline:
 
-1. Extract ` ```mermaid` blocks from markdown
-2. Render to SVG using the mermaid CLI or API
-3. Style the SVG:
-   - Font: 9pt sans-serif
-   - Line color: `#1B2A4A` (navy) or 60% black for print
-   - Fill colors: Light grays (10-20% black) for boxes
-   - Background: Transparent
-4. Embed in PDF at 100% width (within text block)
+1. Wraps ` ```mermaid` blocks in `<div class="mermaid">` during markdown parsing
+2. Mermaid JS (loaded from CDN) auto-renders them to SVG in the browser
+3. Puppeteer captures the fully rendered page as PDF
+
+Styling is set via `mermaid.initialize()` config:
+- Font: 11px sans-serif (`fontSize`)
+- Line color: `#1B2A4A` (navy) via `themeVariables.lineColor`
+- Fill: White boxes with navy borders via `primaryColor`, `primaryBorderColor`
+- Background: Transparent
+- Width: Constrained to 5.5in via `max-width` CSS with `height: auto` for proper scaling
 
 ### Figure Numbers
 

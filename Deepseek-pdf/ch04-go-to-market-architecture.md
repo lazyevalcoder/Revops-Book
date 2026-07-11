@@ -103,32 +103,20 @@ Each handoff requires a defined SLA, a data transfer protocol, and a feedback lo
 
 #### GTM Function Coverage by Journey Stage
 
-```mermaid
-flowchart LR
-    subgraph Marketing
-        A[Awareness]
-        B[Consideration]
-    end
-    subgraph SDR
-        C[Evaluation Prep]
-    end
-    subgraph Sales
-        D[Evaluation]
-        E[Purchase]
-    end
-    subgraph CS
-        F[Onboarding]
-        G[Adoption]
-        H[Expansion]
-        I[Renewal]
-    end
-    subgraph Support
-        J[Ongoing Support]
-    end
-    A --> B --> C --> D --> E --> F --> G --> H --> I
-    G -.-> J
-    J -.-> G
-```
+
+| **Lifecycle Stage** | **Owner**                         |
+| ------------------- | --------------------------------- |
+| Awareness           | Marketing                         |
+| Consideration       | Marketing                         |
+| Evaluation Prep     | SDR                               |
+| Evaluation          | Sales                             |
+| Purchase            | Sales                             |
+| Onboarding          | Customer Success                  |
+| Adoption            | Customer Success *(with Support)* |
+| Expansion           | Customer Success                  |
+| Renewal             | Customer Success                  |
+| Ongoing Support     | Support                           |
+
 
 #### Handoff Flow with SLAs
 
@@ -176,15 +164,17 @@ sequenceDiagram
     participant M as Marketing
     participant S as SDR
     participant A as Sales
-    participant C as CS
+    participant C as Customer Success
 
-    M->>S: Lead with context (source, score, engagement)
-    S->>M: Feedback (lead quality, follow-up outcome)
-    S->>A: Meeting booked with qualification notes
-    A->>S: Deal outcome (won/lost with reason)
-    A->>C: Closed-won packet (contract, scope, timeline)
-    C->>A: Adoption report at 30/60/90 days
-    C->>A: Expansion signal detected
+    M->>S: Lead handoff<br/>(source, score, engagement)
+    S->>M: Lead feedback<br/>(quality, outcome)
+
+    S->>A: Qualified meeting<br/>(discovery notes)
+    A->>S: Deal outcome<br/>(won/lost reason)
+
+    A->>C: Closed-won handoff<br/>(contract, scope, timeline)
+    C->>A: Adoption update<br/>(30/60/90 days)
+    C->>A: Expansion signal
 ```
 
 ---
@@ -194,14 +184,15 @@ sequenceDiagram
 #### GTM Role-to-Object Permission Model
 
 ```mermaid
-erDiagram
-    User ||--o{ Role : assigned
-    Role ||--o{ PermissionSet : contains
-    PermissionSet ||--o{ Object : grants-access-to
-    Object ||--o{ Field : contains
-    Role ||--o{ Team : belongs-to
-    Team ||--o{ Territory : covers
-    Territory ||--o{ Account : contains
+flowchart LR
+    User --> Role
+    Role --> PermissionSet
+    PermissionSet --> Object
+    Object --> Field
+
+    Role --> Team
+    Team --> Territory
+    Territory --> Account
 ```
 
 | Role | Read Objects | Write Objects | Key Restricted Fields |

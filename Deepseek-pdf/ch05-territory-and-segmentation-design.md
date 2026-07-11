@@ -131,7 +131,7 @@ flowchart TD
 #### Territory Design Process
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Define TAM by Region] --> B[Estimate Headcount Required]
     B --> C[Create Territory Boundaries]
     C --> D[Assign Accounts to Territories]
@@ -166,14 +166,14 @@ flowchart TD
 #### Account Segmentation Data Model
 
 ```mermaid
-erDiagram
-    Account ||--|{ SegmentAssignment : has
-    SegmentAssignment ||--|| Segment : defines
-    Segment ||--|| SegmentCriteria : based-on
-    SegmentCriteria ||--o{ AccountField : evaluates
-    Account ||--o{ TerritoryAssignment : belongs-to
-    TerritoryAssignment ||--|| Territory : maps-to
-    Territory ||--|| User : owned-by
+flowchart TD
+    Account["Account"] -->|"assigned"| SegmentAssignment["SegmentAssignment"]
+    SegmentAssignment -->|"uses"| Segment["Segment"]
+    Segment -->|"has"| SegmentCriteria["SegmentCriteria"]
+    SegmentCriteria -->|"evaluates"| AccountField["AccountField"]
+    Account -->|"assigned"| TerritoryAssignment["TerritoryAssignment"]
+    TerritoryAssignment -->|"maps"| Territory["Territory"]
+    Territory -->|"owned"| User["User"]
 ```
 
 | Object | Field | Purpose |
