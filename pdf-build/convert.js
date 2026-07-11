@@ -8,7 +8,7 @@ import puppeteer from 'puppeteer-core';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
-import { d2ToMermaid, autoconfigure, analyzeBlock } from './mermaidify.js';
+import { d2ToMermaid, autoconfigure, analyzeBlock, textTreeToMermaid } from './mermaidify.js';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -204,6 +204,10 @@ img { max-width: 100%; height: auto; }
 const renderer = {
   code({ text, lang, escaped }) {
     const langId = lang || '';
+    if ((langId === 'text' || !langId) && textTreeToMermaid) {
+      const treeResult = textTreeToMermaid(text);
+      if (treeResult) return treeResult;
+    }
     try {
       if (langId && hljs.getLanguage(langId)) {
         const result = hljs.highlight(text, {
@@ -239,7 +243,8 @@ function compileD2(source, sourceFilename, blockIndex) {
   if (result) {
     const analysis = blockConfig._analysis || analyzeBlock(source);
     const cols = blockConfig.columns || 1;
-    const layout = cols > 1 ? `snake[${cols}]` : (blockConfig.orientation || 'td');
+    const lay = blockConfig.layout || 'flowchart';
+    const layout = lay === 'block-beta' ? `block-beta[${cols}]` : (cols > 1 ? `snake[${cols}]` : (blockConfig.orientation || 'td'));
     console.log(`  ↳ block ${blockIndex}: mermaid ${layout} (${analysis.nodeCount}n ${analysis.edgeCount}e)`);
     if (blockConfig.warning) console.warn(`  ⚠ block ${blockIndex}: ${blockConfig.warning}`);
     return result;
