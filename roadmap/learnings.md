@@ -91,6 +91,22 @@ This creates a zigzag layout: top-left → center → right → bottom-center �
 
 **Fix:** Set `fontSize: '11px'` in `themeVariables` across all diagram types via `mermaid.initialize({ themeVariables: { fontSize: '11px' } })`.
 
+### 15. Raw HTML Page-Break Div Breaks Markdown Parsing
+
+**Problem:** Line 336 in convert.js injected `<div class="page-break"></div>` directly into markdown before `marked.parse()`. Marked treats raw HTML as a block-level element and stops parsing subsequent markdown — `### 5. Case Studies` rendered literally in the HTML output instead of as `<h3>`.
+
+**Fix:** Changed to `<!--PAGE_BREAK-->` (HTML comment placeholder, invisible to marked). After `marked.parse()`, swap the placeholders: `bodyHtml.replace(/<!--PAGE_BREAK-->\n*/g, '<div class="page-break"></div>')`. Now `###` headings are properly parsed as `<h3>` and page breaks remain.
+
+### 16. Heading Orphaned by Tall Flowchart
+
+**Problem:** In ch05, `h4 "Territory Design Process"` appeared alone at the bottom of page 6 while the flowchart started on page 7. The diagram rendered at 790px — taller than the page content area (~801px). `page-break-inside: avoid` cannot prevent splitting when the content exceeds one full page.
+
+**Fix:** Reduced mermaid flowchart spacing globally in `convert.js`:
+```js
+flowchart: { useMaxWidth: false, htmlLabels: true, padding: 4, nodeSpacing: 25, rankSpacing: 25 }
+```
+Result: Territory Design Process dropped from 790px → 518px, fitting with its heading on one page. All other ch05 diagrams also fit (max was 748px for Account Assignment Logic, which fits at ~778px with heading).
+
 ---
 
 ## Decision Matrix Usage
@@ -124,6 +140,7 @@ D:\RevOps Book\
 
 ## Next Steps
 
-1. Convert ch03–ch27: copy, run matrix, edit mermaid blocks, build, verify
+1. Convert ch06–ch27: copy, run matrix, edit mermaid blocks, build, verify
 2. Watch for edge cases that need new decision matrix rules
 3. Consider adding width estimation heuristic to avoid LR overflow
+4. If heading orphan issues reappear, verify diagram height first (measure-svg.js template in git history)

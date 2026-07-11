@@ -2,8 +2,8 @@
 
 ## Current State
 
-- **ch01, ch02** — Fully converted. Diagrams are ` ```mermaid ` directly in the markdown. Both PDFs verified at `deepseek pdf/`.
-- **ch03–ch27** — Not yet converted. All still have ` ```mermaid ` in `Deepseek/` master — copy to `Deepseek-pdf/` and verify layouts.
+- **ch01–ch05** — Fully converted. Diagrams are ` ```mermaid ` directly in the markdown. PDFs verified at `deepseek pdf/`.
+- **ch06–ch27** — Not yet converted. All still have ` ```mermaid ` in `Deepseek/` master — copy to `Deepseek-pdf/` and verify layouts.
 
 ## Project Layout
 
@@ -64,19 +64,24 @@ Open the PDF — check all diagrams fit the page width (5.5in), no clipping, rea
 | Chains with feedback loops need single-column | flowchart TD so the back-arrow reads vertically |
 | Complex subgraph diagrams (cross-edges) need LR | flowchart LR with subgraphs, inner direction TD |
 | Stretched/aspect-ratio broken mermaid SVGs | Fixed by `height: auto` on `.mermaid svg` CSS |
+| Raw `<div>` injected before markdown parse breaks `###` rendering | Use `<!--PAGE_BREAK-->` comment placeholder → post-parse swap |
+| Tall flowcharts (9+ nodes) orphan heading on previous page | Compact spacing: `nodeSpacing:25, rankSpacing:25, padding:4` |
 
 ## Pipeline Architecture (convert.js)
 
 ```
 Input .md
+  → Pre-process: replace --- before ### with <!--PAGE_BREAK--> placeholders
   → marked.parse() with custom renderer
     → ```mermaid blocks → <div class="mermaid">...</div>
     → ```code blocks → syntax-highlighted via highlight.js
+  → Post-process: <!--PAGE_BREAK--> → <div class="page-break">
+  → Post-process: wrap h4+mermaid in page-break-inside:avoid
   → Wrap in HTML with CSS (Georgia body, Segoe UI headings, 7×10in)
   → puppeteer (Chrome) renders HTML → PDF with mermaid inline rendering
 ```
 
-Mermaid renders natively in the browser (CDN mermaid.min.js). No pre-compilation step. The `renderer.code()` handler wraps ` ```mermaid ` blocks in `<div class="mermaid">` for mermaid to auto-render.
+Mermaid renders natively in the browser (CDN mermaid.min.js). Flowchart spacing: `nodeSpacing:25, rankSpacing:25, padding:4` to prevent 9+ node diagrams from orphan-ing headings.
 
 ## Pending Items
 

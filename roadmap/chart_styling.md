@@ -82,7 +82,7 @@ block-beta
 
 ---
 
-## 5. Per-Block Recommendations (ch01, ch02 — applied)
+## 5. Per-Block Recommendations (ch01–ch05 — applied)
 
 | Block | Layout | Columns | Orient | Why |
 |---|---|---|---|---|
@@ -97,6 +97,21 @@ block-beta
 | ch02 SaaS Data Model | flowchart TD | 1 | TD | All edges labeled |
 | ch02 Marketplace Data Model | flowchart TD | 1 | TD | All edges labeled |
 | ch02 Services Data Model | flowchart TD | 1 | TD | All edges labeled |
+| ch03 Customer Journey Flow | flowchart TD | 1 | TD | Feedback loop, was LR→TD to avoid overflow |
+| ch03 Buying Group Dynamics | flowchart TD | 1 | TD | Small labeled diagram |
+| ch03 Handoff Points | flowchart TD | 1 | TD | 5 subgraphs with cross-edges → LR |
+| ch03 Customer Health Model | flowchart TD | 1 | TD | Labeled edges |
+| ch03 Customer Journey Object Model | flowchart TD | 1 | TD | 10 entities, was erDiagram→flowchart (1932→742px) |
+| ch04 GTM Models | flowchart TD | 1 | TD | Labeled, 3 subgraphs |
+| ch04 GTM Function Coverage | flowchart LR | 1 | LR | 5 subgraphs with cross-edges, was LR→TD reverted |
+| ch04 FTE Distribution | block-beta | 5 | TD | 5-node unlabeled chain |
+| ch04 Lead-to-Cash 2 | flowchart TD | 1 | TD | Labeled edges |
+| ch04 Sales Stage Progression | flowchart TD | 1 | TD | Labeled chain |
+| ch04 GTM Data Model | flowchart TD | 1 | TD | Labeled ER-style |
+| ch05 Segment-to-GTM Mapping | flowchart LR | 1 | LR | 3 subgraphs with cross-edges |
+| ch05 Territory Design Process | flowchart TD | 1 | TD | Feedback loop, was LR→TD to avoid overflow |
+| ch05 Account Assignment Logic | flowchart TD | 1 | TD | Decision tree with labels |
+| ch05 Account Segmentation Data Model | flowchart TD | 1 | TD | Labeled edges, was erDiagram→flowchart (981→445px) |
 
 ---
 

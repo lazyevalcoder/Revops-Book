@@ -22,7 +22,8 @@
 - [ ] Diagrams render at readable font size
 - [ ] No diagram clipped or awkwardly spanning page break
 - [ ] No empty pages mid-chapter
-- [ ] No widow headings (heading alone at page bottom)
+- [ ] No widow headings (heading alone at page bottom, chart on next)
+- [ ] No orphan headings (h4+mermaid split across pages — verify compact spacing fits within page)
 - [ ] Code blocks have syntax highlighting
 - [ ] Tables render with correct widths
 - [ ] Page numbers present at bottom right

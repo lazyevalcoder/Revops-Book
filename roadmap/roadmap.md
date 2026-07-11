@@ -10,7 +10,10 @@ The book contains ~140 mermaid diagrams across 27 chapters. When converting to a
 |---------|--------|----------|----------|
 | ch01 | Done | 6 mermaid blocks | ✓ PDF verified |
 | ch02 | Done | 6 mermaid blocks | ✓ PDF verified |
-| ch03–ch27 | Not started | ~128 blocks | — |
+| ch03 | Done | 5 mermaid blocks | ✓ PDF verified |
+| ch04 | Done | 6 mermaid blocks | ✓ PDF verified |
+| ch05 | Done | 4 mermaid blocks | ✓ PDF verified |
+| ch06–ch27 | Not started | ~119 blocks | — |
 
 ## Diagram Handling Approach
 
@@ -35,8 +38,10 @@ All diagrams use ` ```mermaid ` directly in the markdown. The pipeline passes th
 |------|----|----|-----------|------------|-------|
 | ch01 | 3 | 1 | 1 | 2 | ✓ Done. LR subgraph cross-diagram, block-beta for pure chains |
 | ch02 | 4 | 0 | 1 | 0 | ✓ Done. Subgraph quote-to-cash, rest labeled flowcharts |
-| ch03 | — | — | — | — | Not started |
-| ch04 | — | — | — | — | Not started |
+| ch03 | 3 | 1 | 1 | 0 | ✓ Done. LR→TD conversion (8-node chain with feedback), erDiagram→flowchart |
+| ch04 | 4 | 2 | 0 | 0 | ✓ Done. LR→TD conversion (9-node chain, 5-subgraph), rest labeled flowcharts |
+| ch05 | 3 | 1 | 0 | 0 | ✓ Done. LR→TD conversion (9-node feedback chain), erDiagram→flowchart |
+| ch06 | — | — | — | — | Not started |
 
 ## Tooling
 
@@ -44,7 +49,7 @@ PDF pipeline: `pdf-build/convert.js` — marked → puppeteer → PDF with inlin
 
 Key config:
 - **CSS**: `.mermaid svg { max-width: 5.5in !important; height: auto; }` — fits diagrams to content width
-- **Mermaid init**: `{ theme: 'base', fontSize: '11px', flowchart: { useMaxWidth: false, htmlLabels: true } }`
+- **Mermaid init**: `{ theme: 'base', fontSize: '11px', flowchart: { useMaxWidth: false, htmlLabels: true, padding: 4, nodeSpacing: 25, rankSpacing: 25 } }`
 - **Viewport**: 528px × 900px (matches 5.5in text width)
 - **Page**: 7in × 10in, margins: L=0.75in, R=0.6in, T=0.9in, B=0.75in
 
