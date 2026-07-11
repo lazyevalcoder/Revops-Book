@@ -143,51 +143,79 @@ Revenue recognition creates complexity in forecasting. The sales team may close 
 
 #### Business Model Decision Tree
 
-```mermaid
-flowchart TD
-    A[What do you sell?] --> B{Product or Service?}
-    B -->|Product| C{Physical or Digital?}
-    B -->|Service| D[Services Business]
-    C -->|Digital| E{How is it paid?}
-    C -->|Physical| F[E-Commerce]
-    E -->|Recurring| G[SaaS]
-    E -->|Per-use| H[Usage-Based]
-    E -->|Free + Premium| I[Freemium]
-    G --> J{Only direct sales?}
-    J -->|Yes| K[SaaS Direct]
-    J -->|Marketplace model| L[Marketplace]
+```text
+What do you sell?
+├── Product
+│   ├── Digital
+│   │   ├── Recurring ─────── SaaS ─────── Only direct sales?
+│   │   │   ├── Yes ────────────────────────── SaaS Direct
+│   │   │   └── Marketplace model ──────────── Marketplace
+│   │   ├── Per-use ──────────────────────── Usage-Based
+│   │   └── Free + Premium ───────────────── Freemium
+│   └── Physical ─────────────────────────── E-Commerce
+└── Service ──────────────────────────────── Services Business
 ```
 
 #### Quote-to-Cash by Business Model
 
-```mermaid
-flowchart LR
-    subgraph SaaS
-        S1[Lead] --> S2[Demo] --> S3[Subscription Quote] --> S4[Sign Contract] --> S5[Meter/Bill Monthly]
-    end
-    subgraph E-Commerce
-        E1[Visit] --> E2[Add to Cart] --> E3[Checkout] --> E4[Payment] --> E5[Fulfillment]
-    end
-    subgraph Marketplace
-        M1[Buyer Browse] --> M2[Seller Offer] --> M3[Transaction] --> M4[Fee Calculation] --> M5[Payout]
-    end
-    subgraph Services
-        V1[Proposal] --> V2[SOW] --> V3[Deliver] --> V4[Time Entry] --> V5[Invoice]
-    end
+```d2
+direction: right
+SaaS: {
+  direction: right
+  S1: Lead
+  S2: Demo
+  S3: "Subscription Quote"
+  S4: "Sign Contract"
+  S5: "Meter/Bill Monthly"
+  S1 -> S2 -> S3 -> S4 -> S5
+}
+E-Commerce: {
+  direction: right
+  E1: Visit
+  E2: "Add to Cart"
+  E3: Checkout
+  E4: Payment
+  E5: Fulfillment
+  E1 -> E2 -> E3 -> E4 -> E5
+}
+Marketplace: {
+  direction: right
+  M1: "Buyer Browse"
+  M2: "Seller Offer"
+  M3: Transaction
+  M4: "Fee Calculation"
+  M5: Payout
+  M1 -> M2 -> M3 -> M4 -> M5
+}
+Services: {
+  direction: right
+  V1: Proposal
+  V2: SOW
+  V3: Deliver
+  V4: "Time Entry"
+  V5: Invoice
+  V1 -> V2 -> V3 -> V4 -> V5
+}
 ```
 
 #### ARR Change Drivers
 
-```mermaid
-flowchart TD
-    A[Starting ARR] --> B[New ARR]
-    A --> C[Expansion ARR]
-    A --> D[Contraction ARR]
-    A --> E[Churned ARR]
-    B --> F[Ending ARR]
-    C --> F
-    D --> F
-    E --> F
+```d2
+A: "Starting ARR"
+B: "New ARR"
+C: "Expansion ARR"
+D: "Contraction ARR"
+E: "Churned ARR"
+F: "Ending ARR"
+
+A -> B
+A -> C
+A -> D
+A -> E
+B -> F
+C -> F
+D -> F
+E -> F
 ```
 
 ---
@@ -198,16 +226,16 @@ Different business models require different core objects and relationships. The 
 
 #### SaaS Subscription Data Model
 
-```mermaid
-erDiagram
-    Account ||--o{ Contact : has
-    Account ||--o{ Opportunity : generates
-    Opportunity ||--o{ Quote : includes
-    Quote ||--o{ Subscription : becomes
-    Subscription ||--o{ Invoice : billed-to
-    Subscription ||--|| Product : for
-    Product ||--o{ PriceTier : has
-    Subscription ||--o{ UsageRecord : tracks
+```d2
+direction: right
+Account -> Contact: "has"
+Account -> Opportunity: "generates"
+Opportunity -> Quote: "includes"
+Quote -> Subscription: "becomes"
+Subscription -> Invoice: "billed-to"
+Subscription -> Product: "for"
+Product -> PriceTier: "has"
+Subscription -> UsageRecord: "tracks"
 ```
 
 | Object | Key Fields | Business Significance |
@@ -220,14 +248,14 @@ erDiagram
 
 #### Marketplace Two-Sided Data Model
 
-```mermaid
-erDiagram
-    Buyer ||--o{ Transaction : initiates
-    Seller ||--o{ Listing : owns
-    Listing ||--o{ Transaction : generates
-    Transaction ||--o{ Fee : incurs
-    Fee ||--o{ Payout : creates
-    Transaction ||--o{ Review : receives
+```d2
+direction: right
+Buyer -> Transaction: "initiates"
+Seller -> Listing: "owns"
+Listing -> Transaction: "generates"
+Transaction -> Fee: "incurs"
+Fee -> Payout: "creates"
+Transaction -> Review: "receives"
 ```
 
 | Object | Key Fields |
@@ -241,14 +269,14 @@ erDiagram
 
 #### Services Business Data Model
 
-```mermaid
-erDiagram
-    Client ||--o{ Engagement : has
-    Engagement ||--o{ TimeEntry : contains
-    Engagement ||--o{ Deliverable : includes
-    Consultant ||--o{ TimeEntry : submits
-    Engagement ||--o{ Invoice : generates
-    Engagement ||--o{ Expense : tracks
+```d2
+direction: right
+Client -> Engagement: "has"
+Engagement -> TimeEntry: "contains"
+Engagement -> Deliverable: "includes"
+Consultant -> TimeEntry: "submits"
+Engagement -> Invoice: "generates"
+Engagement -> Expense: "tracks"
 ```
 
 | Object | Key Fields |

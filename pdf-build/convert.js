@@ -7,6 +7,7 @@ import hljs from 'highlight.js';
 import puppeteer from 'puppeteer-core';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
+import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -204,32 +205,94 @@ function compileD2(source) {
   const d2File = resolve(tmpDir, 'diagram.d2');
   const svgFile = resolve(tmpDir, 'diagram.svg');
 
+  const layoutMatch = source.match(/^\/\/\s*layout:\s*(\S+)/m);
+  const requestedLayout = layoutMatch ? layoutMatch[1] : 'elk';
+
   writeFileSync(d2File, source, 'utf-8');
 
-  try {
-    execSync(
-      `"${D2_PATH}" "${d2File}" "${svgFile}" --theme 0 --pad 5 --layout elk --no-xml-tag`,
-      { timeout: 30000, stdio: 'pipe' }
-    );
+  function tryLayout(layout) {
+    const flag = layout === 'elk' ? '--layout elk' : `--layout elk --elk-algorithm=${layout}`;
+    try {
+      execSync(
+        `"${D2_PATH}" "${d2File}" "${svgFile}" --theme 0 --pad 5 ${flag} --no-xml-tag`,
+        { timeout: 30000, stdio: 'pipe' }
+      );
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, err: e.stderr ? e.stderr.toString() : e.message };
+    }
+  }
+
+  if (requestedLayout !== 'elk') {
+    const result = tryLayout(requestedLayout);
+    if (result.ok) {
+      const svg = readFileSync(svgFile, 'utf-8');
+      return `<div class="d2-diagram">${svg}</div>\n`;
+    }
+    console.warn(`layout "${requestedLayout}" failed, retrying with elk...`);
+  }
+
+  const elk = tryLayout('elk');
+  if (elk.ok) {
     const svg = readFileSync(svgFile, 'utf-8');
     return `<div class="d2-diagram">${svg}</div>\n`;
-  } catch (e) {
-    const errMsg = e.stderr ? e.stderr.toString() : e.message;
-    console.error('d2 compile error:', errMsg);
-    const esc = source.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return `<pre><code class="language-d2">${esc}</code></pre>\n`;
   }
+
+  const errMsg = elk.err;
+  console.error('d2 compile error:', errMsg);
+  const esc = source.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `<pre><code class="language-d2">${esc}</code></pre>\n`;
+}
+
+async function addPageNumbers(pdfPath, startNumber) {
+  const pdfBytes = readFileSync(pdfPath);
+  const doc = await PDFDocument.load(pdfBytes);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const pages = doc.getPages();
+
+  for (let i = 0; i < pages.length; i++) {
+    const page = pages[i];
+    const w = page.getWidth();
+    page.drawText(String(startNumber + i), {
+      x: w - 50,
+      y: 28,
+      size: 9,
+      font,
+      color: rgb(0.4, 0.4, 0.4),
+    });
+  }
+
+  writeFileSync(pdfPath, await doc.save());
+  console.log(`Page numbers added (starting at ${startNumber})`);
 }
 
 async function main() {
-  const [, , inputPath, outputPath] = process.argv;
+  const args = process.argv.slice(2);
+  const pageStartIdx = args.indexOf('--page-start');
+  let pageStart = 1;
+  let inputPath, outputPath;
+  if (pageStartIdx !== -1 && args.length > pageStartIdx + 1) {
+    pageStart = parseInt(args[pageStartIdx + 1], 10);
+    args.splice(pageStartIdx, 2);
+  }
+  inputPath = args[0];
+  outputPath = args[1];
 
-  if (!inputPath || !outputPath) {
-    console.error('Usage: node convert.js <input.md> <output.pdf>');
+  if (!inputPath) {
+    console.error('Usage: node convert.js <input.md> [output.pdf] [--page-start N]');
     process.exit(1);
   }
 
   const absInput = resolve(inputPath);
+
+  if (!outputPath) {
+    outputPath = absInput
+      .replace('Deepseek-pdf', 'Deepseek pdf')
+      .replace(/\.md$/i, '.pdf');
+    if (outputPath === absInput) {
+      outputPath = absInput.replace(/\.md$/i, '.pdf');
+    }
+  }
   const absOutput = resolve(outputPath);
 
   console.log(`Reading: ${absInput}`);
@@ -310,12 +373,13 @@ ${bodyHtml}
     printBackground: true,
     displayHeaderFooter: true,
     headerTemplate: headerHtml,
-    footerTemplate: `<div style="width:100%; font-size:9pt; font-family:Georgia,'Times New Roman',serif; color:#666; padding:0 0.75in 0 0.6in;">
-      <span style="float:right;"><span class="pageNumber"></span></span>
-    </div>`
+    footerTemplate: '<div></div>'
   });
 
   await browser.close();
+
+  // Add sequential page numbers starting from pageStart
+  await addPageNumbers(absOutput, pageStart);
   console.log(`\nPDF generated: ${absOutput}`);
 }
 

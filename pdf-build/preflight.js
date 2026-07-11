@@ -103,6 +103,18 @@ for (const file of files) {
       }
     }
   }
+
+  // 8. Em dashes (—) outside code blocks
+  let inCodeBlock = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim().startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (!inCodeBlock && lines[i].includes('—')) {
+      warn(false, `${file}:${i + 1} em dash (—) found outside code block`);
+    }
+  }
 }
 
 // Summary

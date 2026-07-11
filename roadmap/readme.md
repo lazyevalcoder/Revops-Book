@@ -85,6 +85,10 @@ Input .md
   → puppeteer (Chrome) renders HTML → PDF
 ```
 
+## Pending Items
+
+- **ASCII trees for decision trees** — Wherever there's an if-else nested decision tree (flowchart TD), replace with ` ```text` ASCII tree instead of d2. Must fit on a single page (no overflow).
+
 ## Next Session
 
 1. Pick up with ch02 conversion

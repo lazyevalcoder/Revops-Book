@@ -1,1 +1,1 @@
-{"name":"pdf-build","private":true,"type":"module","dependencies":{"@terrastruct/d2":"^0.1.33","highlight.js":"^11.11.1","marked":"^18.0.5","puppeteer-core":"^25.3.0"}}
+{"name":"pdf-build","private":true,"type":"module","dependencies":{"@terrastruct/d2":"^0.1.33","highlight.js":"^11.11.1","marked":"^18.0.5","pdf-lib":"^1.17.1","puppeteer-core":"^25.3.0"}}
