@@ -105,7 +105,9 @@ em { font-style: italic; }
 a { color: #1B2A4A; text-decoration: underline; }
 
 hr {
-  display: none;
+  border: none;
+  border-top: 0.5pt solid #999;
+  margin: 18pt 0 12pt 0;
 }
 
 pre {
@@ -197,9 +199,6 @@ img { max-width: 100%; height: auto; }
   height: auto;
 }
 
-.page-break {
-  page-break-before: always;
-}
 `;
 
 const renderer = {
@@ -332,8 +331,8 @@ async function main() {
   console.log(`Reading: ${absInput}`);
   let md = readFileSync(absInput, 'utf-8');
 
-  // Replace --- before ### section headings with placeholder (marked-safe, then swapped after parse)
-  md = md.replace(/^---\r?\n(?: *\r?\n)*(?=### )/gm, '<!--PAGE_BREAK-->\n');
+  // Strip trailing --- (prevents isolated <hr> on otherwise empty last page)
+  md = md.replace(/\n---\s*$/, '');
 
   // Extract chapter title for running header
   const chapterMatch = md.match(/^## (Chapter \d+: .+)$/m);
@@ -361,9 +360,6 @@ async function main() {
   console.log('Converting markdown to HTML...');
   let bodyHtml = await marked.parse(md);
 
-  // Replace page-break placeholders with actual divs (after parse so marked stays clean)
-  bodyHtml = bodyHtml.replace(/<!--PAGE_BREAK-->\n*/g, '<div class="page-break"></div>');
-
   // Wrap h4 + optional paragraph(s) + mermaid div in avoid-break container
   bodyHtml = bodyHtml.replace(
     /<h4[^>]*>.*?<\/h4>(?:\s*<p[^>]*>.*?<\/p>)*\s*<div class="mermaid">[\s\S]*?<\/div>/g,
@@ -380,7 +376,9 @@ async function main() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>${CSS}</style>
+<style>${CSS}
+body > :last-child { margin-bottom: 0; }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>mermaid.initialize({
   startOnLoad: true,
@@ -398,14 +396,12 @@ async function main() {
     useMaxWidth: false,
     htmlLabels: true,
     padding: 4,
-    nodeSpacing: 25,
-    rankSpacing: 25
+    nodeSpacing: 12,
+    rankSpacing: 12
   }
 });</script>
 </head>
-<body>
-${bodyHtml}
-</body>
+<body>${bodyHtml.trimEnd()}</body>
 </html>`;
 
   const htmlPath = absOutput.replace(/\.pdf$/i, '.html');

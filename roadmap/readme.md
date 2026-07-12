@@ -2,8 +2,8 @@
 
 ## Current State
 
-- **ch01–ch05** — Fully converted. Diagrams are ` ```mermaid ` directly in the markdown. PDFs verified at `deepseek pdf/`.
-- **ch06–ch27** — Not yet converted. All still have ` ```mermaid ` in `Deepseek/` master — copy to `Deepseek-pdf/` and verify layouts.
+- **ch01–ch07** — Fully converted (76 pages, sequential numbering 1–113). Diagrams are ` ```mermaid ` directly in the markdown. PDFs verified at `deepseek pdf/`.
+- **ch08–ch27** — Not yet converted.
 
 ## Project Layout
 
@@ -64,27 +64,35 @@ Open the PDF — check all diagrams fit the page width (5.5in), no clipping, rea
 | Chains with feedback loops need single-column | flowchart TD so the back-arrow reads vertically |
 | Complex subgraph diagrams (cross-edges) need LR | flowchart LR with subgraphs, inner direction TD |
 | Stretched/aspect-ratio broken mermaid SVGs | Fixed by `height: auto` on `.mermaid svg` CSS |
-| Raw `<div>` injected before markdown parse breaks `###` rendering | Use `<!--PAGE_BREAK-->` comment placeholder → post-parse swap |
-| Tall flowcharts (9+ nodes) orphan heading on previous page | Compact spacing: `nodeSpacing:25, rankSpacing:25, padding:4` |
+| Page break before Assessment creates blank last page | Removed Assessment page break; sections flow naturally |
+| Tall flowcharts (9+ nodes) orphan heading on previous page | Compact spacing: `nodeSpacing:12, rankSpacing:12, padding:4` |
+| Trailing `---` creates empty `<hr>` on last page | Strip trailing `---` before markdown parse |
 
 ## Pipeline Architecture (convert.js)
 
 ```
 Input .md
-  → Pre-process: replace --- before ### with <!--PAGE_BREAK--> placeholders
+  → Pre-process: strip trailing ---, check for Assessment section
   → marked.parse() with custom renderer
     → ```mermaid blocks → <div class="mermaid">...</div>
     → ```code blocks → syntax-highlighted via highlight.js
-  → Post-process: <!--PAGE_BREAK--> → <div class="page-break">
   → Post-process: wrap h4+mermaid in page-break-inside:avoid
   → Wrap in HTML with CSS (Georgia body, Segoe UI headings, 7×10in)
   → puppeteer (Chrome) renders HTML → PDF with mermaid inline rendering
 ```
 
-Mermaid renders natively in the browser (CDN mermaid.min.js). Flowchart spacing: `nodeSpacing:25, rankSpacing:25, padding:4` to prevent 9+ node diagrams from orphan-ing headings.
+Mermaid renders natively in the browser (CDN mermaid.min.js). Flowchart spacing: `nodeSpacing:12, rankSpacing:12, padding:4` to prevent 9+ node diagrams from orphan-ing headings.
 
 ## Pending Items
 
-- Convert remaining chapters ch03–ch27
-- For each chapter: copy, run decision matrix, edit mermaid blocks, build PDF, verify
-- Batch or chapter-by-chapter — whichever you prefer
+- Convert remaining chapters ch08–ch27
+- For each chapter: build PDF, verify layout
+- Merge into final book PDF with sequential page numbers (use `--page-start N`)
+
+### Build command
+
+```bash
+node pdf-build\convert.js "Deepseek-pdf\chXX-x.md" "deepseek pdf\chXX-x.pdf" --page-start <N>
+```
+
+Where `N` = cumulative page count of all previous chapters + 1.

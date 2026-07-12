@@ -124,76 +124,103 @@ The key relationship is the CAC ratio — for every dollar of new ARR, how much 
 #### Annual Revenue Planning Flow
 
 ```mermaid
-flowchart TD
-    A[Strategic Context - Q3] --> B[Market Analysis]
-    B --> C[Revenue Target Setting]
-    C --> D[Capacity Planning]
-    D --> E[Quota Planning]
-    E --> F[Headcount Planning]
-    F --> G[Budget Planning]
-    G --> H[Operating Model Design]
-    H --> I[System Configuration]
-    I --> J[Plan Launch - Q1]
-    
-    K[Quarterly Review - Q1] --> L[Adjust Forecast]
-    L --> M[Update Capacity]
-    M --> N[Recalibrate Quota]
-    N --> K
+flowchart LR
+    A[Strategy & Market Analysis]
+    B[Business Planning<br/>- Revenue Targets<br/>- Capacity Planning]
+    C[Sales Planning<br/>- Territory Design<br/>- Quota Planning]
+    D[Operational Planning<br/>- Headcount<br/>- Budget<br/>- Operating Model]
+    E[System Setup<br/>- Validation]
+    F[Plan Launch<br/>Q1]
+
+    A --> B --> C --> D --> E --> F
+```
+```mermaid
+flowchart LR
+    A[Quarterly Review]
+    B[Adjust Forecast]
+    C[Update Capacity]
+    D[Recalibrate Quotas]
+
+    A --> B --> C --> D --> A
 ```
 
 #### Capacity Planning Model
 
+Step 1: Revenue Allocation
+
 ```mermaid
 flowchart LR
-    A[Revenue Target] --> B{Segment Split}
-    B --> C[Enterprise: $30M]
-    B --> D[Mid-Market: $15M]
-    B --> E[SMB: $5M]
-    
-    C --> C1[Enterprise ACV: $150K]
-    C --> C2[Enterprise Win Rate: 25%]
-    C --> C3[Enterprise Cycle: 9 months]
-    
-    C1 --> C4[Deals needed: 200]
-    C2 --> C4
-    C3 --> C5[Pipeline needed: $120M]
-    C4 --> C5
-    
-    C5 --> C6[Enterprise Reps: 20]
+    A[Revenue Target]
+    B[Segment Allocation]
+    C[Enterprise<br/>$30M]
+    D[Mid-Market<br/>$15M]
+    E[SMB<br/>$5M]
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+```
+
+Step 2: Capacity Planning Logic
+
+```mermaid
+flowchart LR
+    A[Segment Revenue]
+    B[Sales Assumptions<br/>• ACV<br/>• Win Rate<br/>• Sales Cycle]
+    C[Deals & Pipeline Needed]
+    D[Required Sales Capacity]
+    E[Headcount]
+
+    A --> B --> C --> D --> E
 ```
 
 #### Quota Setting Process
 
+Step 1: Quota Determination
+
 ```mermaid
-flowchart TD
-    INPUT[Revenue Target by Segment] --> ANALYSIS{Territory Analysis}
-    ANALYSIS --> HIST[Historical Attainment]
-    ANALYSIS --> TAM[Territory TAM]
-    ANALYSIS --> PIPELINE[Existing Pipeline]
-    ANALYSIS --> TENURE[Rep Tenure and Ramp]
-    
-    HIST --> QUOTA[Initial Quota Assignment]
-    TAM --> QUOTA
-    PIPELINE --> QUOTA
-    TENURE --> QUOTA
-    
-    QUOTA --> REVIEW{Leadership Review}
-    REVIEW -->|Approve| LOAD[Load in CRM]
-    REVIEW -->|Adjust| QUOTA
-    LOAD --> COMM[Communicate to Team]
+flowchart LR
+    A[Revenue Target<br/>by Segment]
+    B[Territory Analysis]
+    C[Planning Inputs<br/>• Historical Attainment<br/>• Territory Potential TAM <br/>• Existing Pipeline<br/>• Rep Tenure & Ramp]
+    D[Initial Quota Assignment]
+
+    A --> B --> C --> D
+```
+
+Step 2: Quota Approval & Rollout
+
+```mermaid
+flowchart LR
+    A[Initial Quota]
+    B[Leadership Review]
+    C{Approved?}
+    D[Load into CRM]
+    E[Communicate to Sales Team]
+
+    A --> B --> C
+    C -->|Yes| D
+    D --> E
+    C -->|No| A
 ```
 
 #### Ramp Curve Model
 
 ```mermaid
-flowchart LR
-    M1[Month 1: 0%] --> M2[Month 2: 10%]
-    M2 --> M3[Month 3: 25%]
-    M3 --> M4[Month 4: 40%]
-    M4 --> M5[Month 5: 55%]
-    M5 --> M6[Month 6: 70%]
-    M6 --> M7[Month 7: 85%]
-    M7 --> M8[Month 8+: 100%]
+block-beta
+  columns 4
+
+  M1["Month 1<br/>0%"] M2["Month 2<br/>10%"] M3["Month 3<br/>25%"] M4["Month 4<br/>40%"]
+  M8["Month 8+<br/>100%"] M7["Month 7<br/>85%"] M6["Month 6<br/>70%"] M5["Month 5<br/>55%"]
+
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+  M4 --> M5
+  M5 --> M6
+  M6 --> M7
+  M7 --> M8
 ```
 
 ---
@@ -203,22 +230,19 @@ flowchart LR
 #### Revenue Planning Data Model
 
 ```mermaid
-erDiagram
-    RevenuePlan ||--|{ PlanLineItem : contains
-    PlanLineItem ||--|| Segment : for
-    PlanLineItem ||--|| Territory : allocated-to
-    Territory ||--|| Quota : has
-    Quota ||--|| User : assigned-to
-    User ||--|{ AttainmentRecord : generates
-    AttainmentRecord ||--|| PlanLineItem : tracks
-    
-    RevenuePlan ||--|{ HeadcountPlan : includes
-    HeadcountPlan ||--|| Role : defines
-    HeadcountPlan ||--|| Month : scheduled
-    
-    RevenuePlan ||--|{ BudgetLine : includes
-    BudgetLine ||--|| Department : for
-    BudgetLine ||--|| Category : classified-by
+flowchart TD
+
+    A[Revenue Planning]
+
+    B[Where We Sell? <br/>Segments & Territories]
+    C[Who Sells It? <br/>Capacity & Headcount]
+    D[How We Fund It? <br/>Budget & Investment]
+    E[How We Measure It? <br/>Attainment & Forecasts]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
 ```
 
 #### Core Planning Objects

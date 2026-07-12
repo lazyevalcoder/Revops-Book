@@ -101,11 +101,54 @@ This creates a zigzag layout: top-left → center → right → bottom-center �
 
 **Problem:** In ch05, `h4 "Territory Design Process"` appeared alone at the bottom of page 6 while the flowchart started on page 7. The diagram rendered at 790px — taller than the page content area (~801px). `page-break-inside: avoid` cannot prevent splitting when the content exceeds one full page.
 
-**Fix:** Reduced mermaid flowchart spacing globally in `convert.js`:
-```js
-flowchart: { useMaxWidth: false, htmlLabels: true, padding: 4, nodeSpacing: 25, rankSpacing: 25 }
+**Fix (v1):** Reduced mermaid flowchart spacing globally in `convert.js` to `nodeSpacing:25, rankSpacing:25`. Territory Design Process dropped from 790px → 518px.
+
+**Fix (v2, ch07):** Further reduced to `nodeSpacing:12, rankSpacing:12` when ch07's "Lead Lifecycle Flow" (23-node flowchart) and "Lead Scoring Decision Tree" still split across pages. This eliminated the last split-flowchart issues. All chapters now render cleanly.
+
+### 17. Assessment Page Break Creates Blank Last Page
+
+**Problem:** Every chapter's Assessment section was preceded by a page break (`<div class="page-break">` with `page-break-before: always`). This forced Assessment content onto a new page, causing a content alignment mismatch where the total content filled exactly N+1 pages and the last page was empty (regardless of the trailing `---`).
+
+**Evidence:** Ch02 built without Assessment page break = 17 pages (last page 47KB content). Ch02 built with Assessment page break = 18 pages (page 18 empty, 15KB — just the `<hr>`).
+
+**Fix:** Removed all instances of the Assessment page break from `convert.js`:
+- Removed `--- → <!--PAGE_BREAK-->` replacement
+- Removed `<!--PAGE_BREAK--> → <div class="page-break">` post-parse swap
+- Removed `.page-break { page-break-before: always; }` CSS
+- Kept trailing `---` strip and visible `<hr>` restore
+
+**Result:** Freed 4 pages across ch02–ch05 (80→76). All chapters' last pages have 57-68KB of real content.
+
+### 18. Sequential Page Numbering Across Chapters
+
+**Problem:** Each chapter built independently started at page 1. Merging them produced non-sequential page numbers.
+
+**Fix:** Added `--page-start <N>` CLI option to `convert.js` (uses existing `pdf-lib` page numbering). Build each chapter with the cumulative total:
+
+```bash
+node pdf-build\convert.js "Deepseek-pdf\ch01-intro.md" "deepseek pdf\ch01.pdf" --page-start 1
+node pdf-build\convert.js "Deepseek-pdf\ch02-models.md" "deepseek pdf\ch02.pdf" --page-start 14
 ```
-Result: Territory Design Process dropped from 790px → 518px, fitting with its heading on one page. All other ch05 diagrams also fit (max was 748px for Account Assignment Logic, which fits at ~778px with heading).
+
+### 19. Build + Merge Script
+
+Created `pdf-build/build-ch01-05.js` which builds all chapters sequentially and merges them into a single PDF:
+
+| Ch | Pages | Numbers |
+|----|-------|---------|
+| ch01 | 13 | 1–13 |
+| ch02 | 17 | 14–30 |
+| ch03 | 16 | 31–46 |
+| ch04 | 15 | 47–61 |
+| ch05 | 15 | 62–76 |
+| ch06 | 14 | 77–90 |
+| ch07 | 22 | 91–112 |
+
+**Usage for future chapters:**
+```bash
+node pdf-build\convert.js "Deepseek-pdf\chXX-x.md" "deepseek pdf\chXX-x.pdf" --page-start <N>
+```
+Where `N` = cumulative pages of all previous chapters + 1.
 
 ---
 
@@ -128,8 +171,9 @@ D:\RevOps Book\
 ├── Deepseek-pdf\          # PDF copy — edit mermaid blocks here per matrix results
 ├── deepseek pdf\          # Output PDFs + debug HTML
 ├── pdf-build\             # Build pipeline
-│   ├── convert.js         # Main script
+│   ├── convert.js         # Main script (marked → puppeteer → PDF, --page-start support)
 │   ├── mermaidify.js      # Decision matrix + snake/block-beta generators
+│   ├── build-ch01-05.js   # Sequential build + merge script
 │   └── ...
 ├── roadmap\               # Planning docs
 │   └── learnings.md       # This file
@@ -140,7 +184,7 @@ D:\RevOps Book\
 
 ## Next Steps
 
-1. Convert ch06–ch27: copy, run matrix, edit mermaid blocks, build, verify
-2. Watch for edge cases that need new decision matrix rules
+1. Convert ch08–ch27: build PDF, verify layout
+2. Watch for edge cases that need new decision matrix rules or spacing adjustments
 3. Consider adding width estimation heuristic to avoid LR overflow
-4. If heading orphan issues reappear, verify diagram height first (measure-svg.js template in git history)
+4. Build and merge all chapters into final book PDF

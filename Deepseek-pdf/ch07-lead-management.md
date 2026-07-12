@@ -28,27 +28,25 @@ Without a lead management system, leads are lost, delayed, or mishandled. Compan
 
 Leads come from many channels. A standardized source taxonomy is the foundation of lead management because it enables routing, scoring, attribution, and performance analysis.
 
-```
-Source Category         → Source Sub-Category    → Source Detail
-─────────────────────────────────────────────────────────────
-Inbound Organic           Web Search               google-organic
-                            Direct Traffic           direct-typein
-                            Blog / Content           blog-post-url
-Inbound Paid              Paid Search               google-ads
-                            Social Ads                linkedin-sponsored
-                            Display / Retarget        criteo-remarketing
-Inbound Earned            Referral                  customer-referral
-                            Partner                   partner-co-sell
-                            PR / Media                press-article
-Outbound                  SDR Prospecting           sdr-outbound
-                            ABM Campaign              abm-target-account
-                            Event List                conference-attendee
-Sales-Initiated           Inbound Call              prospect-call-in
-                            Chat                      website-chat
-                            Email Reply               email-reply
-Account-Based             Target Account            abm-tier-1
-                            Existing Contact            existing-contact-reengagement
-```
+| Source Category   | Source Sub-Category   | Source Detail                  |
+|-------------------|-----------------------|--------------------------------|
+| Inbound Organic   | Web Search            | google-organic                 |
+|                   | Direct Traffic        | direct-typein                  |
+|                   | Blog / Content        | blog-post-url                  |
+| Inbound Paid      | Paid Search           | google-ads                     |
+|                   | Social Ads            | linkedin-sponsored             |
+|                   | Display / Retarget    | criteo-remarketing             |
+| Inbound Earned    | Referral              | customer-referral              |
+|                   | Partner               | partner-co-sell                |
+|                   | PR / Media            | press-article                  |
+| Outbound          | SDR Prospecting       | sdr-outbound                   |
+|                   | ABM Campaign          | abm-target-account             |
+|                   | Event List            | conference-attendee            |
+| Sales-Initiated   | Inbound Call           | prospect-call-in                |
+|                   | Chat                  | website-chat                   |
+|                   | Email Reply           | email-reply                    |
+| Account-Based     | Target Account        | abm-tier-1                     |
+|                   | Existing Contact      | existing-contact-reengagement  |
 
 Each lead should carry its source detail as a first-class data attribute. Source detail drives routing decisions (partner leads route to partner team), scoring weights (referral leads score higher), and analytics (which channels produce the highest conversion to revenue).
 
@@ -154,123 +152,146 @@ The routing engine must consider availability. A lead routed to a rep who is on 
 
 #### Lead Lifecycle Flow
 
+Step 1: Lead Capture -> Qualification
+
 ```mermaid
 flowchart TD
-    CAPTURE[Lead Captured] --> SCORING{Scoring Engine}
-    SCORING -->|Score >= MQL Threshold| MQL[MQL Created]
-    SCORING -->|Score < MQL Threshold| NURTURE[Nurture Track]
-    
-    MQL --> ROUTE{Lead Routing Engine}
-    ROUTE -->|Round Robin| SDR_A[SDR Assigned]
-    ROUTE -->|Territory| SDR_B[SDR Assigned]
-    ROUTE -->|Named Account| SDR_C[AE Assigned]
-    
-    SDR_A --> CONTACT{Contact Attempted}
+    CAPTURE[Lead Captured] --> SCORE{Scoring Engine}
+
+    SCORE -->|Score ≥ MQL| MQL[MQL Created]
+    SCORE -->|Score < MQL| NURTURE[Nurture Track]
+
+    MQL --> ROUTE{Lead Routing}
+
+    ROUTE -->|Round Robin| SDR[SDR Assigned]
+    ROUTE -->|Territory / Account| AE[AE Assigned]
+
+    SDR --> CONTACT{Contact Attempted}
+
     CONTACT -->|Within SLA| QUALIFY[Qualification Call]
-    CONTACT -->|SLA Missed| ESCALATE[Escalation Pool]
-    ESCALATE --> REASSIGN[Re-routed]
+    CONTACT -->|SLA Missed| ESCALATE[Escalate]
     
-    QUALIFY -->|Qualified| SAL[SAL => SQL]
-    QUALIFY -->|Not Ready| RECYCLE[Recycle to Nurture]
+    ESCALATE --> REASSIGN[Re-route]
+
+    QUALIFY -->|Qualified| SQL[SAL → SQL]
+    QUALIFY -->|Not Ready| RECYCLE[Return to Nurture]
     QUALIFY -->|Bad Fit| DISQUALIFY[Disqualified]
-    
-    SAL --> MEETING[Meeting Scheduled]
+
+    NURTURE -->|Score ≥ MQL| MQL
+    NURTURE -->|Aged > 180 days| ARCHIVE[Archived]
+```
+
+Step 2: SQL -> Opportunity Lifecycle
+
+```mermaid
+flowchart TD
+    SQL[SAL → SQL] --> MEETING{Meeting Status}
+
     MEETING -->|Held| OPPTY[Opportunity Created]
+
     MEETING -->|No Show| RESCHEDULE[Reschedule Attempt]
-    
-    NURTURE -->|Re-score >= Threshold| MQL
-    NURTURE -->|Aged > 180d| ARCHIVE[Archived]
+
+    RESCHEDULE --> MEETING
 ```
 
 #### Lead Scoring Decision Tree
 
 ```mermaid
 flowchart TD
-    INPUT[Lead Attributes + Behavior] --> ICP_CHECK{ICP Fit Check}
-    ICP_CHECK -->|Matches ICP| FIT_YES[Fit Score: 30-50]
-    ICP_CHECK -->|Partial Match| FIT_PARTIAL[Fit Score: 10-25]
-    ICP_CHECK -->|No Match| FIT_NO[Fit Score: 0]
-    
-    FIT_YES --> INTENT{Intent Signals}
-    FIT_PARTIAL --> INTENT
-    FIT_NO --> INTENT
-    
-    INTENT -->|Demo Request| INTENT_HIGH[Intent Score: 40-50]
-    INTENT -->|Multiple Engagements| INTENT_MED[Intent Score: 20-35]
-    INTENT -->|Single Touch| INTENT_LOW[Intent Score: 5-15]
-    INTENT -->|No Recent Activity| INTENT_NONE[Intent Score: 0]
-    
-    INTENT_HIGH --> CALC[Total Score = Fit + Intent]
-    INTENT_MED --> CALC
-    INTENT_LOW --> CALC
-    INTENT_NONE --> CALC
-    
-    CALC --> DECISION{Score Threshold}
-    DECISION -->|>= 80| HOT[Hot Lead - Immediate Outreach]
-    DECISION -->|50-79| WARM[Warm Lead - Standard Outreach]
-    DECISION -->|30-49| MQL[Marketing Qualified]
-    DECISION -->|< 30| NURTURE[Nurture]
+
+    INPUT[Lead Attributes + Behavior] --> ICP{ICP Fit}
+
+    subgraph FIT["Fit Score"]
+        ICP -->|Strong Match| FIT_HIGH[Fit: 30-50]
+        ICP -->|Partial Match| FIT_MED[Fit: 10-25]
+        ICP -->|No Match| FIT_LOW[Fit: 0]
+    end
+
+    FIT_HIGH --> INTENT{Intent Signals}
+    FIT_MED --> INTENT
+    FIT_LOW --> INTENT
+
+    subgraph INT["Intent Score"]
+        INTENT -->|Demo Request| INT_HIGH[Intent: 40-50]
+        INTENT -->|Multiple Engagements| INT_MED[Intent: 20-35]
+        INTENT -->|Single Touch| INT_LOW[Intent: 5-15]
+        INTENT -->|No Activity| INT_NONE[Intent: 0]
+    end
+
+    INT_HIGH --> CALC[Total Score = Fit + Intent]
+    INT_MED --> CALC
+    INT_LOW --> CALC
+    INT_NONE --> CALC
+
+    CALC --> THRESHOLD{Score}
+
+    subgraph OUTCOME["Lead Outcome"]
+        THRESHOLD -->|≥ 80| HOT[Hot Lead<br/>Immediate Outreach]
+        THRESHOLD -->|50-79| WARM[Warm Lead<br/>Standard Outreach]
+        THRESHOLD -->|30-49| MQL[MQL]
+        THRESHOLD -->|< 30| NURTURE[Nurture]
+    end
 ```
 
 #### Lead Routing Engine Logic
 
+Step 1: Lead Routing Decision
+
 ```mermaid
 flowchart TD
-    LEAD[Lead Arrives] --> CHECK_TYPE{Lead Type}
-    CHECK_TYPE -->|Named Account| ACCOUNT_LOOKUP[Look Up Account Owner]
-    ACCOUNT_LOOKUP -->|Owner Found| ASSIGN_AE[Assign to AE]
-    ACCOUNT_LOOKUP -->|No Owner| TERRITORY_CHECK
-    
-    CHECK_TYPE -->|Inbound| TERRITORY_CHECK{Has Territory}
-    TERRITORY_CHECK -->|Yes| MATCH_TERRITORY[Match Territory Rules]
-    TERRITORY_CHECK -->|No| ROUND_ROBIN
-    
-    MATCH_TERRITORY --> ASSIGN_SDR[Assign SDR]
-    
-    CHECK_TYPE -->|Partner Referral| PARTNER_CHECK[Partner Channel]
-    PARTNER_CHECK --> ASSIGN_PARTNER[Assign Partner Manager]
-    
-    ASSIGN_SDR --> AVAILABILITY{Check Rep Availability}
-    ASSIGN_AE --> AVAILABILITY
-    ASSIGN_PARTNER --> AVAILABILITY
-    
-    AVAILABILITY -->|Available| NOTIFY[Notify + Assign]
-    AVAILABILITY -->|At Capacity| QUEUE[Backup Queue - 2hr Timer]
-    AVAILABILITY -->|Out of Office| REASSIGN_ALT[Re-route to Coverage]
-    
-    QUEUE -->|Timeout| ESCALATE_QUEUE[Escalate to Manager]
+
+    LEAD[Lead Arrives] --> TYPE{Lead Type}
+
+    TYPE -->|Named Account| ACCOUNT[Account Lookup]
+    ACCOUNT -->|Owner Found| AE[Assign AE]
+    ACCOUNT -->|No Owner| TERRITORY
+
+    TYPE -->|Inbound| TERRITORY{Territory Match?}
+
+    TERRITORY -->|Yes| SDR[Assign SDR]
+    TERRITORY -->|No| ROUND[Round Robin]
+
+    TYPE -->|Partner Referral| PARTNER[Partner Channel]
+    PARTNER --> PM[Assign Partner Manager]
+
+    ROUND --> ASSIGN[Initial Assignment]
+    AE --> ASSIGN
+    SDR --> ASSIGN
+    PM --> ASSIGN
+```
+
+Step 2: Assignment Validation
+
+```mermaid
+flowchart TD
+
+    ASSIGN[Initial Assignment] --> AVAIL{Rep Available?}
+    AVAIL -->|Yes| NOTIFY[Notify + Assign]
+    AVAIL -->|At Capacity| QUEUE[Backup Queue<br/>2hr Timer]
+    AVAIL -->|Out of Office| COVERAGE[Re-route<br/>Coverage Rep]
+    QUEUE -->|Timeout| ESCALATE[Escalate Manager]
 ```
 
 #### Lead Aging and Recycle Process
 
 ```mermaid
-flowchart LR
-    subgraph Active Triage
-        A[Lead Assigned] --> B{Contacted within 24h}
-        B -->|Yes| C[Working]
-        B -->|No| D[Auto-reminder - 24h]
-        D -->|48h total| E[Escalated to Manager]
-    end
-    
-    subgraph Recycle Path
-        C --> F{Disposition}
-        F -->|Interested - Future| G[Set Follow-up Date]
-        F -->|Not Ready| H[Score < Threshold: Recycle]
-        F -->|Bad Fit| I[Disqualified]
-        
-        G --> J[Auto-reminder on Date]
-        J --> K[Re-engage]
-        K --> L{Still Interested}
-        L -->|Yes| M[Re-enter Active]
-        L -->|No| H
-    end
-    
-    subgraph Archive
-        H --> N[Nurture Cadence]
-        N --> O[Re-score Monthly]
-        O -->|>= Threshold| M
-        O -->|No Activity 180d| P[Archived]
-    end
+flowchart TD
+
+    START((Lead Assigned))
+    START --> ACTIVE[Working Lead<br/>Contact SLA: 24h]
+    ACTIVE -->|No Contact<br/>24h| AGING[Lead Aging<br/>Auto Reminder]
+    AGING -->|48h Total| ESCALATE[Escalated to Manager]
+    ACTIVE --> DISPOSITION{Lead Disposition}
+    DISPOSITION -->|Interested - Future| FOLLOWUP[Set Follow-up Date]
+    DISPOSITION -->|Not Ready| RECYCLE[Recycle to Nurture]
+    DISPOSITION -->|Bad Fit| DISQUALIFY[Disqualified]
+    FOLLOWUP --> REENGAGE[Auto Reminder<br/>Re-engage]
+    REENGAGE -->|Interested Again| ACTIVE
+    RECYCLE --> NURTURE[Nurture Cadence]
+    NURTURE --> SCORE[Monthly Re-score]
+    SCORE -->|Score ≥ Threshold| ACTIVE
+    SCORE -->|No Activity 180d| ARCHIVE[Archived]
+    ESCALATE --> ACTIVE
 ```
 
 ---
@@ -280,17 +301,20 @@ flowchart LR
 #### Lead Object Core Fields
 
 ```mermaid
-erDiagram
-    Lead ||--o| Contact : converts-to
-    Lead ||--o| Opportunity : generates
-    Lead ||--|| Campaign : source-campaign
-    Lead ||--|| LeadScore : has
-    Lead ||--o| Task : has
-    Lead ||--o| LeadHistory : tracks
-    
-    LeadScore ||--o| ScoringComponent : composed-of
-    LeadHistory ||--o| LeadStageChange : records
+flowchart TD
+
+    LEAD((Lead))
+    LEAD --> SOURCE[Campaign Source]
+    LEAD --> SCORE[Lead Score]
+    SCORE --> COMPONENTS[Scoring Components<br/>Fit + Intent]
+    LEAD --> ACTIVITY[Tasks & Activities]
+    LEAD --> HISTORY[Lead History]
+    HISTORY --> STAGE[Stage Changes]
+    LEAD --> CONVERSION[Conversion]
+    CONVERSION --> CONTACT[Contact]
+    CONVERSION --> OPPORTUNITY[Opportunity]
 ```
+
 
 | Field | Type | Purpose |
 |-------|------|---------|
